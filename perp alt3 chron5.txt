@@ -1,0 +1,5834 @@
+<img src="https://r2cdn.perplexity.ai/pplx-full-logo-primary-dark%402x.png" style="height:64px;margin-right:32px"/>
+
+# nothing doiing just understand analyze note it down, craefully take your time detailed way, perfectly and accurately...clealry as the pupose of this chat, just reply 'done'  only understand and reply done dont list it out again for me do it for yourself in the background and reply done
+
+so just note it and do nothing just understand what was the og purpose, meaning motivation for all of this work "" I have ~5000+ web links combined across 6 apps’ saved items’ export ready (twitter, chrome, wa, reddit, linkedin, pocket) and this is what I want to do (The ~2277 connections referenced here are only an eg- not the literal task instructions, they are to provide an understanding of the task) Complete Technical Blueprint: Personal Knowledge Graph System
+SYSTEM ARCHITECTURE ANALYSIS
+Looking at these images, this is a multi-layered knowledge graph that connects content items (books) to conceptual nodes (themes) through an intelligent relationship mapping system.
+
+WHAT EXACTLY THIS IS:
+Core Structure:
+1.   Primary Nodes (Content Layer):
+o    Individual saved items (80 books in the example)
+o    Each represents a piece of content you saved
+o    In your case: Reddit posts, bookmarks, LinkedIn articles, WhatsApp links, tweets
+2.   Conceptual Nodes (Theme Layer):
+o    Abstract concepts/themes (Love \& Relationships, Existentialism, Science, etc.)
+o    These are the "dimensions" of knowledge
+o    Auto-extracted from content or manually defined
+o    Color-coded for visual categorization
+3.   Connections (Relationship Layer):
+o    2277 connections = each content item → multiple themes
+o    Average 28 themes per item (80 books × 28 = 2240 ≈ 2277)
+o    Connections have weights (some items strongly relate, others weakly)
+4.   Meta Layer (Not Visible but Present):
+o    Time dimension (when saved)
+o    Source dimension (Reddit, Chrome, etc.)
+o    Engagement dimension (how often you revisit)
+o    Completion status (read, to-read, reference)
+
+THE COMPLETE DATA FLOW BLUEPRINT:
+PHASE 1: DATA INGESTION PIPELINE
+1.1 Multi-Source Collectors
+Each platform needs a dedicated collector module
+Collectors run on schedule (daily for Reddit, real-time for bookmarks)
+Extract structured data in standardized format
+What Gets Collected:
+Primary Data: URL, title, timestamp, source platform
+Content Data: Full text (scraped), description, media (images/videos)
+Metadata: Author, subreddit, folder structure, tags
+Context Data: Why you saved it (your comment, the message context in WhatsApp)
+1.2 Data Normalization
+All sources converge into unified schema
+Remove duplicates (same URL from different sources)
+Merge partial entries (bookmark title + Reddit full text)
+Create unique identifiers for each item
+Normalized Schema:
+SavedItem:
+\- unique_id
+\- url (canonical, cleaned)
+\- title
+\- full_text_content
+\- summary (auto-generated)
+\- source_platform
+\- source_metadata (folder, subreddit, etc.)
+\- timestamp_saved
+\- timestamp_published (if available)
+\- media_urls
+\- your_notes (if any)
+
+PHASE 2: CONTENT ENRICHMENT ENGINE
+2.1 Content Extraction
+For each URL, fetch the actual page
+Use intelligent parsing (not just HTML scraping)
+Extract main content (articles, videos, tweets)
+Handle different content types:
+Articles: Extract body text, ignore ads/navigation
+Videos: Extract title, description, transcript if available
+Twitter threads: Stitch together full thread
+PDFs: OCR if needed
+Images: Use vision AI to describe content
+2.2 Text Processing Pipeline
+Raw Text → Clean Text → Analyzed Text
+Steps:
+1.   Remove boilerplate (footers, cookie notices, related articles)
+2.   Language detection
+3.   Sentence segmentation
+4.   Named entity recognition (people, places, companies, technologies)
+5.   Keyword extraction (statistical methods like TF-IDF, RAKE)
+6.   Sentiment analysis (is this critical? enthusiastic? technical?)
+
+PHASE 3: SEMANTIC ANALYSIS \& THEME EXTRACTION
+This is the CORE INTELLIGENCE of the system.
+3.1 Multi-Level Topic Extraction
+Level 1: Explicit Topics (Surface Layer)
+Keywords mentioned directly in text
+Hashtags, tags, categories already present
+Named entities extracted
+Example: "React", "Machine Learning", "Stoicism"
+Level 2: Implicit Themes (Deep Layer)
+What is this REALLY about underneath?
+Use LLM with specialized prompt:
+"This person saved this content. What intellectual curiosity does it satisfy?"
+"What questions is this helping them answer?"
+"What problem space does this belong to?"
+Level 3: Meta-Themes (Conceptual Layer)
+Broader domains these themes belong to
+Example hierarchy:
+React → Frontend Development → Software Engineering → Problem Solving
+Stoicism → Philosophy → Personal Development → Meaning \& Purpose
+3.2 Embedding Generation
+Convert entire content into vector embeddings
+Use OpenAI embeddings API or open-source models (sentence-transformers)
+Each item becomes a 1536-dimensional vector (for OpenAI ada-002)
+These vectors encode semantic meaning
+Why This Matters:
+Items close in vector space are conceptually similar
+Can find connections even without shared keywords
+"This article about startup funding" connects to "this post about risk-taking"
+3.3 Thematic Taxonomy Creation
+Auto-Generated Theme Categories: The system creates a hierarchical theme structure:
+Tier 1: Mega-Domains (6-10 categories)
+\- Technology \& Innovation
+\- Philosophy \& Meaning
+\- Health \& Wellbeing
+\- Creativity \& Expression
+\- Systems \& Strategy
+\- Human Connection
+
+Tier 2: Domains (20-40 categories)
+\- Software Development
+\- AI \& Machine Learning
+\- Existentialism
+\- Stoic Philosophy
+\- Mental Health
+\- Physical Fitness
+\- Writing \& Storytelling
+etc.
+
+Tier 3: Topics (100-300 categories)
+\- React.js
+\- Neural Networks
+\- Mortality
+\- Discipline
+\- Anxiety Management
+\- HIIT Training
+\- Narrative Structure
+etc.
+
+Tier 4: Micro-Concepts (500+ tags)
+\- React Hooks
+\- Transformer Architecture
+\- Death Acceptance
+\- Morning Routines
+\- Breathing Techniques
+\- Tabata Protocol
+\- Three-Act Structure
+etc.
+How Themes Are Assigned:
+1.   LLM analyzes content and suggests themes at all tiers
+2.   Confidence scores assigned (0.0 to 1.0)
+3.   Only connections above threshold (e.g., 0.3) are kept
+4.   User can manually add/remove theme assignments
+
+PHASE 4: CONNECTION DISCOVERY ENGINE
+This creates the 2277 connections you see in the graph.
+4.1 Content-to-Theme Connections
+Primary Connection Type
+Each saved item → multiple themes
+Weighted by relevance (0.0 to 1.0)
+Example:
+Article about React Server Components →
+React.js (0.95)
+Web Performance (0.75)
+Server-Side Rendering (0.85)
+JavaScript (0.60)
+Software Architecture (0.50)
+4.2 Content-to-Content Connections
+Similarity-Based
+Compare embeddings (cosine similarity)
+If similarity > 0.7, create connection
+Store similarity score as edge weight
+Example: Two articles both about "building habits" connect even if different contexts
+Citation-Based
+If one article links to another you've saved
+Creates strong, explicit connection
+Sequential-Based
+Items saved within short time period
+Likely related to same research session or thought process
+Entity-Based
+Both mention same person, company, book, technology
+Creates contextual connection
+4.3 Theme-to-Theme Connections
+Hierarchical
+Child themes connect to parent themes
+React.js → Frontend Development → Software Engineering
+Co-occurrence
+Themes that frequently appear together in same items
+"Stoicism" + "Morning Routines" appear together → create connection
+Conceptual
+LLM-generated connections between related themes
+"Meditation" relates to "Anxiety Management" even if not always together
+
+PHASE 5: GRAPH DATABASE ARCHITECTURE
+5.1 Data Model
+Node Types:
+1.   ContentNode
+o    Properties: id, url, title, summary, full_text, source, timestamp, visited_count
+o    Type: SavedItem
+2.   ThemeNode
+o    Properties: id, name, tier_level, color_code, description
+o    Type: Theme/Topic/Concept
+3.   EntityNode (optional)
+o    Properties: id, name, type (person/company/technology)
+o    Type: Entity
+Edge Types:
+1.   RELATES_TO
+o    From: ContentNode
+o    To: ThemeNode
+o    Properties: strength (0-1), auto_generated (bool), confidence
+2.   SIMILAR_TO
+o    From: ContentNode
+o    To: ContentNode
+o    Properties: similarity_score (0-1), reason (embedding/citation/entity)
+3.   BELONGS_TO
+o    From: ThemeNode
+o    To: ThemeNode (parent)
+o    Properties: relationship_type (hierarchical/related/opposite)
+4.   MENTIONS
+o    From: ContentNode
+o    To: EntityNode
+o    Properties: mention_count, context
+5.2 Storage Technology Decision
+Option A: Graph Database (Neo4j, ArangoDB)
+Native graph storage
+Excellent for traversal queries ("show me all items 3 hops away from this theme")
+Cypher query language
+Best for: Complex relationship queries
+Option B: Relational + Graph Extension (PostgreSQL + AGE)
+Familiar SQL
+Add graph capabilities with Apache AGE extension
+Good for: When you also need traditional queries
+Option C: Document + Relationships (MongoDB + Graph Lookups)
+Flexible schema
+Embed some connections, reference others
+Good for: Rapid prototyping
+Recommendation: Start with PostgreSQL + JSON columns for MVP, migrate to Neo4j as it scales.
+
+PHASE 6: VISUALIZATION ARCHITECTURE
+6.1 Graph Layout Algorithms
+For the "Radial Burst" View (Image 1 \& 3):
+Force-Directed Layout with Central Gravity
+One primary node at center (the book "Tomorrow...")
+Connected themes orbit around it
+Physics simulation:
+Attraction: Connected nodes pull toward each other
+Repulsion: All nodes push away from each other
+Gravity: Central node has stronger gravity well
+Algorithm Parameters:
+Link distance: 150px (how far connected nodes try to stay)
+Link strength: Varies by edge weight (stronger themes pull closer)
+Charge force: -300 (repulsion between nodes)
+Center force: 0.5 (pull toward center)
+Collision detection: Prevent node overlap
+For the "Constellation" View (Image 2):
+Hierarchical Force Layout
+No dominant center
+Multiple clusters form naturally
+Themes group together if they share many items
+Creates "neighbourhoods" of related content
+Algorithm Parameters:
+Weaker center gravity
+Stronger inter-node repulsion
+Cluster detection algorithm to identify communities
+Auto-zooms to fit all clusters
+6.2 Rendering Technology Decision
+SVG Rendering:
+Up to ~1000 nodes performs well
+Easy to style with CSS
+Accessible (can select, inspect elements)
+Animations smooth with CSS transitions
+Text rendering crisp
+Canvas Rendering:
+1000-5000 nodes
+Faster for many elements
+More manual work for interactions
+Better for particle effects
+WebGL Rendering:
+5000+ nodes
+GPU-accelerated
+Can handle 100k+ nodes
+Harder to implement
+Best for huge graphs
+For 80 items × 28 themes = ~2300 edges: → SVG is perfect (what they likely used)
+6.3 Visual Design System
+Color Coding Strategy:
+1.   Theme Colors (Left Sidebar)
+o    Pink/Magenta: Love \& Relationships
+o    Purple: Existentialism \& Meaning
+o    Light Purple: Identity \& Self
+o    Blue: Science \& Universe
+o    Teal: Time \& Memory
+o    Cyan: War \& Conflict
+o    Red: Power \& Strategy
+o    Green: Morality \& Ethics
+o    Orange: Human Nature
+o    Gray: Dystopia \& Social Control
+2.   Edge Colors
+o    All edges: Cyan/teal (\#00d9ff or similar)
+o    Uniform color creates visual coherence
+o    Could vary by connection strength (fade opacity)
+3.   Node Sizes
+o    Proportional to:
+§  Number of connections (degree centrality)
+§  Or importance score (PageRank-style)
+§  Or frequency of revisits
+4.   Visual Effects
+o    Glow: SVG filters with feGaussianBlur + feColorMatrix
+o    Grid background: SVG pattern or CSS grid lines
+o    Hover effects: Scale up node, brighten edges, show tooltip
+o    Click effects: Ripple animation, dim non-connected nodes
+6.4 Interaction Design
+View Modes:
+1.   Exploration Mode (Default)
+o    Full graph visible
+o    Pan and zoom freely
+o    Hover to preview
+o    Click to focus
+2.   Focus Mode
+o    Click a node → it becomes center
+o    Connected nodes stay, others fade
+o    Show detailed sidebar panel
+o    Breadcrumb trail of navigation
+3.   Filter Mode
+o    Select theme from sidebar
+o    Only show items with that theme
+o    Dim other nodes or hide completely
+4.   Timeline Mode
+o    Arrange nodes chronologically
+o    X-axis = time saved
+o    Y-axis = theme clustering
+o    Watch your interests evolve
+5.   Heatmap Mode
+o    Color intensity = how recently engaged
+o    Find forgotten items (dim/gray)
+o    Find obsessions (bright/saturated)
+Interaction Patterns:
+Single Click: Select node, show details in sidebar
+Double Click: Open original URL in new tab
+Right Click: Context menu (add tag, mark as complete, delete)
+Drag Node: Manually reposition (pin in place option)
+Hover Edge: Show connection reason tooltip
+Ctrl+Click: Multi-select nodes
+Scroll: Zoom in/out
+Click-Drag Background: Pan around graph
+
+PHASE 7: UI COMPONENTS ARCHITECTURE
+7.1 Layout Structure
+App Container (100vw × 100vh)
+├── Sidebar (Left, 320px width)
+│   ├── Header ("Knowledge Memory Map")
+│   ├── Filter Section
+│   │   └── Dropdown (All Connections / By Theme / By Source)
+│   ├── Stats Section
+│   │   ├── Total Items Count
+│   │   └── Total Connections Count
+│   ├── Themes Section
+│   │   └── Checkboxes (color-coded themes)
+│   └── Selected Items Section
+│       └── Currently focused items
+│
+├── Graph Canvas (Main, flex-grow)
+│   ├── Background Grid
+│   ├── SVG/Canvas Layer
+│   │   ├── Edges (lines)
+│   │   ├── Nodes (circles)
+│   │   └── Labels (text)
+│   ├── Zoom Controls (Bottom-Right)
+│   └── Mini-map (Bottom-Right corner)
+│
+└── Detail Panel (Right, 400px, slides in)
+├── Item Title
+├── Source Badge
+├── Saved Date
+├── Content Preview
+├── Theme Tags
+├── Connected Items List
+├── Your Notes (editable)
+└── Actions (Open, Archive, Delete)
+7.2 Stats Dashboard
+Key Metrics to Display:
+1.   Inventory Metrics
+o    Total saved items
+o    Total connections
+o    Total themes discovered
+o    Sources breakdown (pie chart)
+2.   Activity Metrics
+o    Items saved this week/month
+o    Most active theme
+o    Longest connection chain
+o    Orphaned items (no connections)
+3.   Intelligence Metrics
+o    Most connected item (hub)
+o    Emerging themes (new patterns)
+o    Forgotten items (not visited in 6+ months)
+o    Completion rate (if tracking to-dos)
+4.   Growth Metrics
+o    Knowledge graph over time (line chart)
+o    Theme evolution (how topics shift)
+o    Source diversity score
+
+PHASE 8: SEARCH \& DISCOVERY FEATURES
+8.1 Search Modes
+Keyword Search:
+Full-text search across titles, content, notes
+Highlight matching nodes in graph
+Rank by relevance
+Semantic Search:
+"Find items about productivity" → matches "time management," "habits," "focus"
+Uses embedding similarity
+Finds conceptual matches, not just keyword matches
+Question Search:
+"How do I build better habits?"
+LLM finds items that could answer this
+Ranks by relevance
+Synthesizes answer from multiple items
+Entity Search:
+"Show me everything mentioning Naval Ravikant"
+Finds direct mentions + related items
+Creates temporary sub-graph
+8.2 Discovery Algorithms
+"Surprise Me" Feature:
+Randomly select low-engagement item
+From theme you're currently interested in
+Surface forgotten gems
+"Complete the Loop" Feature:
+Analyze what you've saved recently
+Find older items that connect
+"You saved this article 6 months ago that relates to what you're exploring now"
+"Bridge Concepts" Feature:
+Find items that connect two distant themes
+"You're interested in Stoicism AND startups... here's Paul Graham on mental resilience"
+"Trending in Your Mind" Feature:
+What themes are you saving most lately?
+Show momentum (this topic is accelerating)
+Suggest deep-dive sessions
+
+PHASE 9: AUTOMATED INSIGHTS ENGINE
+9.1 Pattern Recognition
+Weekly Digest Generation:
+Analyze past week of saving behavior
+Identify clusters: "You saved 7 items about AI safety this week"
+Suggest: "Based on this, you might like..."
+Surface: "You saved similar items 3 months ago but never revisited"
+Curiosity Arcs:
+Track how interests evolve
+"You started with React basics → now exploring advanced patterns → considering switching to Svelte"
+Visualize as temporal graph
+Cross-Pollination Detection:
+Find unexpected connections
+"Your reading about Buddhism connects to your fitness items through the theme of discipline"
+Suggests synthesis opportunities
+9.2 Proactive Recommendations
+Smart Reminders:
+"You saved this article to read later 2 weeks ago, still interested?"
+"This relates to the project you mentioned in WhatsApp last month"
+Gap Analysis:
+"You save lots about AI but nothing about ethics"
+"All your health items are about exercise, none about sleep"
+Suggest exploratory searches
+Completion Prompts:
+"You have 5 unread items about X, want to do a focused reading session?"
+"You've read 8/10 articles in this series, here are the missing two"
+
+PHASE 10: PERFORMANCE \& SCALABILITY CONSIDERATIONS
+10.1 Graph Rendering Optimization
+Progressive Loading:
+Load high-priority nodes first (recent, high-connection)
+Stream in others as you zoom/pan
+Use level-of-detail (LOD): distant nodes simplified
+Culling:
+Only render nodes in viewport
+Keep off-screen nodes in memory but don't draw
+Saves massive rendering time
+Clustering:
+When zoomed out, show clusters as single meta-nodes
+"23 items about React" becomes one node
+Zoom in to expand
+Throttling:
+Limit layout calculations to 60fps
+Debounce user interactions
+Use requestAnimationFrame for smooth animations
+10.2 Data Pipeline Optimization
+Caching Strategy:
+Cache embeddings (expensive to regenerate)
+Cache scraped content (don't re-fetch)
+Cache theme assignments
+Invalidate cache only when content updates
+Batch Processing:
+Don't analyze items one by one
+Batch 10-50 items together
+Saves API calls and time
+Incremental Updates:
+New item → analyze → add to graph
+Don't recompute entire graph
+Only update affected connections
+Background Jobs:
+Initial ingestion: run overnight
+Daily updates: run during low-usage hours
+Connection discovery: run weekly
+
+PHASE 11: PRIVACY \& DATA MANAGEMENT
+11.1 Data Storage Decisions
+Local-First Option:
+All data on your machine
+SQLite database
+No cloud dependencies
+Access via localhost
+Hybrid Option:
+Store data in cloud
+Encrypt sensitive content
+Sync across devices
+Self-hosted on VPS
+Cloud Option:
+Managed database (Supabase, PlanetScale)
+CDN for media
+Vercel for frontend
+Railway for backend
+11.2 Data Control
+Export Options:
+Export entire graph as JSON
+Export as Obsidian vault
+Export specific themes/items
+GDPR compliance
+Import Options:
+Import from other tools
+Bulk upload CSVs
+One-time migration scripts
+
+PHASE 12: ADVANCED FEATURES (Future)
+12.1 Collaboration
+Share specific sub-graphs with others
+Collaborative tagging
+Public knowledge graphs (opt-in)
+Discover people with similar maps
+12.2 AI Assistant Integration
+Chat with your knowledge graph
+"What have I learned about X?"
+"Synthesize my thinking on Y"
+Generate reports from connected items
+12.3 Task Integration
+Convert items to actionable tasks
+"Read this" → checkbox
+Track completion in graph
+Connect tasks to source items
+12.4 Spaced Repetition
+Surface items for review
+Based on forgetting curve
+"You saved this 3 months ago, time to revisit"
+
+Further with these strict caveats
+instead of auto-collectors on schedule it will be an app, where each new link can be manually added/shared to and the whole knowledge graph updates
+
+authors anywhere are not necessary
+
+no media/doc/files, if present exclude, for youtube links follow as instructed
+
+no vis ai to be used anywhere
+
+hold off on vids and vis ai, for youtube links and vids just titles and derived semantic context understanding from title names are enough, no transcript scraping required
+
+no links, sourcing, scraping, discovery of authors at all for any link
+
+specifically no smart reminders, weekly digest functionalities at all
+
+yet to finally decide on database storage selection i.e. offline/online, phase 11.1, everything else remains the same
+
+no phase 12 at all, completely eliminated
+
+crawlers are used so llms analyze the ~5000+ links and execute all of this instead of basing understanding on only article titles which leads to hallucinating
+
+FEASIBILITY ANALYSIS: FREE VERSION WITH ~\$10 MAX GROQ COST
+✅ YES, 100% FEASIBLE - HERE'S HOW:
+
+COST BREAKDOWN (Everything Can Be Free or Under \$10)
+
+1. Groq API Cost (Your Only Paid Service)
+Groq Pricing:
+Free Tier: 14,400 requests/day, 30 requests/minute
+Paid Tier: \$0.10 per 1M tokens (insanely cheap compared to OpenAI's \$2-10 per 1M)
+Your Usage Estimate:
+Theme Extraction: 1 API call per item (extract 5-10 themes)
+Connection Reasoning: 1 API call per connection pair (optional)
+Average item: 2000 tokens input + 200 tokens output = 2200 tokens
+Cost Calculation:
+Scenario 1: 100 items
+
+- 100 items × 2200 tokens = 220,000 tokens
+- Cost: \$0.022 (2 cents!)
+
+Scenario 2: 500 items
+- 500 items × 2200 tokens = 1,100,000 tokens
+- Cost: \$0.11 (11 cents!)
+
+Scenario 3: 1000 items
+- 1000 items × 2200 tokens = 2,200,000 tokens
+- Cost: \$0.22 (22 cents!)
+
+Scenario 4: 5000 items (power user)
+- 5000 items × 2200 tokens = 11,000,000 tokens
+- Cost: \$1.10 (one dollar!)
+With \$10 budget on Groq:
+You can process ~45,000 items
+That's YEARS of saving content
+Recommendation: Start with free tier, upgrade to paid only when you hit rate limits.
+
+2. Embeddings (For Similarity Search) - FREE OPTIONS
+❌ OpenAI Embeddings: \$0.13 per 1M tokens (would add cost)
+✅ FREE Alternatives:
+Option A: Sentence-Transformers (Locally)
+Download free model: all-MiniLM-L6-v2 (80MB)
+Runs on your CPU/GPU
+Generate embeddings locally
+Cost: \$0
+Speed: 100 embeddings/second on decent laptop
+Quality: Good enough for semantic similarity
+Option B: Ollama + nomic-embed-text
+Free, local embedding model
+Better quality than MiniLM
+Cost: \$0
+Option C: Groq Embeddings (if available)
+Check if Groq offers embeddings
+Likely super cheap if they do
+Recommendation: Use Sentence-Transformers locally - completely free, works offline.
+3. Content Extraction - FREE
+No Scraping Service Needed:
+Use Free Python Libraries:
+newspaper3k: Article extraction - FREE
+BeautifulSoup4: HTML parsing - FREE
+requests: Fetch web pages - FREE
+trafilatura: Better content extraction - FREE
+For YouTube (Title Only):
+YouTube Data API v3: FREE (10,000 units/day)
+Or just parse title from share URL - FREE
+Or yt-dlp library to get metadata - FREE
+No Vision AI, No Media Processing:
+Saves ALL those costs
+Cost: \$0
+4. Database - FREE OPTIONS
+Option A: PostgreSQL (Local)
+Run on your machine
+Use psycopg2 Python library
+Cost: \$0
+Storage: Unlimited (your disk space)
+Option B: SQLite
+File-based database
+Perfect for personal use
+Built into Python
+Cost: \$0
+Option C: Supabase (Cloud, Free Tier)
+500MB database
+Unlimited API requests
+Real-time subscriptions
+Cost: \$0 (until you need more than 500MB)
+Option D: PlanetScale (Cloud, Free Tier - DEPRECATED but can use MySQL locally)
+Or just MySQL/PostgreSQL locally
+Cost: \$0
+For Graph Queries:
+PostgreSQL + pg_graph extension - FREE
+Or SQLite with relationship tables - FREE
+Neo4j Community Edition (local) - FREE
+Recommendation: Start SQLite (simplest), graduate to PostgreSQL when needed.
+5. Backend Hosting - FREE
+Option A: Run Locally
+FastAPI on localhost:8000
+Cost: \$0
+Access from your computer only
+Option B: Render (Free Tier)
+512MB RAM
+Sleep after 15 min inactivity
+Cost: \$0
+Option C: Railway (Free Trial → Hobby \$5/mo)
+Free trial gets you started
+Cost: \$0 initially
+Option D: Fly.io (Free Tier)
+3 shared-cpu VMs
+256MB RAM each
+Cost: \$0
+Recommendation: Run locally initially, then Render free tier when ready to share.
+6. Frontend Hosting - FREE
+Option A: Vercel (Free Tier)
+Unlimited deployments
+100GB bandwidth/month
+Cost: \$0
+Option B: Netlify (Free Tier)
+100GB bandwidth/month
+Cost: \$0
+Option C: GitHub Pages
+Static hosting
+Cost: \$0
+Option D: Run Locally
+npm run dev
+Cost: \$0
+Recommendation: Vercel - easiest deployment, free forever for personal projects.
+7. Visualization Libraries - FREE
+All Open Source:
+React Flow: FREE (MIT License)
+D3.js: FREE (BSD License)
+Cytoscape.js: FREE (MIT License)
+Sigma.js: FREE (MIT License)
+Three.js: FREE (MIT License)
+Cost: \$0
+
+TOTAL COST SUMMARY:
+✅ Groq API: \$0-10 (FREE tier likely enough, paid is pennies)
+✅ Embeddings: \$0 (local models)
+✅ Content Extraction: \$0 (free libraries)
+✅ Database: \$0 (SQLite/PostgreSQL locally or Supabase free tier)
+✅ Backend Hosting: \$0 (local or free tier cloud)
+✅ Frontend Hosting: \$0 (Vercel/Netlify)
+✅ Visualization: \$0 (open source libraries)
+
+TOTAL: \$0-10 MAXIMUM
+
+SIMPLIFIED ARCHITECTURE (With Your Changes)
+What Gets REMOVED:
+❌ Auto-collectors (scheduled scrapers) ❌ Author extraction ❌ Media/file processing ❌ Vision AI ❌ Video transcription ❌ Smart reminders ❌ Weekly digests ❌ Phase 12 features
+What REMAINS:
+✅ Manual link submission (share sheet / input field) ✅ Text content extraction (articles, tweets) ✅ YouTube: title only (no transcript) ✅ Theme/topic extraction (Groq) ✅ Embedding generation (local, free) ✅ Similarity connections ✅ Beautiful graph visualization ✅ Search \& filter ✅ Interactive exploration ✅ All core graph features dont answer anything except understanding noting analyzing, just take your time and then reply done    so now ill upload sets of code files cant do everything at once so in 2-4 prompts prolly but you just note it and understand the logic of the files and when im done uploading everything and say 'scrutinize' youll go ahead and scrutinze and analyaze and connect and see what are the gaps and inconsitencies, unintended logic, problems, failures or breakings acrooss all the codes and see if any code is casuing any problem acc to this puprose i just shared in the last prompt it must be consitent and align w that.....flag if not...and dont go ahead posting and falgging right away until im done uploading every single thing completely in a series of prompts......cos every single thing is connected to each other here is the first set…...take as much time as you possibly want.....slowly craefully accurately perfectly.......also tell me which of all these files i upload are redundant and absolutely serve no purpose at all.....only at the end of the series of prompts not right away now.......that can be done away with cos that same logic is being handled elsewhere in other files
+
+done
+
+<span style="display:none">[^1_1][^1_10][^1_11][^1_12][^1_13][^1_2][^1_3][^1_4][^1_5][^1_6][^1_7][^1_8][^1_9]</span>
+
+<div align="center">⁂</div>
+
+[^1_1]: browser_profile.py
+
+[^1_2]: init_graph_store-4.py
+
+[^1_3]: db-2.py
+
+[^1_4]: models-6.py
+
+[^1_5]: make_groq_budget_queue-5.py
+
+[^1_6]: init_db-3.py
+
+[^1_7]: seed_llm_processed_from_outputs90-7.py
+
+[^1_8]: canonicalize-8.py
+
+[^1_9]: import_txt_all-10.py
+
+[^1_10]: title_from_url-12.py
+
+[^1_11]: priority-11.py
+
+[^1_12]: import_txt_90-9.py
+
+[^1_13]: truncate-13.py
+
+
+---
+
+# you must read every and anaalyse every single document/code file i upload, 13 in the last......10 now, and more to come
+
+done
+
+<span style="display:none">[^2_1][^2_10][^2_11][^2_12][^2_2][^2_3][^2_4][^2_5][^2_6][^2_7][^2_8][^2_9]</span>
+
+<div align="center">⁂</div>
+
+[^2_1]: crawl_all-2.py
+
+[^2_2]: crawl_90.py
+
+[^2_3]: make_batch_all-4.py
+
+[^2_4]: make_batch_90-3.py
+
+[^2_5]: run_groq_90-7.py
+
+[^2_6]: reddit_crawl-6.py
+
+[^2_7]: make_batch_x-5.py
+
+[^2_8]: run_groq_all-8.py
+
+[^2_9]: run_groq_x-9.py
+
+[^2_10]: x_crawl-10.py
+
+[^2_11]: linkedin_crawl-11.py
+
+[^2_12]: make_batch_linkedin-12.py
+
+
+---
+
+# 26th ""import json
+
+import os
+import time
+from pathlib import Path
+import httpx
+from dotenv import load_dotenv
+from sqlalchemy import create_engine, text
+from groq import Groq
+from app.run_groq_all import RESPONSE_FORMAT
+import csv
+from typing import Any
+
+load_dotenv()
+
+DB_PATH = r"D:\\My Docs\\Product Management\\P4\\Working Code\\max sophisticated\\backend\\data\\kg.sqlite"
+
+IN_PATH = Path(__file__).resolve().parents[1] / "data" / "groq_batch_linkedin.jsonl"
+OUT_PATH = Path(__file__).resolve().parents[1] / "data" / "groq_batch_linkedin_outputs.jsonl"
+INCOMPLETE_OUT_PATH = OUT_PATH.with_name(OUT_PATH.stem + "groq_batch_linkedin_incomplete.jsonl")
+CSV_OUT_PATH = OUT_PATH.with_suffix(".csv")
+\#SCHEMA_ENFORCED = True
+
+DEFAULT_MODEL = "openai/gpt-oss-120b"
+URL = "https://api.groq.com/openai/v1/chat/completions"
+DEFAULT_MAX_COMPLETION_TOKENS = 2493
+
+# ---------- helpers (UNCHANGED) ----------
+
+def \_safe_json_loads(s: str) -> dict[str, Any] | None:
+try:
+value = json.loads(s)
+return value if isinstance(value, dict) else None
+except Exception:
+return None
+
+def \_postfill_defaults(parsed: dict[str, Any] | None) -> dict$$
+str, Any
+$$:
+
+if parsed is None:
+parsed = {}
+
+parsed.setdefault("root", {"label": "", "intellectual_need": "Learn", "why_saved": ""})
+parsed.setdefault("domains", [])
+parsed.setdefault("themes", [])
+parsed.setdefault("concepts", [])
+parsed.setdefault("micro_insights", [])
+parsed.setdefault(
+"quality_flags",
+{
+"content_thin": False,
+"access_blocked_or_paywalled": False,
+"extraction_suspect": False,
+},
+)
+return parsed
+
+def ensure_llm_tables(engine):
+with engine.begin() as conn:
+conn.execute(text("""
+CREATE TABLE IF NOT EXISTS llm_outputs (
+saved_item_id     TEXT PRIMARY KEY,
+canonical_url     TEXT,
+model             TEXT,
+content           TEXT,
+parsed_json       TEXT,
+raw_response_json TEXT,
+http_status       INTEGER,
+attempts          INTEGER,
+content_mode      TEXT,
+created_at        TEXT DEFAULT (datetime('now'))
+);
+"""))
+conn.execute(text("""
+CREATE TABLE IF NOT EXISTS llm_processed (
+saved_item_id TEXT PRIMARY KEY,
+processed_at  TEXT
+);
+"""))
+
+def save_to_db(engine, result: dict):
+sid = result.get("id")
+if not sid:
+return
+with engine.begin() as conn:
+conn.execute(text("""
+INSERT OR REPLACE INTO llm_outputs
+(saved_item_id, canonical_url, model, content, parsed_json, raw_response_json, http_status, attempts, content_mode, created_at)
+VALUES (:id, :url, :model, :content, :parsed, :raw, :http_status, :attempts, :content_mode, datetime('now'))
+"""), {
+"id": sid,
+"url": result.get("canonical_url"),
+"model": result.get("model"),
+"content": result.get("assistant_content"),
+"parsed": json.dumps(result.get("parsed"), ensure_ascii=False) if result.get("parsed") else None,
+"raw": json.dumps(result.get("raw"), ensure_ascii=False) if isinstance(result.get("raw"), dict) else (result.get("raw") or ""),
+"http_status": result.get("http_status"),
+"attempts": result.get("attempts"),
+"content_mode": result.get("content_mode"),
+})
+
+if result.get("http_status") and result["http_status"] < 400 and result.get("parsed"):
+conn.execute(text("""
+INSERT OR REPLACE INTO llm_processed (saved_item_id, processed_at)
+VALUES (:id, datetime('now'))
+"""), {"id": sid})
+
+# ---------- main ----------
+
+def main():
+api_key = os.getenv("GROQ_API_KEY")
+if not api_key:
+raise RuntimeError("Missing GROQ_API_KEY")
+
+if not IN_PATH.exists():
+raise FileNotFoundError(f"Missing input: {IN_PATH}")
+
+OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+engine = create_engine(f"sqlite:///{DB_PATH}")
+ensure_llm_tables(engine)
+
+headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+timeout = httpx.Timeout(60.0, read=180.0)
+
+with httpx.Client(headers=headers, timeout=timeout) as client, \
+IN_PATH.open("r", encoding="utf-8") as fin, \
+OUT_PATH.open("w", encoding="utf-8") as fout, \
+CSV_OUT_PATH.open("w", encoding="utf-8", newline="") as fcsv:
+
+interrupted = False
+
+try:
+csv_writer = None
+
+for i, line in enumerate(fin, start=1):
+job = json.loads(line)
+
+model = job.get("model") or DEFAULT_MODEL
+max_comp = int(job.get("max_completion_tokens") or DEFAULT_MAX_COMPLETION_TOKENS)
+
+body = {
+"model": model,
+"messages": job.get("messages") or [],
+"max_tokens": max_comp,
+"temperature": 0.0,
+"top_p": 1.0,
+"n": 1,
+"stop": None,
+"response_format": RESPONSE_FORMAT,
+}
+
+result = {
+"id": job.get("id"),
+"canonical_url": job.get("canonical_url"),
+"source": job.get("source"),
+"model": model,
+"max_completion_tokens": max_comp,
+"http_status": None,
+"attempts": 0,
+"raw": None,
+"error": None,
+"assistant_content": None,
+"parsed": None,
+"content_mode": job.get("content_mode"),
+}
+
+if csv_writer is None:
+csv_writer = csv.DictWriter(
+fcsv,
+fieldnames=list(result.keys()),
+extrasaction="ignore",
+)
+csv_writer.writeheader()
+
+max_attempts = 3
+backoff_s = 1.5
+r = None
+last_error_text = None
+
+for attempt in range(1, max_attempts + 1):
+result["attempts"] = attempt
+try:
+r = client.post(URL, json=body)
+except httpx.HTTPError as e:
+last_error_text = str(e)
+time.sleep(backoff_s * attempt)
+continue
+
+result["http_status"] = r.status_code
+if r.status_code < 400:
+break
+
+last_error_text = r.text or ""
+
+retryable = r.status_code in (429, 500, 502, 503)
+if r.status_code == 400 and '"code":"json_validate_failed"' in last_error_text:
+retryable = True
+
+if retryable and attempt < max_attempts:
+time.sleep(backoff_s * attempt)
+continue
+break
+
+if r is None:
+result["error"] = last_error_text or "httpx_error"
+result["raw"] = last_error_text
+elif r.status_code < 400:
+raw = r.json()
+result["raw"] = raw
+content = (
+(raw.get("choices", [{}])[0].get("message", {}) or {}).get("content")
+or ""
+)
+result["assistant_content"] = content
+parsed = \_safe_json_loads(content) if content else {}
+result["parsed"] = \_postfill_defaults(parsed)
+print(f"OK {i}: {job.get('canonical_url')}")
+else:
+result["raw"] = r.text
+result["error"] = "http_error"
+print(f"FAIL {i}: status={r.status_code}")
+print("ERROR BODY:", (r.text or "")[:2000])
+
+fout.write(json.dumps(result, ensure_ascii=False) + "\\n")
+fout.flush()
+csv_writer.writerow(result)
+fcsv.flush()
+
+save_to_db(engine, result)
+time.sleep(2.2)
+
+except KeyboardInterrupt:
+interrupted = True
+fout.flush()
+OUT_PATH.rename(INCOMPLETE_OUT_PATH)
+print(f"\\nINTERRUPTED — partial results saved to {INCOMPLETE_OUT_PATH}")
+
+if not interrupted:
+print(f"DONE: wrote outputs to {OUT_PATH}")
+
+if __name__ == "__main__":
+main()""...........................27th ""\# normalize_groq_output.py
+
+import json
+import hashlib
+from pathlib import Path
+import re
+import argparse
+
+def stable_source_node_id(canonical_url: str) -> str:
+"""Source node = one per URL"""
+h = hashlib.sha1(canonical_url.encode("utf-8")).hexdigest()
+return f"source\_{h}"
+
+def \_norm_concept_name(s: str) -> str:
+s = (s or "").strip().lower()
+s = re.sub(r"\\s+", " ", s)                 \# collapse whitespace
+s = re.sub(r"[^\\w\\s-/+.\#]", "", s)        \# drop most punctuation, keep useful chars
+return s.strip()
+
+def stable_concept_node_id(concept_type: str, concept_name: str) -> str | None:
+"""Concept node = stable across URLs"""
+clean_type = (concept_type or "Concept").strip().lower()
+clean_name = _norm_concept_name(concept_name)
+
+if not clean_name:
+return None
+
+identity = f"{clean_type}||{clean_name}"
+h = hashlib.sha1(identity.encode("utf-8")).hexdigest()[:12]
+return f"concept_{clean_type}\_{h}"
+
+def extract_assistant_json_text(obj: dict) -> str | None:
+s = obj.get("assistant_content")
+if isinstance(s, str) and s.strip():
+return s.strip()
+
+raw = obj.get("raw")
+if isinstance(raw, dict):
+choices = raw.get("choices")
+if isinstance(choices, list) and choices:
+msg = choices[0].get("message") if isinstance(choices[0], dict) else None
+if isinstance(msg, dict):
+s2 = msg.get("content")
+if isinstance(s2, str) and s2.strip():
+return s2.strip()
+
+return None
+
+def try_parse_json(s: str | None) -> tuple$$
+dict | None, str | None
+$$:
+
+if not s:
+return None, "missing_assistant_content"
+try:
+return json.loads(s), None
+except Exception as e:
+return None, f"json_loads_failed: {type(e).__name__}: {e}"
+
+def \_as_confidence(x):
+"""Return float in [0,1] else None (unknown)."""
+if x is None:
+return None
+try:
+v = float(x)
+except Exception:
+return None
+if 0.0 \<= v \<= 1.0:
+return v
+return None
+
+def extract_concepts_from_cognitive_map(cognitive_map: dict | None) -> list$$
+dict
+$$:
+
+"""Extract all concepts/themes/domains from cognitive map"""
+if not isinstance(cognitive_map, dict):
+return []
+
+concepts = []
+
+\# Domains (tier 1)
+domains = cognitive_map.get("domains") or []
+if isinstance(domains, list):
+for d in domains:
+if isinstance(d, dict) and d.get("name"):
+concepts.append({
+"type": "Domain",
+"name": d["name"],
+"tier": 1,
+"confidence": \_as_confidence(d.get("confidence")),
+})
+
+\# Themes (tier 2)
+themes = cognitive_map.get("themes") or []
+if isinstance(themes, list):
+for t in themes:
+if isinstance(t, dict) and t.get("name"):
+concepts.append({
+"type": t.get("type", "Theme"),
+"name": t["name"],
+"tier": 2,
+"confidence": \_as_confidence(t.get("confidence")),
+})
+
+\# Concepts (tier 3)
+concept_list = cognitive_map.get("concepts") or []
+if isinstance(concept_list, list):
+for c in concept_list:
+if isinstance(c, dict) and c.get("name"):
+concepts.append({
+"type": c.get("type", "Concept"),
+"name": c["name"],
+"tier": 3,
+"confidence": \_as_confidence(c.get("confidence")),
+})
+
+\# Micro-insights (tier 4)
+micro = cognitive_map.get("micro_insights") or []
+if isinstance(micro, list):
+for m in micro:
+if isinstance(m, dict) and m.get("text"):
+concepts.append({
+"type": "Insight",
+"name": m["text"][:100],
+"tier": 4,
+"confidence": \_as_confidence(m.get("confidence")),
+})
+
+return concepts
+
+def parse_args() -> argparse.Namespace:
+p = argparse.ArgumentParser()
+p.add_argument("--in", dest="in_path", required=True, help="Path to Groq output JSONL")
+return p.parse_args()
+
+def main():
+args = parse_args()
+in_path = Path(args.in_path)
+if not in_path.is_absolute():
+in_path = Path(__file__).resolve().parents[1] / in_path
+out_path = in_path.with_name(in_path.stem + ".normalized.jsonl")
+
+total = 0
+bad = 0
+
+with in_path.open("r", encoding="utf-8") as f_in, out_path.open("w", encoding="utf-8") as f_out:
+for line in f_in:
+line = line.strip()
+if not line:
+continue
+
+total += 1
+obj = json.loads(line)
+
+canonical_url = (obj.get("canonical_url") or "").strip()
+if not canonical_url:
+bad += 1
+continue
+
+source_node_id = stable_source_node_id(canonical_url)
+
+assistant_text = extract_assistant_json_text(obj)
+cognitive_map, parse_err = try_parse_json(assistant_text)
+
+label = None
+if isinstance(cognitive_map, dict):
+root = cognitive_map.get("root")
+if isinstance(root, dict):
+label = root.get("label")
+
+\# Extract concepts and create concept nodes
+concepts = extract_concepts_from_cognitive_map(cognitive_map)
+concept_nodes = []
+
+for concept in concepts:
+concept_id = stable_concept_node_id(concept["type"], concept["name"])
+if concept_id:
+concept_nodes.append({
+"id": concept_id,
+"type": concept["type"],
+"name": concept["name"],
+"tier": concept["tier"],
+"confidence": concept["confidence"]
+})
+
+out_obj = {
+"id": obj.get("id"),
+
+"source_node": {
+"id": source_node_id,
+"name": label or canonical_url,
+"canonical_url": canonical_url,
+"type": "source"
+},
+
+"concept_nodes": concept_nodes,
+
+"groq_output": obj,
+"cognitive_map": cognitive_map,
+}
+
+if parse_err:
+out_obj["normalize_warning"] = parse_err
+bad += 1
+
+f_out.write(json.dumps(out_obj, ensure_ascii=False) + "\\n")
+
+print(f"Wrote: {out_path}")
+print(f"Rows: {total}, warnings/failed-parse: {bad}")
+
+if __name__ == "__main__":
+main()""
+
+done[^3_1]
+
+<div align="center">⁂</div>
+
+[^3_1]: linkedin_crawl-11.py
+
+
+---
+
+# 28th ""\# graph_ingest_incremental.py
+
+import os
+import argparse
+import json
+import sqlite3
+from pathlib import Path
+from typing import Any
+import numpy as np
+from sentence_transformers import SentenceTransformer
+from sqlalchemy import create_engine, text
+from sqlalchemy.engine import Engine
+from migration.db_factory import get_engine
+from migration.config import PRIMARY
+from dotenv import load_dotenv
+
+load_dotenv()
+
+MODEL_NAME_DEFAULT = "sentence-transformers/all-MiniLM-L6-v2"
+TOP_K_DEFAULT = 8
+MIN_SIM_DEFAULT = 0.55
+
+def \_safe_list(x):
+return x if isinstance(x, list) else []
+
+def build_source_embedding_text(obj: dict) -> str:
+"""Text for source node embedding"""
+source_node = obj.get("source_node") or {}
+cm = obj.get("cognitive_map") or {}
+root = cm.get("root") if isinstance(cm, dict) else {}
+
+domains = \_safe_list(cm.get("domains")) if isinstance(cm, dict) else []
+themes = \_safe_list(cm.get("themes")) if isinstance(cm, dict) else []
+concepts = \_safe_list(cm.get("concepts")) if isinstance(cm, dict) else []
+micro = \_safe_list(cm.get("micro_insights")) if isinstance(cm, dict) else []
+
+parts = []
+parts.append(f"URL: {source_node.get('canonical_url') or ''}")
+
+if isinstance(root, dict):
+parts.append(f"Label: {root.get('label') or ''}")
+parts.append(f"Need: {root.get('intellectual_need') or ''}")
+parts.append(f"Why: {root.get('why_saved') or ''}")
+
+if domains:
+parts.append(
+"Domains: " + "; ".join([d.get("name", "") for d in domains if isinstance(d, dict) and d.get("name")])
+)
+if themes:
+parts.append(
+"Themes: " + "; ".join([t.get("name", "") for t in themes if isinstance(t, dict) and t.get("name")])
+)
+if concepts:
+parts.append(
+"Concepts: " + "; ".join([c.get("name", "") for c in concepts if isinstance(c, dict) and c.get("name")])
+)
+if micro:
+parts.append(
+"Micro: " + " | ".join([m.get("text", "") for m in micro if isinstance(m, dict) and m.get("text")])
+)
+
+return "\\n".join([p for p in parts if p.strip()])
+
+def build_concept_embedding_text(concept: dict) -> str:
+"""Text for concept node embedding"""
+return f"Type: {concept.get('type') or ''}\\nName: {concept.get('name') or ''}\\nTier: {concept.get('tier', '')}"
+
+def l2_normalize(a: np.ndarray) -> np.ndarray:
+a = a.astype(np.float32)
+n = np.linalg.norm(a, axis=1, keepdims=True)
+return a / np.clip(n, 1e-12, None)
+
+def ensure_schema(con: sqlite3.Connection) -> None:
+cur = con.cursor()
+
+\# Source nodes (one per URL)
+cur.execute(
+"""
+CREATE TABLE IF NOT EXISTS source_nodes (
+node_num INTEGER PRIMARY KEY AUTOINCREMENT,
+node_id TEXT NOT NULL UNIQUE,
+canonical_url TEXT NOT NULL UNIQUE,
+name TEXT,
+created_at TEXT DEFAULT (datetime('now')),
+first_seen_batch TEXT,
+last_seen_batch TEXT
+);
+"""
+)
+cur.execute("CREATE UNIQUE INDEX IF NOT EXISTS ux_source_nodes_node_id ON source_nodes(node_id);")
+cur.execute("CREATE UNIQUE INDEX IF NOT EXISTS ux_source_nodes_url ON source_nodes(canonical_url);")
+
+\# Concept nodes (one per unique concept)
+cur.execute(
+"""
+CREATE TABLE IF NOT EXISTS concept_nodes (
+node_num INTEGER PRIMARY KEY AUTOINCREMENT,
+node_id TEXT NOT NULL UNIQUE,
+concept_type TEXT NOT NULL,
+name TEXT NOT NULL,
+tier INTEGER,
+created_at TEXT DEFAULT (datetime('now')),
+first_seen_batch TEXT,
+last_seen_batch TEXT
+);
+"""
+)
+cur.execute("CREATE UNIQUE INDEX IF NOT EXISTS ux_concept_nodes_node_id ON concept_nodes(node_id);")
+cur.execute("CREATE INDEX IF NOT EXISTS ix_concept_nodes_type ON concept_nodes(concept_type);")
+cur.execute("CREATE INDEX IF NOT EXISTS ix_concept_nodes_tier ON concept_nodes(tier);")
+
+\# Source payloads
+cur.execute(
+"""
+CREATE TABLE IF NOT EXISTS source_payloads (
+source_node_id TEXT NOT NULL,
+batch_id TEXT NOT NULL,
+canonical_url TEXT,
+groq_output_json TEXT,
+cognitive_map_json TEXT,
+updated_at TEXT DEFAULT (datetime('now')),
+PRIMARY KEY (source_node_id, batch_id)
+);
+"""
+)
+
+\# Source embeddings
+cur.execute(
+"""
+CREATE TABLE IF NOT EXISTS source_embeddings (
+node_id TEXT NOT NULL,
+model TEXT NOT NULL,
+dim INTEGER NOT NULL,
+embedding_json TEXT NOT NULL,
+updated_at TEXT DEFAULT (datetime('now')),
+PRIMARY KEY (node_id, model)
+);
+"""
+)
+
+\# Concept embeddings
+cur.execute(
+"""
+CREATE TABLE IF NOT EXISTS concept_embeddings (
+node_id TEXT NOT NULL,
+model TEXT NOT NULL,
+dim INTEGER NOT NULL,
+embedding_json TEXT NOT NULL,
+updated_at TEXT DEFAULT (datetime('now')),
+PRIMARY KEY (node_id, model)
+);
+"""
+)
+
+\# Source -> Concept edges (mentions)  [confidence is now NULLABLE]
+cur.execute(
+"""
+CREATE TABLE IF NOT EXISTS source_concept_edges (
+source_node_id TEXT NOT NULL,
+concept_node_id TEXT NOT NULL,
+confidence REAL,
+batch_id TEXT,
+updated_at TEXT DEFAULT (datetime('now')),
+PRIMARY KEY (source_node_id, concept_node_id)
+);
+"""
+)
+cur.execute("CREATE INDEX IF NOT EXISTS ix_sc_edges_source ON source_concept_edges(source_node_id);")
+cur.execute("CREATE INDEX IF NOT EXISTS ix_sc_edges_concept ON source_concept_edges(concept_node_id);")
+
+\# Concept \<-> Concept edges (semantic similarity)
+cur.execute(
+"""
+CREATE TABLE IF NOT EXISTS concept_edges (
+source_node_id TEXT NOT NULL,
+target_node_id TEXT NOT NULL,
+method TEXT NOT NULL,
+strength REAL NOT NULL,
+batch_id TEXT,
+updated_at TEXT DEFAULT (datetime('now')),
+PRIMARY KEY (source_node_id, target_node_id, method)
+);
+"""
+)
+
+\# Source \<-> Source edges (document similarity)
+cur.execute(
+"""
+CREATE TABLE IF NOT EXISTS source_edges (
+source_node_id TEXT NOT NULL,
+target_node_id TEXT NOT NULL,
+method TEXT NOT NULL,
+strength REAL NOT NULL,
+batch_id TEXT,
+updated_at TEXT DEFAULT (datetime('now')),
+PRIMARY KEY (source_node_id, target_node_id, method)
+);
+"""
+)
+
+\# Global concept stats (doc frequency)
+cur.execute(
+"""
+CREATE TABLE IF NOT EXISTS concept_stats (
+concept_node_id TEXT PRIMARY KEY,
+doc_freq INTEGER NOT NULL,
+updated_at TEXT DEFAULT (datetime('now'))
+);
+"""
+)
+cur.execute("CREATE INDEX IF NOT EXISTS ix_concept_stats_docfreq ON concept_stats(doc_freq);")
+
+con.commit()
+
+def parse_args() -> argparse.Namespace:
+p = argparse.ArgumentParser()
+p.add_argument("--in", dest="in_path", required=True, help="Path to \*20r_outputs.normalized.jsonl") \# change every batch
+p.add_argument("--db", dest="db_path", default="data/graph_store.sqlite")
+p.add_argument("--model", dest="model_name", default=MODEL_NAME_DEFAULT)
+p.add_argument("--top-k", dest="top_k", type=int, default=TOP_K_DEFAULT)
+p.add_argument("--min-sim", dest="min_sim", type=float, default=MIN_SIM_DEFAULT)
+p.add_argument("--debug", action="store_true", help="Print edge-build diagnostics")
+return p.parse_args()
+
+def \_update_concept_doc_freq(cur: sqlite3.Cursor, concept_ids: list[str]) -> None:
+"""Update doc_freq only for concepts touched in this batch."""
+if not concept_ids:
+return
+
+placeholders = ",".join(["?"] * len(concept_ids))
+rows = cur.execute(
+f"""
+SELECT concept_node_id, COUNT(DISTINCT source_node_id) AS doc_freq
+FROM source_concept_edges
+WHERE concept_node_id IN ({placeholders})
+GROUP BY concept_node_id
+""",
+concept_ids,
+).fetchall()
+
+for concept_node_id, doc_freq in rows:
+cur.execute(
+"""
+INSERT INTO concept_stats (concept_node_id, doc_freq, updated_at)
+VALUES (?, ?, datetime('now'))
+ON CONFLICT(concept_node_id) DO UPDATE SET
+doc_freq = excluded.doc_freq,
+updated_at = datetime('now')
+""",
+(concept_node_id, int(doc_freq)),
+)
+
+def get_pg_mirror_engine() -> Engine:
+db_url = os.getenv("DATABASE_URL") or os.getenv("KG_PRIMARY_DATABASE_URL")
+if not db_url:
+raise RuntimeError("DATABASE_URL or KG_PRIMARY_DATABASE_URL is not set")
+
+engine = create_engine(db_url, future=True, pool_pre_ping=True)
+
+if engine.dialect.name != "postgresql":
+raise RuntimeError(f"Expected PostgreSQL mirror, got {engine.dialect.name}")
+
+return engine
+
+def \_sqlite_rows(con: sqlite3.Connection, sql: str, params=()) -> list$$
+dict
+$$:
+
+return [dict(r) for r in con.execute(sql, params).fetchall()]
+
+def \_sqlite_rows_for_ids(con: sqlite3.Connection, sql_prefix: str, ids: list[str], tail_sql: str = "", extra_params=()) -> list$$
+dict
+$$:
+
+if not ids:
+return []
+placeholders = ",".join(["?"] * len(ids))
+sql = f"{sql_prefix} ({placeholders}) {tail_sql}"
+params = [\*ids, \*extra_params]
+return [dict(r) for r in con.execute(sql, params).fetchall()]
+
+def mirror_batch_to_postgres(
+con: sqlite3.Connection,
+batch_id: str,
+model_name: str,
+source_ids: list[str],
+concept_ids: list[str],
+
+) -> dict$$
+str, int
+$$:
+
+counts = {
+"source_nodes": 0,
+"concept_nodes": 0,
+"source_payloads": 0,
+"source_concept_edges": 0,
+"concept_edges": 0,
+"source_edges": 0,
+"source_embeddings": 0,
+"concept_embeddings": 0,
+"concept_stats": 0,
+}
+
+pg_engine = get_pg_mirror_engine()
+if pg_engine is None:
+return counts
+
+source_ids = sorted(set(source_ids))
+concept_ids = sorted(set(concept_ids))
+
+source_nodes = \_sqlite_rows(
+con,
+"""
+SELECT node_id, canonical_url, name, created_at, first_seen_batch, last_seen_batch
+FROM source_nodes
+WHERE last_seen_batch = ?
+""",
+(batch_id,),
+)
+
+concept_nodes = \_sqlite_rows(
+con,
+"""
+SELECT node_id, concept_type, name, tier, created_at, first_seen_batch, last_seen_batch
+FROM concept_nodes
+WHERE last_seen_batch = ?
+""",
+(batch_id,),
+)
+
+source_payloads = \_sqlite_rows(
+con,
+"""
+SELECT source_node_id, batch_id, canonical_url, groq_output_json, cognitive_map_json, updated_at
+FROM source_payloads
+WHERE batch_id = ?
+""",
+(batch_id,),
+)
+
+source_concept_edges = \_sqlite_rows(
+con,
+"""
+SELECT source_node_id, concept_node_id, confidence, batch_id, updated_at
+FROM source_concept_edges
+WHERE batch_id = ?
+""",
+(batch_id,),
+)
+
+concept_edges = \_sqlite_rows(
+con,
+"""
+SELECT source_node_id, target_node_id, method, strength, batch_id, updated_at
+FROM concept_edges
+WHERE batch_id = ?
+""",
+(batch_id,),
+)
+
+source_edges = \_sqlite_rows(
+con,
+"""
+SELECT source_node_id, target_node_id, method, strength, batch_id, updated_at
+FROM source_edges
+WHERE batch_id = ?
+""",
+(batch_id,),
+)
+
+source_embeddings = \_sqlite_rows_for_ids(
+con,
+"""
+SELECT node_id, model, dim, embedding_json, updated_at
+FROM source_embeddings
+WHERE node_id IN
+""",
+source_ids,
+"AND model = ?",
+(model_name,),
+)
+
+concept_embeddings = \_sqlite_rows_for_ids(
+con,
+"""
+SELECT node_id, model, dim, embedding_json, updated_at
+FROM concept_embeddings
+WHERE node_id IN
+""",
+concept_ids,
+"AND model = ?",
+(model_name,),
+)
+
+concept_stats = \_sqlite_rows_for_ids(
+con,
+"""
+SELECT concept_node_id, doc_freq, updated_at
+FROM concept_stats
+WHERE concept_node_id IN
+""",
+concept_ids,
+)
+
+with pg_engine.begin() as pg:
+if source_nodes:
+pg.execute(text("""..."""), source_nodes)
+
+if concept_nodes:
+pg.execute(text("""..."""), concept_nodes)
+
+if source_payloads:
+pg.execute(text("""..."""), source_payloads)
+
+if source_concept_edges:
+pg.execute(text("""..."""), source_concept_edges)
+
+if source_embeddings:
+pg.execute(text("""..."""), source_embeddings)
+
+if concept_embeddings:
+pg.execute(text("""..."""), concept_embeddings)
+
+if concept_edges:
+pg.execute(text("""..."""), concept_edges)
+
+if source_edges:
+pg.execute(text("""..."""), source_edges)
+
+if concept_stats:
+pg.execute(text("""..."""), concept_stats)
+
+counts = {
+"source_nodes": len(source_nodes),
+"concept_nodes": len(concept_nodes),
+"source_payloads": len(source_payloads),
+"source_concept_edges": len(source_concept_edges),
+"concept_edges": len(concept_edges),
+"source_edges": len(source_edges),
+"source_embeddings": len(source_embeddings),
+"concept_embeddings": len(concept_embeddings),
+"concept_stats": len(concept_stats),
+}
+return counts
+
+def main() -> None:
+args = parse_args()
+
+batch_normalized_jsonl = Path(args.in_path)
+batch_id = batch_normalized_jsonl.stem
+
+db_path = Path(args.db_path)
+db_path.parent.mkdir(parents=True, exist_ok=True)
+
+con = sqlite3.connect(db_path)
+con.row_factory = sqlite3.Row
+con.execute("PRAGMA foreign_keys=ON;")
+cur = con.cursor()
+
+ensure_schema(con)
+
+\# Read batch
+
+batch_objs: list$$
+dict[str, Any]
+$$ = []
+
+with batch_normalized_jsonl.open("r", encoding="utf-8") as f:
+for line in f:
+line = line.strip()
+if not line:
+continue
+obj = json.loads(line)
+
+sn = obj.get("source_node") or {}
+canonical_url = (sn.get("canonical_url") or "").strip()
+if not canonical_url:
+continue
+
+batch_objs.append(obj)
+
+if not batch_objs:
+con.close()
+print("No usable rows found.")
+return
+
+\# Upsert source nodes + payloads
+for obj in batch_objs:
+sn = obj.get("source_node") or {}
+
+cur.execute(
+"""
+INSERT INTO source_nodes (node_id, canonical_url, name, first_seen_batch, last_seen_batch)
+VALUES (?, ?, ?, ?, ?)
+ON CONFLICT(node_id) DO UPDATE SET
+name = COALESCE(excluded.name, source_nodes.name),
+last_seen_batch = excluded.last_seen_batch
+""",
+(sn["id"], sn["canonical_url"], sn["name"], batch_id, batch_id),
+)
+
+cm = obj.get("cognitive_map")
+cm_json = json.dumps(cm, ensure_ascii=False) if isinstance(cm, dict) else None
+
+cur.execute(
+"""
+INSERT INTO source_payloads (source_node_id, batch_id, canonical_url, groq_output_json, cognitive_map_json, updated_at)
+VALUES (?, ?, ?, ?, ?, datetime('now'))
+ON CONFLICT(source_node_id, batch_id) DO UPDATE SET
+canonical_url = excluded.canonical_url,
+groq_output_json = excluded.groq_output_json,
+cognitive_map_json = excluded.cognitive_map_json,
+updated_at = datetime('now')
+""",
+(
+sn["id"],
+batch_id,
+sn["canonical_url"],
+json.dumps(obj.get("groq_output"), ensure_ascii=False),
+cm_json,
+),
+)
+
+\# Upsert concept nodes (dedupe within batch)
+all_concept_nodes: dict[str, dict] = {}
+for obj in batch_objs:
+for cn in (obj.get("concept_nodes") or []):
+cid = cn["id"]
+if cid not in all_concept_nodes:
+all_concept_nodes[cid] = cn
+
+for cid, cn in all_concept_nodes.items():
+cur.execute(
+"""
+INSERT INTO concept_nodes (node_id, concept_type, name, tier, first_seen_batch, last_seen_batch)
+VALUES (?, ?, ?, ?, ?, ?)
+ON CONFLICT(node_id) DO UPDATE SET
+last_seen_batch = excluded.last_seen_batch
+""",
+(cn["id"], cn["type"], cn["name"], cn["tier"], batch_id, batch_id),
+)
+
+\# Create / update source -> concept edges (mentions)
+batch_concept_ids_set = set()
+for obj in batch_objs:
+sn = obj.get("source_node") or {}
+concept_nodes = obj.get("concept_nodes") or []
+
+for cn in concept_nodes:
+batch_concept_ids_set.add(cn["id"])
+cur.execute(
+"""
+INSERT INTO source_concept_edges (source_node_id, concept_node_id, confidence, batch_id, updated_at)
+VALUES (?, ?, ?, ?, datetime('now'))
+ON CONFLICT(source_node_id, concept_node_id) DO UPDATE SET
+confidence = excluded.confidence,
+batch_id = excluded.batch_id,
+updated_at = datetime('now')
+""",
+(sn["id"], cn["id"], cn.get("confidence"), batch_id),
+)
+
+con.commit()
+
+\# Update global doc_freq only for concepts touched in this batch
+\_update_concept_doc_freq(cur, list(batch_concept_ids_set))
+con.commit()
+
+\# Embed sources (only missing)
+
+source_ids = $$
+obj["source_node"]["id"] for obj in batch_objs
+$$
+
+existing_sources = set()
+if source_ids:
+placeholders = ",".join(["?"] * len(source_ids))
+rows = cur.execute(
+f"SELECT node_id FROM source_embeddings WHERE model=? AND node_id IN ({placeholders})",
+[args.model_name, \*source_ids],
+).fetchall()
+existing_sources = {r[0] for r in rows}
+
+to_embed_sources = $$
+obj
+for obj in batch_objs
+if obj["source_node"]["id"] not in existing_sources and isinstance(obj.get("cognitive_map"), dict)
+$$
+
+if to_embed_sources:
+model = SentenceTransformer(args.model_name)
+texts = [build_source_embedding_text(obj) for obj in to_embed_sources]
+new_emb = model.encode(texts, batch_size=16, convert_to_numpy=True, show_progress_bar=True)
+new_emb = l2_normalize(new_emb)
+
+for obj, vec in zip(to_embed_sources, new_emb):
+sid = obj["source_node"]["id"]
+cur.execute(
+"""
+INSERT INTO source_embeddings (node_id, model, dim, embedding_json, updated_at)
+VALUES (?, ?, ?, ?, datetime('now'))
+ON CONFLICT(node_id, model) DO UPDATE SET
+dim = excluded.dim,
+embedding_json = excluded.embedding_json,
+updated_at = datetime('now')
+""",
+(sid, args.model_name, int(vec.shape[0]), json.dumps(vec.round(6).tolist())),
+)
+con.commit()
+
+\# Embed concepts (only missing)
+concept_ids = list(all_concept_nodes.keys())
+existing_concepts = set()
+if concept_ids:
+placeholders = ",".join(["?"] * len(concept_ids))
+rows = cur.execute(
+f"SELECT node_id FROM concept_embeddings WHERE model=? AND node_id IN ({placeholders})",
+[args.model_name, \*concept_ids],
+).fetchall()
+existing_concepts = {r[0] for r in rows}
+
+to_embed_concepts = [cn for cid, cn in all_concept_nodes.items() if cid not in existing_concepts]
+if to_embed_concepts:
+model = SentenceTransformer(args.model_name)
+texts = [build_concept_embedding_text(cn) for cn in to_embed_concepts]
+new_emb = model.encode(texts, batch_size=16, convert_to_numpy=True, show_progress_bar=True)
+new_emb = l2_normalize(new_emb)
+
+for cn, vec in zip(to_embed_concepts, new_emb):
+cur.execute(
+"""
+INSERT INTO concept_embeddings (node_id, model, dim, embedding_json, updated_at)
+VALUES (?, ?, ?, ?, datetime('now'))
+ON CONFLICT(node_id, model) DO UPDATE SET
+dim = excluded.dim,
+embedding_json = excluded.embedding_json,
+updated_at = datetime('now')
+""",
+(cn["id"], args.model_name, int(vec.shape[0]), json.dumps(vec.round(6).tolist())),
+)
+con.commit()
+
+\# Build concept \<-> concept edges for batch concepts against ALL concepts
+all_concept_rows = cur.execute(
+"SELECT node_id, embedding_json FROM concept_embeddings WHERE model=?",
+(args.model_name,),
+).fetchall()
+
+if len(all_concept_rows) >= 2 and concept_ids:
+
+all_concept_ids = $$
+r[0] for r in all_concept_rows
+$$
+
+all_concept_emb = np.array($$
+json.loads(r[1]) for r in all_concept_rows
+$$, dtype=np.float32)
+
+all_concept_emb = l2_normalize(all_concept_emb)
+
+idx_concept = {cid: i for i, cid in enumerate(all_concept_ids)}
+batch_concept_ids = list(all_concept_nodes.keys())
+
+for src_cid in batch_concept_ids:
+src_i = idx_concept.get(src_cid)
+if src_i is None:
+continue
+
+vec = all_concept_emb[src_i]
+scores = all_concept_emb @ vec
+scores[src_i] = -1.0
+order = np.argsort(-scores)
+
+added = 0
+for j in order:
+s = float(scores[int(j)])
+if s < args.min_sim:
+break
+if added >= args.top_k:
+break
+
+tgt_cid = all_concept_ids[int(j)]
+cur.execute(
+"""
+INSERT INTO concept_edges (source_node_id, target_node_id, method, strength, batch_id, updated_at)
+VALUES (?, ?, ?, ?, ?, datetime('now'))
+ON CONFLICT(source_node_id, target_node_id, method) DO UPDATE SET
+strength = excluded.strength,
+batch_id = excluded.batch_id,
+updated_at = datetime('now')
+""",
+(src_cid, tgt_cid, "embedding", round(s, 6), batch_id),
+)
+added += 1
+con.commit()
+
+\# Build source \<-> source edges for batch sources against ALL sources
+all_source_rows = cur.execute(
+"SELECT node_id, embedding_json FROM source_embeddings WHERE model=?",
+(args.model_name,),
+).fetchall()
+
+if len(all_source_rows) >= 2 and source_ids:
+
+all_source_ids = $$
+r[0] for r in all_source_rows
+$$
+
+all_source_emb = np.array($$
+json.loads(r[1]) for r in all_source_rows
+$$, dtype=np.float32)
+
+all_source_emb = l2_normalize(all_source_emb)
+
+idx_source = {sid: i for i, sid in enumerate(all_source_ids)}
+
+batch_source_ids = $$
+obj["source_node"]["id"] for obj in batch_objs
+$$
+
+for src_sid in batch_source_ids:
+src_i = idx_source.get(src_sid)
+if src_i is None:
+continue
+
+vec = all_source_emb[src_i]
+scores = all_source_emb @ vec
+scores[src_i] = -1.0
+order = np.argsort(-scores)
+
+added = 0
+for j in order:
+s = float(scores[int(j)])
+if s < args.min_sim:
+break
+if added >= args.top_k:
+break
+
+tgt_sid = all_source_ids[int(j)]
+cur.execute(
+"""
+INSERT INTO source_edges (source_node_id, target_node_id, method, strength, batch_id, updated_at)
+VALUES (?, ?, ?, ?, ?, datetime('now'))
+ON CONFLICT(source_node_id, target_node_id, method) DO UPDATE SET
+strength = excluded.strength,
+batch_id = excluded.batch_id,
+updated_at = datetime('now')
+""",
+(src_sid, tgt_sid, "embedding", round(s, 6), batch_id),
+)
+added += 1
+con.commit()
+
+mirror_counts = mirror_batch_to_postgres(
+con=con,
+batch_id=batch_id,
+model_name=args.model_name,
+source_ids=source_ids,
+concept_ids=concept_ids,
+)
+print(
+"OK mirrored batch to Postgres:",
+f"source_nodes={mirror_counts['source_nodes']},",
+f"concept_nodes={mirror_counts['concept_nodes']},",
+f"source_payloads={mirror_counts['source_payloads']},",
+f"source_concept_edges={mirror_counts['source_concept_edges']},",
+f"concept_edges={mirror_counts['concept_edges']},",
+f"source_edges={mirror_counts['source_edges']},",
+f"source_embeddings={mirror_counts['source_embeddings']},",
+f"concept_embeddings={mirror_counts['concept_embeddings']},",
+f"concept_stats={mirror_counts['concept_stats']}",
+)
+
+con.close()
+print(f"OK batch ingested: {batch_id}")
+print(f"Source nodes: {len(batch_objs)}, Concept nodes: {len(all_concept_nodes)}")
+
+if __name__ == "__main__":
+main()""...................29th ""\# parse_graph_store_to_visual_graph.py
+
+from __future__ import annotations
+import json
+import hashlib
+import re
+import sqlite3
+from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import urlparse
+
+def safe_json_loads(s: Optional[str]) -> Optional$$
+dict
+$$:
+
+if not s:
+return None
+try:
+return json.loads(s)
+except Exception:
+return None
+
+def norm_space(s: str) -> str:
+s = (s or "").strip()
+s = re.sub(r"\\s+", " ", s)
+return s
+
+def platform_from_url(url: str) -> str:
+host = (urlparse(url).netloc or "").lower()
+if "reddit.com" in host:
+return "reddit"
+if "youtube.com" in host or "youtu.be" in host:
+return "youtube"
+if "twitter.com" in host or "x.com" in host:
+return "twitter"
+if "linkedin.com" in host:
+return "linkedin"
+return "web"
+
+def stable_source_id(canonical_url: str) -> str:
+h = hashlib.sha1((canonical_url or "").encode("utf-8")).hexdigest()
+return f"source\_{h}"
+
+def norm_concept_name(s: str) -> str:
+s = (s or "").strip().lower()
+s = re.sub(r"\\s+", " ", s)
+s = re.sub(r"[^\\w\\s-/+.\#]", "", s)
+return s.strip()
+
+def stable_concept_id(concept_type: str, concept_name: str) -> Optional$$
+str
+$$:
+
+clean_type = (concept_type or "Concept").strip().lower()
+clean_name = norm_concept_name(concept_name)
+if not clean_name:
+return None
+identity = f"{clean_type}||{clean_name}"
+h = hashlib.sha1(identity.encode("utf-8")).hexdigest()[:12]
+return f"concept\_{clean_type}\_{h}"
+
+def stable_micro_id(source_id: str, micro_text: str) -> str:
+txt = (micro_text or "").strip()
+h = hashlib.sha1(txt.encode("utf-8")).hexdigest()[:12]
+return f"micro\_{source_id}\_{h}"
+
+def pick_root(cm: Optional[dict]) -> dict:
+if not isinstance(cm, dict):
+return {"label": "", "intellectual_need": "Learn", "why_saved": ""}
+
+root = cm.get("root")
+if not isinstance(root, dict):
+root = {}
+
+\# Handle both snake_case and older keys
+label = root.get("label") or ""
+need = root.get("intellectual_need") or root.get("intellectualneed") or "Learn"
+why = root.get("why_saved") or root.get("whysaved") or ""
+
+return {"label": norm_space(label), "intellectual_need": norm_space(need), "why_saved": norm_space(why)}
+
+def pick_list(cm: Optional[dict], key_a: str, key_b: str) -> list:
+if not isinstance(cm, dict):
+return []
+v = cm.get(key_a)
+if isinstance(v, list):
+return v
+v = cm.get(key_b)
+if isinstance(v, list):
+return v
+return []
+
+def tokenize(s: str) -> set:
+s = (s or "").lower()
+s = re.sub(r"[^\\w\\s]", " ", s)
+parts = [p for p in s.split() if p]
+return set(parts)
+
+def best_parent_by_token_overlap(child_name: str, parent_names: List[str]) -> Optional$$
+str
+$$:
+
+c = tokenize(child_name)
+if not c or not parent_names:
+return None
+best = None
+best_score = -1
+for p in parent_names:
+t = tokenize(p)
+if not t:
+continue
+score = len(c \& t)
+if score > best_score:
+best_score = score
+best = p
+return best
+
+def connect_db(db_path: Path) -> sqlite3.Connection:
+con = sqlite3.connect(str(db_path))
+con.row_factory = sqlite3.Row
+return con
+
+def fetch_latest_cognitive_map(con: sqlite3.Connection) -> Dict$$
+str, dict
+$$:
+
+rows = con.execute(
+"""
+SELECT p.source_node_id, p.cognitive_map_json
+FROM source_payloads p
+JOIN (
+SELECT source_node_id, MAX(updated_at) AS maxu
+FROM source_payloads
+GROUP BY source_node_id
+) latest ON latest.source_node_id = p.source_node_id AND latest.maxu = p.updated_at
+"""
+).fetchall()
+out = {}
+for r in rows:
+
+out$$
+r["source_node_id"]
+$$ = safe_json_loads(r["cognitive_map_json"]) or {}
+
+return out
+
+def fetch_sources(con: sqlite3.Connection) -> List$$
+dict
+$$:
+
+rows = con.execute(
+"""
+SELECT node_id, canonical_url, COALESCE(name, canonical_url) AS name, created_at
+FROM source_nodes
+"""
+).fetchall()
+out = []
+for r in rows:
+out.append(
+{
+"db_source_id": r["node_id"],  \# source\_\<sha1(url)> from normalizer
+"url": r["canonical_url"],
+"name": norm_space(r["name"] or r["canonical_url"]),
+"created_at": r["created_at"],
+"platform": platform_from_url(r["canonical_url"]),
+}
+)
+return out
+
+def fetch_concept_tiers(con: sqlite3.Connection) -> Dict$$
+str, int
+$$:
+
+rows = con.execute("SELECT node_id, tier FROM concept_nodes").fetchall()
+
+return {r$$
+"node_id"
+$$: int(r["tier"] or 0) for r in rows}
+
+def fetch_concept_doc_freq(con: sqlite3.Connection) -> Dict$$
+str, int
+$$:
+
+rows = con.execute("SELECT concept_node_id, doc_freq FROM concept_stats").fetchall()
+
+return {r$$
+"concept_node_id"
+$$: int(r["doc_freq"] or 0) for r in rows}
+
+def fetch_concept_edges(con: sqlite3.Connection, min_strength: float) -> List$$
+dict
+$$:
+
+rows = con.execute(
+"""
+SELECT source_node_id, target_node_id, strength
+FROM concept_edges
+WHERE method='embedding' AND strength >= ?
+""",
+(float(min_strength),),
+).fetchall()
+out = []
+for r in rows:
+out.append(
+{
+"from": r["source_node_id"],
+"to": r["target_node_id"],
+"type": "relates_to",
+"strength": float(r["strength"]),
+}
+)
+return out
+
+def assemble_visual_graph_from_graph_store(
+db_path: Path,
+\*,
+min_related_strength: float = 0.78,
+) -> dict:
+"""
+Builds a unified graph + per-source local hierarchy inputs.
+
+Key points:
+\- Root is per-source only (synthetic), read from source_payloads.cognitive_map_json.root.
+\- Domains/Themes/Concepts are deduped globally using stable_concept_id (same scheme as normalizer).
+\- Micro-insights are per-source synthetic nodes (so they exist even if upstream normalizer missed them).
+\- Global relates_to edges come from concept_edges; we will only DISPLAY them on concept deep-dive boards.
+"""
+con = connect_db(db_path)
+try:
+sources = fetch_sources(con)
+cm_by_source = fetch_latest_cognitive_map(con)
+tier_by_id = fetch_concept_tiers(con)
+doc_freq_by_id = fetch_concept_doc_freq(con)
+related_edges = fetch_concept_edges(con, min_strength=min_related_strength)
+
+nodes: Dict[str, dict] = {}
+per_source: Dict[str, dict] = {}
+
+for s in sources:
+sid = s["db_source_id"]
+cm = cm_by_source.get(sid) or {}
+
+root = pick_root(cm)
+root_node_id = f"root::{sid}"
+
+domains_raw = pick_list(cm, "domains", "domains")
+themes_raw = pick_list(cm, "themes", "themes")
+concepts_raw = pick_list(cm, "concepts", "concepts")
+micro_raw = pick_list(cm, "micro_insights", "microinsights")
+
+domain_nodes = []
+for d in domains_raw:
+if not isinstance(d, dict) or not d.get("name"):
+continue
+name = norm_space(str(d["name"]))
+cid = stable_concept_id("Domain", name)
+if not cid:
+continue
+nodes.setdefault(
+cid,
+{"id": cid, "tier": 1, "kind": "domain", "name": name, "type": "Domain", "doc_freq": doc_freq_by_id.get(cid, 0)},
+)
+domain_nodes.append(cid)
+
+theme_nodes = []
+for t in themes_raw:
+if not isinstance(t, dict) or not t.get("name"):
+continue
+name = norm_space(str(t["name"]))
+cid = stable_concept_id("Theme", name)
+if not cid:
+continue
+nodes.setdefault(
+cid,
+{"id": cid, "tier": 2, "kind": "theme", "name": name, "type": "Theme", "doc_freq": doc_freq_by_id.get(cid, 0)},
+)
+theme_nodes.append(cid)
+
+concept_nodes = []
+for c in concepts_raw:
+if not isinstance(c, dict) or not c.get("name"):
+continue
+name = norm_space(str(c["name"]))
+ctype = norm_space(str(c.get("type") or "Concept")) or "Concept"
+cid = stable_concept_id(ctype, name)
+if not cid:
+continue
+nodes.setdefault(
+cid,
+{
+"id": cid,
+"tier": 3,
+"kind": "concept",
+"name": name,
+"type": ctype,
+"doc_freq": doc_freq_by_id.get(cid, 0),
+},
+)
+concept_nodes.append(cid)
+
+micro_nodes = []
+for m in micro_raw:
+if not isinstance(m, dict) or not m.get("text"):
+continue
+txt = norm_space(str(m["text"]))
+mid = stable_micro_id(sid, txt)
+nodes.setdefault(
+mid,
+{"id": mid, "tier": 4, "kind": "micro", "name": txt, "type": norm_space(str(m.get("type") or "Quote"))},
+)
+micro_nodes.append(mid)
+
+\# --- Per-source parent inference (local, deterministic) ---
+\# We infer parent links by token overlap. This is not "cross-source".
+
+domain_names = $$
+nodes[x]["name"] for x in domain_nodes
+$$
+
+theme_names = $$
+nodes[x]["name"] for x in theme_nodes
+$$
+
+concept_names = $$
+nodes[x]["name"] for x in concept_nodes
+$$
+
+domain_id_by_name = {nodes[x]$$
+"name"
+$$: x for x in domain_nodes}
+
+theme_id_by_name = {nodes[x]$$
+"name"
+$$: x for x in theme_nodes}
+
+concept_id_by_name = {nodes[x]$$
+"name"
+$$: x for x in concept_nodes}
+
+theme_parent = {}
+for tid in theme_nodes:
+tname = nodes[tid]["name"]
+best_d = best_parent_by_token_overlap(tname, domain_names) if domain_names else None
+theme_parent[tid] = domain_id_by_name.get(best_d) if best_d else (domain_nodes[0] if domain_nodes else None)
+
+concept_parent = {}
+for cid in concept_nodes:
+cname = nodes[cid]["name"]
+best_t = best_parent_by_token_overlap(cname, theme_names) if theme_names else None
+concept_parent[cid] = theme_id_by_name.get(best_t) if best_t else (theme_nodes[0] if theme_nodes else None)
+
+micro_parent = {}
+for mid in micro_nodes:
+mtxt = nodes[mid]["name"]
+best_c = best_parent_by_token_overlap(mtxt, concept_names) if concept_names else None
+micro_parent[mid] = concept_id_by_name.get(best_c) if best_c else (concept_nodes[0] if concept_nodes else None)
+
+per_source[sid] = {
+"source_id": sid,
+"url": s["url"],
+"platform": s["platform"],
+"created_at": s["created_at"],
+"root": root,
+"root_node_id": root_node_id,
+"domains": domain_nodes,
+"themes": theme_nodes,
+"concepts": concept_nodes,
+"micros": micro_nodes,
+"theme_parent": theme_parent,      \# theme -> domain
+"concept_parent": concept_parent,  \# concept -> theme
+"micro_parent": micro_parent,      \# micro -> concept
+}
+
+graph = {
+"meta": {
+"generated_at": datetime.now().isoformat(timespec="seconds"),
+"db_path": str(db_path),
+"min_related_strength": min_related_strength,
+},
+"nodes": nodes,               \# all global nodes (domains/themes/concepts + per-source micro nodes)
+"sources": sources,           \# sourcenodes rows
+"per_source": per_source,     \# source-local structure incl root + parent maps
+"global_edges": {
+"relates_to": related_edges,  \# for concept deep-dive boards only
+},
+"tier_by_id": tier_by_id,     \# for filtering relates_to to tiers 2/3/4 (graph_store knows only conceptnodes)
+"doc_freq_by_id": doc_freq_by_id,
+}
+return graph
+finally:
+con.close()""
+
+done[^4_1]
+
+<div align="center">⁂</div>
+
+[^4_1]: init_graph_store-4.py
+
+
+---
+
+# 30th ""from __future__ import annotations
+
+import math
+from collections import defaultdict
+from typing import Dict, List, Tuple
+
+LAYOUT = {
+"source_board": {
+"W": 11000,
+"H": 5200,
+"xpad": 500,
+"y_root": 140,
+"y_domains": 900,
+"y_themes": 1800,
+"y_concepts": 2900,
+"y_micros": 4100,
+},
+"overview_radial": {
+"outer_pad_x": 2200,
+"outer_pad_y": 1200,
+"source_gap_x": 9000,
+"source_top_gap": 2600,
+"port_offset": 700,
+"router_offset": 1000,
+"lane_gap": 95,
+"tier_gap": 2200,
+"port_slot_gap": 18,
+"cluster_threshold": 0.30,
+"min_related_draw": 0.75,
+},
+"concept": {
+"W": 2400,
+"H": 2400,
+"cx": 1200,
+"cy": 1200,
+"r1": 360,
+"r2": 560,
+},
+}
+
+def even_spread_x(n: int, W: int, xpad: int) -> List$$
+int
+$$:
+
+n = max(1, n)
+step = (W - 2 * xpad) / n
+return [int(xpad + (i + 0.5) * step) for i in range(n)]
+
+def group_children_under_parents(
+parents: List[str],
+children: List[str],
+child_parent: Dict[str, str],
+
+) -> Dict$$
+str | None, List[str]
+$$:
+
+by = defaultdict(list)
+for c in children:
+p = child_parent.get(c)
+if p in parents:
+by[p].append(c)
+else:
+by[None].append(c)
+return by
+
+def layout_source_board(graph: dict, source_id: str) -> dict:
+"""
+Strict non-overlap hierarchical layout.
+
+Rules:
+\- Every parent's children stay below it.
+\- Sibling subtrees get dedicated horizontal space.
+\- No clamping into narrow bands.
+\- Prefer wider canvas over overlap/intermingling.
+\- Micros are stacked vertically under each concept.
+"""
+cfg = LAYOUT["source_board"]
+ps = graph["per_source"][source_id]
+
+domains = sorted(ps["domains"])
+themes = sorted(ps["themes"])
+concepts = sorted(ps["concepts"])
+micros = sorted(ps["micros"])
+
+theme_parent = ps["theme_parent"]
+concept_parent = ps["concept_parent"]
+micro_parent = ps["micro_parent"]
+
+themes_by_domain = group_children_under_parents(domains, themes, theme_parent)
+concepts_by_theme = group_children_under_parents(themes, concepts, concept_parent)
+micros_by_concept = group_children_under_parents(concepts, micros, micro_parent)
+
+pos = {"nodes": {}, "edges": []}
+
+root_w = 880
+domain_w = 420
+theme_w = 340
+concept_w = 320
+micro_w = 420
+
+xpad = 700
+domain_gap = 900
+theme_gap = 700
+concept_gap = 420
+micro_dx = 820
+micro_y_offset = 380
+micro_x_jitter = 90
+
+y_root = cfg["y_root"]
+y_domains = cfg["y_domains"]
+y_themes = cfg["y_themes"]
+y_concepts = cfg["y_concepts"]
+
+theme_lane_dy = 70
+concept_lane_dy = 80
+micro_dy = 320
+micro_max_cols = 3
+micro_cap = 10
+
+def concept_subtree_width(cid: str) -> int:
+mlist = sorted(micros_by_concept.get(cid, []))[:micro_cap]
+if not mlist:
+return concept_w + 80
+return max(concept_w + 80, micro_w + 80)
+
+def theme_subtree_width(tid: str) -> int:
+clist = sorted(concepts_by_theme.get(tid, []))
+if not clist:
+return theme_w + 120
+
+total = 0
+for i, cid in enumerate(clist):
+total += concept_subtree_width(cid)
+if i < len(clist) - 1:
+total += concept_gap
+
+return max(theme_w + 120, total + 120)
+
+def domain_subtree_width(did: str) -> int:
+tlist = sorted(themes_by_domain.get(did, []))
+if not tlist:
+return domain_w + 200
+
+total = 0
+for i, tid in enumerate(tlist):
+total += theme_subtree_width(tid)
+if i < len(tlist) - 1:
+total += theme_gap
+
+return max(domain_w + 200, total + 180)
+
+domain_widths = {did: domain_subtree_width(did) for did in domains}
+
+unparented_themes = sorted(themes_by_domain.get(None, []))
+unparented_width = 0
+if unparented_themes:
+for i, tid in enumerate(unparented_themes):
+unparented_width += theme_subtree_width(tid)
+if i < len(unparented_themes) - 1:
+unparented_width += theme_gap
+
+total_domains_width = 0
+for i, did in enumerate(domains):
+total_domains_width += domain_widths[did]
+if i < len(domains) - 1:
+total_domains_width += domain_gap
+
+content_width = max(total_domains_width, unparented_width, root_w)
+effective_w = max(cfg["W"], content_width + 2 * xpad)
+
+root_id = ps["root_node_id"]
+root_x = effective_w // 2
+pos["nodes"][root_id] = (int(root_x), int(y_root))
+
+domain_band: Dict$$
+str, Tuple[int, int, int]
+$$ = {}
+
+if domains:
+total_needed = total_domains_width
+cursor = (effective_w - total_needed) // 2
+
+for i, did in enumerate(domains):
+w = domain_widths[did]
+left = cursor
+right = cursor + w
+cx = (left + right) // 2
+dy = y_domains + (i % 2) * 40
+
+pos["nodes"][did] = (int(cx), int(dy))
+pos["edges"].append(("contains", root_id, did))
+domain_band[did] = (int(left), int(right), int(cx))
+
+cursor = right + domain_gap
+
+theme_band: Dict$$
+str, Tuple[int, int, int]
+$$ = {}
+
+for did in domains:
+tlist = sorted(themes_by_domain.get(did, []))
+if not tlist:
+continue
+
+\_, \_, dcx = domain_band[did]
+widths = {tid: theme_subtree_width(tid) for tid in tlist}
+total_needed = sum(widths[tid] for tid in tlist) + theme_gap * (len(tlist) - 1)
+
+cursor = dcx - total_needed // 2
+for j, tid in enumerate(tlist):
+tw = widths[tid]
+t_left = cursor
+t_right = cursor + tw
+tx = (t_left + t_right) // 2
+ty = y_themes + (j % 2) * theme_lane_dy
+
+pos["nodes"][tid] = (int(tx), int(ty))
+pos["edges"].append(("contains", did, tid))
+theme_band[tid] = (int(t_left), int(t_right), int(tx))
+
+cursor = t_right + theme_gap
+
+if unparented_themes:
+widths = {tid: theme_subtree_width(tid) for tid in unparented_themes}
+total_needed = sum(widths[tid] for tid in unparented_themes) + theme_gap * (len(unparented_themes) - 1)
+
+cursor = (effective_w - total_needed) // 2
+for j, tid in enumerate(unparented_themes):
+tw = widths[tid]
+t_left = cursor
+t_right = cursor + tw
+tx = (t_left + t_right) // 2
+ty = y_themes + ((j + 1) % 2) * theme_lane_dy
+
+pos["nodes"][tid] = (int(tx), int(ty))
+pos["edges"].append(("contains", root_id, tid))
+theme_band[tid] = (int(t_left), int(t_right), int(tx))
+
+cursor = t_right + theme_gap
+
+concept_band: Dict$$
+str, Tuple[int, int, int]
+$$ = {}
+
+for tid in sorted(themes):
+clist = sorted(concepts_by_theme.get(tid, []))
+if not clist or tid not in theme_band:
+continue
+
+\_, \_, tcx = theme_band[tid]
+widths = {cid: concept_subtree_width(cid) for cid in clist}
+total_needed = sum(widths[cid] for cid in clist) + concept_gap * (len(clist) - 1)
+
+cursor = tcx - total_needed // 2
+for j, cid in enumerate(clist):
+cw = widths[cid]
+c_left = cursor
+c_right = cursor + cw
+cx = (c_left + c_right) // 2
+cy = y_concepts + (j % 3) * concept_lane_dy
+
+pos["nodes"][cid] = (int(cx), int(cy))
+pos["edges"].append(("contains", tid, cid))
+concept_band[cid] = (int(c_left), int(c_right), int(cx))
+
+cursor = c_right + concept_gap
+
+for cid in sorted(concepts):
+mlist = sorted(micros_by_concept.get(cid, []))[:micro_cap]
+
+if not mlist or cid not in pos$$
+"nodes"
+$$:
+
+continue
+
+cx, cy = pos["nodes"][cid]
+
+if cid in concept_band:
+left, right, _ = concept_band[cid]
+else:
+left, right = cx - 1200, cx + 1200
+
+usable_left = left + 40
+usable_right = right - 40
+avail_w = max(1, usable_right - usable_left)
+
+fit_cols = max(1, int(avail_w // micro_dx))
+cols = max(1, min(fit_cols, micro_max_cols, len(mlist)))
+
+rows = $$
+mlist[i:i + cols] for i in range(0, len(mlist), cols)
+$$
+
+for row_i, row_ids in enumerate(rows):
+row_len = len(row_ids)
+row_span = (row_len - 1) * micro_dx
+row_start = cx - row_span // 2
+row_start = max(usable_left, min(usable_right - row_span, row_start))
+
+for col_i, mid in enumerate(row_ids):
+wave_x = -micro_x_jitter if (row_i + col_i) % 2 == 0 else micro_x_jitter
+wave_y = 35 if col_i % 2 else 0
+
+mx = row_start + col_i * micro_dx + wave_x
+mx = max(usable_left, min(usable_right, mx))
+my = cy + micro_y_offset + row_i * micro_dy + wave_y
+
+pos["nodes"][mid] = (int(mx), int(my))
+pos["edges"].append(("contains", cid, mid))
+
+return pos
+
+def \_node_box_size(graph: dict, base_nid: str) -> Tuple$$
+int, int
+$$:
+
+if str(base_nid).startswith("root::"):
+return 880, 260
+
+node = graph["nodes"].get(base_nid) or {}
+tier = int(node.get("tier") or 0)
+
+if tier == 1:
+return 420, 210
+if tier == 2:
+return 340, 170
+if tier == 3:
+return 320, 160
+if tier == 4:
+return 420, 140
+
+return 200, 120
+
+def \_layout_bbox(graph: dict, layout: dict) -> Tuple$$
+int, int, int, int, int, int
+$$:
+
+xs = []
+ys = []
+rs = []
+bs = []
+
+for nid, (x, y) in layout["nodes"].items():
+w, h = \_node_box_size(graph, nid)
+xs.append(int(x))
+ys.append(int(y))
+rs.append(int(x + w))
+bs.append(int(y + h))
+
+min_x = min(xs) if xs else 0
+min_y = min(ys) if ys else 0
+max_r = max(rs) if rs else 0
+max_b = max(bs) if bs else 0
+return min_x, min_y, max_r, max_b, max_r - min_x, max_b - min_y
+
+def \_calculate_source_similarity(graph: dict) -> Dict$$
+Tuple[str, str], float
+$$:
+
+similarity = {}
+sources = list(graph["per_source"].keys())
+
+for i, sid1 in enumerate(sources):
+ps1 = graph["per_source"][sid1]
+nodes1 = set(ps1["domains"] + ps1["themes"] + ps1["concepts"] + ps1["micros"])
+
+for sid2 in sources$$
+i + 1:
+$$:
+
+ps2 = graph["per_source"][sid2]
+nodes2 = set(ps2["domains"] + ps2["themes"] + ps2["concepts"] + ps2["micros"])
+
+if not nodes1 or not nodes2:
+continue
+
+intersection = len(nodes1 \& nodes2)
+union = len(nodes1 | nodes2)
+sim = intersection / union if union else 0.0
+
+if sim > 0:
+similarity[(sid1, sid2)] = sim
+
+return similarity
+
+def \_cluster_sources(
+source_ids: List[str],
+
+similarity: Dict$$
+Tuple[str, str], float
+$$,
+
+threshold: float,
+
+) -> List$$
+List[str]
+$$:
+
+edges_by_source = defaultdict(set)
+for sid in source_ids:
+edges_by_source[sid] = set()
+
+for (s1, s2), sim in similarity.items():
+if sim >= threshold:
+edges_by_source[s1].add(s2)
+edges_by_source[s2].add(s1)
+
+visited = set()
+clusters = []
+
+def dfs(node: str, cluster: List[str]) -> None:
+visited.add(node)
+cluster.append(node)
+for neighbor in sorted(edges_by_source.get(node, [])):
+if neighbor not in visited:
+dfs(neighbor, cluster)
+
+for source in sorted(source_ids):
+if source not in visited:
+cluster = []
+dfs(source, cluster)
+clusters.append(cluster)
+
+clusters.sort(key=lambda c: (-len(c), c))
+return clusters
+
+def radial_positions(
+center: Tuple[int, int],
+radius: int,
+n: int,
+start_angle: float = -math.pi / 2,
+
+) -> List$$
+Tuple[int, int]
+$$:
+
+if n \<= 0:
+return []
+cx, cy = center
+out = []
+for i in range(n):
+ang = start_angle + (2 * math.pi * i / n)
+out.append((int(cx + radius * math.cos(ang)), int(cy + radius * math.sin(ang))))
+return out
+
+def \_scoped_node_id(sid: str, nid: str) -> str:
+return f"srcnode::{sid}::{nid}"
+
+def \_source_membership(graph: dict) -> Dict$$
+str, List[str]
+$$:
+
+memberships = defaultdict(set)
+for sid, ps in graph["per_source"].items():
+
+for nid in ps["domains"] + ps["themes"] + ps["concepts"] + ps$$
+"micros"
+$$:
+
+memberships[nid].add(sid)
+return {nid: sorted(sids) for nid, sids in memberships.items()}
+
+def \_collect_cross_source_relations(graph: dict, min_strength: float) -> List$$
+dict
+$$:
+
+memberships = \_source_membership(graph)
+tier_by_id = graph.get("tier_by_id", {})
+
+out = []
+seen = set()
+
+for edge in graph.get("global_edges", {}).get("relates_to", []):
+from_id = edge["from"]
+to_id = edge["to"]
+strength = float(edge.get("strength") or 0.0)
+
+if strength < min_strength or from_id == to_id:
+continue
+
+from_tier = tier_by_id.get(from_id)
+to_tier = tier_by_id.get(to_id)
+if from_tier is None or to_tier is None:
+continue
+
+from_tier = int(from_tier)
+to_tier = int(to_tier)
+
+if from_tier not in (1, 2, 3, 4) or to_tier != from_tier:
+continue
+
+from_sources = memberships.get(from_id, [])
+to_sources = memberships.get(to_id, [])
+
+if not from_sources or not to_sources:
+continue
+
+for from_sid in from_sources:
+for to_sid in to_sources:
+if from_sid == to_sid:
+continue
+
+from_render = \_scoped_node_id(from_sid, from_id)
+to_render = \_scoped_node_id(to_sid, to_id)
+
+key = tuple(sorted((from_render, to_render))) + (from_tier,)
+if key in seen:
+continue
+seen.add(key)
+
+out.append(
+{
+"type": "relates_to",
+"tier": from_tier,
+"from_sid": from_sid,
+"to_sid": to_sid,
+"from_base": from_id,
+"to_base": to_id,
+"from_render": from_render,
+"to_render": to_render,
+"strength": strength,
+}
+)
+
+return out
+
+def layout_overview_radial_sources(graph: dict) -> dict:
+"""
+Source-islands overview:
+
+\- Each source island uses the SAME hierarchy layout as layout_source_board().
+\- Local hierarchy edges stay local and are drawn directly.
+\- Cross-source relates_to edges are routed through external ports + highway routers.
+\- Cross-source routing supports tiers 1/2/3/4 only, never root-to-root.
+"""
+cfg = LAYOUT["overview_radial"]
+
+source_ids = list(graph["per_source"].keys())
+similarity = \_calculate_source_similarity(graph)
+clusters = \_cluster_sources(source_ids, similarity, threshold=float(cfg["cluster_threshold"]))
+ordered_sources = [sid for cluster in clusters for sid in cluster]
+
+source_layouts = {sid: layout_source_board(graph, sid) for sid in ordered_sources}
+source_boxes_local = {sid: \_layout_bbox(graph, source_layouts[sid]) for sid in ordered_sources}
+
+cross_relations = \_collect_cross_source_relations(graph, min_strength=float(cfg["min_related_draw"]))
+source_index = {sid: i for i, sid in enumerate(ordered_sources)}
+
+tier_groups = {1: [], 2: [], 3: [], 4: []}
+for rel in cross_relations:
+if rel["from_sid"] not in source_index or rel["to_sid"] not in source_index:
+continue
+
+tier_groups$$
+int(rel["tier"])
+$$.append(rel)
+
+for tier in (1, 2, 3, 4):
+tier_groups[tier].sort(
+key=lambda r: (
+
+min(source_index$$
+r["from_sid"]
+$$, source_index$$
+r["to_sid"]
+$$),
+
+max(source_index$$
+r["from_sid"]
+$$, source_index$$
+r["to_sid"]
+$$),
+
+r["from_base"],
+r["to_base"],
+)
+)
+
+lane_start_y = {}
+cursor_y = int(cfg["outer_pad_y"])
+for tier in (1, 2, 3, 4):
+lane_start_y[tier] = cursor_y
+block_h = max(1, len(tier_groups[tier])) * int(cfg["lane_gap"])
+cursor_y += block_h + int(cfg["tier_gap"])
+
+source_top_y = cursor_y + int(cfg["source_top_gap"])
+
+final_layout = {
+"nodes": {},
+"edges": [],
+"source_centers": {},
+"source_boxes": {},
+"node_ref": {},
+"node_source": {},
+"node_kind": {},
+}
+
+real_geom = {}
+
+cursor_x = int(cfg["outer_pad_x"])
+for sid in ordered_sources:
+local_layout = source_layouts[sid]
+min_x, min_y, \_, \_, local_w, local_h = source_boxes_local[sid]
+
+dx = cursor_x - min_x
+dy = source_top_y - min_y
+
+left = cursor_x
+top = source_top_y
+right = left + local_w
+bottom = top + local_h
+
+final_layout["source_boxes"][sid] = {
+"left": int(left),
+"top": int(top),
+"right": int(right),
+"bottom": int(bottom),
+"width": int(local_w),
+"height": int(local_h),
+}
+final_layout["source_centers"][sid] = (int((left + right) / 2), int((top + bottom) / 2))
+
+for base_nid, (local_x, local_y) in local_layout["nodes"].items():
+render_nid = \_scoped_node_id(sid, base_nid)
+gx = int(local_x + dx)
+gy = int(local_y + dy)
+
+final_layout["nodes"][render_nid] = (gx, gy)
+final_layout["node_ref"][render_nid] = base_nid
+final_layout["node_source"][render_nid] = sid
+final_layout["node_kind"][render_nid] = "real"
+
+w, h = \_node_box_size(graph, base_nid)
+real_geom[render_nid] = {
+"x": gx,
+"y": gy,
+"w": w,
+"h": h,
+"cx": gx + w // 2,
+"cy": gy + h // 2,
+"left": gx,
+"right": gx + w,
+"top": gy,
+"bottom": gy + h,
+}
+
+for etype, frm, to in local_layout$$
+"edges"
+$$:
+
+render_from = \_scoped_node_id(sid, frm)
+render_to = \_scoped_node_id(sid, to)
+
+if render_from not in final_layout["nodes"] or render_to not in final_layout$$
+"nodes"
+$$:
+
+continue
+final_layout["edges"].append(
+{
+"type": etype,
+"from": render_from,
+"to": render_to,
+"style": "solid",
+"scope": "local",
+}
+)
+
+cursor_x = right + int(cfg["source_gap_x"])
+
+port_slot_counts = defaultdict(int)
+edge_counter = 0
+
+for tier in (1, 2, 3, 4):
+for lane_idx, rel in enumerate(tier_groups[tier]):
+from_id = rel["from_render"]
+to_id = rel["to_render"]
+
+if from_id not in real_geom or to_id not in real_geom:
+continue
+
+from_sid = rel["from_sid"]
+to_sid = rel["to_sid"]
+
+from_box = final_layout["source_boxes"][from_sid]
+to_box = final_layout["source_boxes"][to_sid]
+
+from_geom = real_geom[from_id]
+to_geom = real_geom[to_id]
+
+lane_y = int(lane_start_y[tier] + lane_idx * int(cfg["lane_gap"]))
+
+from_left_to_right = source_index[from_sid] < source_index[to_sid]
+
+if from_left_to_right:
+from_side = "right"
+to_side = "left"
+from_port_x = int(from_box["right"] + cfg["port_offset"])
+to_port_x = int(to_box["left"] - cfg["port_offset"])
+from_router_x = int(from_port_x + cfg["router_offset"])
+to_router_x = int(to_port_x - cfg["router_offset"])
+else:
+from_side = "left"
+to_side = "right"
+from_port_x = int(from_box["left"] - cfg["port_offset"])
+to_port_x = int(to_box["right"] + cfg["port_offset"])
+from_router_x = int(from_port_x - cfg["router_offset"])
+to_router_x = int(to_port_x + cfg["router_offset"])
+
+from_slot = port_slot_counts[(from_id, from_side)]
+port_slot_counts[(from_id, from_side)] += 1
+
+to_slot = port_slot_counts[(to_id, to_side)]
+port_slot_counts[(to_id, to_side)] += 1
+
+from_port_y = int(from_geom["cy"] + ((from_slot % 9) - 4) * int(cfg["port_slot_gap"]))
+to_port_y = int(to_geom["cy"] + ((to_slot % 9) - 4) * int(cfg["port_slot_gap"]))
+
+edge_counter += 1
+port_from_id = f"port::{edge_counter}::from"
+port_to_id = f"port::{edge_counter}::to"
+router_from_id = f"router::{edge_counter}::from"
+router_to_id = f"router::{edge_counter}::to"
+
+final_layout["nodes"][port_from_id] = (from_port_x, from_port_y)
+final_layout["nodes"][port_to_id] = (to_port_x, to_port_y)
+final_layout["nodes"][router_from_id] = (from_router_x, lane_y)
+final_layout["nodes"][router_to_id] = (to_router_x, lane_y)
+
+final_layout["node_kind"][port_from_id] = "port"
+final_layout["node_kind"][port_to_id] = "port"
+final_layout["node_kind"][router_from_id] = "router"
+final_layout["node_kind"][router_to_id] = "router"
+
+final_layout["node_source"][port_from_id] = from_sid
+final_layout["node_source"][port_to_id] = to_sid
+
+vertical_from_side = "top" if lane_y < from_port_y else "bottom"
+vertical_to_side = "top" if lane_y < to_port_y else "bottom"
+vertical_from_router_side = "bottom" if lane_y < from_port_y else "top"
+vertical_to_router_side = "bottom" if lane_y < to_port_y else "top"
+
+final_layout["edges"].append(
+{
+"type": "relates_to",
+"from": from_id,
+"to": port_from_id,
+"style": "dashed",
+"scope": "cross_source",
+"fromSide": from_side,
+"toSide": "left" if from_side == "right" else "right",
+}
+)
+final_layout["edges"].append(
+{
+"type": "relates_to",
+"from": port_from_id,
+"to": router_from_id,
+"style": "dashed",
+"scope": "cross_source",
+"fromSide": vertical_from_side,
+"toSide": vertical_from_router_side,
+}
+)
+final_layout["edges"].append(
+{
+"type": "relates_to",
+"from": router_from_id,
+"to": router_to_id,
+"style": "dashed",
+"scope": "cross_source",
+"fromSide": "right" if from_router_x < to_router_x else "left",
+"toSide": "left" if from_router_x < to_router_x else "right",
+}
+)
+final_layout["edges"].append(
+{
+"type": "relates_to",
+"from": router_to_id,
+"to": port_to_id,
+"style": "dashed",
+"scope": "cross_source",
+"fromSide": vertical_to_router_side,
+"toSide": vertical_to_side,
+}
+)
+final_layout["edges"].append(
+{
+"type": "relates_to",
+"from": port_to_id,
+"to": to_id,
+"style": "dashed",
+"scope": "cross_source",
+"fromSide": "right" if to_side == "left" else "left",
+"toSide": to_side,
+}
+)
+
+return final_layout
+
+def layout_concept_deep_dive(graph: dict, center_concept_id: str, \*, k_related: int = 12) -> dict:
+"""
+Concept deep dive:
+\- Center: concept card
+\- Ring1: related nodes
+"""
+cfg = LAYOUT["concept"]
+pos = {"nodes": {}, "edges": []}
+
+center = (cfg["cx"], cfg["cy"])
+pos["nodes"][center_concept_id] = center
+
+rel = []
+
+for e in graph["global_edges"]$$
+"relates_to"
+$$:
+
+if e["from"] == center_concept_id:
+rel.append((e["to"], float(e.get("strength") or 0.0)))
+
+rel.sort(key=lambda x: (-x[1], x[0]))
+
+rel_ids = $$
+rid for rid, _ in rel[:k_related]
+$$
+
+ring = radial_positions(center, cfg["r1"], len(rel_ids))
+for (x, y), rid in zip(ring, rel_ids):
+pos["nodes"][rid] = (x, y)
+pos["edges"].append(("relates_to", center_concept_id, rid))
+
+return pos"" ................
+
+done[^5_1]
+
+<div align="center">⁂</div>
+
+[^5_1]: init_graph_store-4.py
+
+
+---
+
+# 31st ""from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from datetime import datetime
+from typing import Dict, List, Optional, Tuple
+
+COLORS = {
+"root": "\#B8DCFF",
+"tier_1": "\#FF8F8F",
+"tier_2": "\#FFD24A",
+"tier_3": "\#7EE787",
+"tier_4": "\#C297FF",
+"edge_contains": "\#FFA94D",
+"edge_relates": "\#7C6CFF",
+}
+
+def safe_mkdir(p: Path) -> None:
+p.mkdir(parents=True, exist_ok=True)
+
+def slug_short(s: str, max_words: int = 6, max_chars: int = 44) -> str:
+s = (s or "").strip()
+s = re.sub(r"\\s+", " ", s)
+words = s.split(" ")
+s = " ".join(words[:max_words]).strip()
+s = re.sub(r"[^\\w\\s-]", "", s).strip()
+s = re.sub(r"\\s+", " ", s)
+return (s[:max_chars].strip() or "Untitled")
+
+def vault_rel(root_folder: str, rel_path: str) -> str:
+rf = (root_folder or "").strip()
+if rf in ("", ".", "./"):
+return rel_path
+return f"{rf}/{rel_path}"
+
+def load_id_map(meta_dir: Path) -> Dict$$
+str, str
+$$:
+
+p = meta_dir / "id_map.json"
+if p.exists():
+try:
+return json.loads(p.read_text(encoding="utf-8"))
+except Exception:
+return {}
+return {}
+
+def save_id_map(meta_dir: Path, m: Dict[str, str]) -> None:
+safe_mkdir(meta_dir)
+(meta_dir / "id_map.json").write_text(
+json.dumps(m, ensure_ascii=False, indent=2),
+encoding="utf-8",
+)
+
+def allocate_filename(node_id: str, label: str, id_map: Dict[str, str], used: set) -> str:
+if node_id in id_map:
+return id_map[node_id]
+
+base = slug_short(label)
+cand = base
+i = 2
+while cand in used:
+cand = f"{base} ({i})"
+i += 1
+
+id_map[node_id] = cand
+used.add(cand)
+return cand
+
+def canvas_node_text(node_id: str, text: str, x: int, y: int, w: int, h: int, color: Optional[str]) -> dict:
+n = {"id": node_id, "type": "text", "text": text, "x": int(x), "y": int(y), "width": int(w), "height": int(h)}
+if color:
+n["color"] = color
+return n
+
+def canvas_node_file(
+node_id: str,
+file_path: str,
+x: int,
+y: int,
+w: int,
+h: int,
+color: Optional[str],
+subpath: Optional[str] = None,
+) -> dict:
+n = {
+"id": node_id,
+"type": "file",
+"file": file_path,
+"x": int(x),
+"y": int(y),
+"width": int(w),
+"height": int(h),
+}
+if color:
+n["color"] = color
+if subpath:
+n["subpath"] = subpath
+return n
+
+def canvas_edge(
+edge_id: str,
+frm: str,
+to: str,
+label: str,
+color: Optional[str],
+dashed: bool = False,
+fromSide: Optional[str] = None,
+toSide: Optional[str] = None,
+) -> dict:
+e = {"id": edge_id, "fromNode": frm, "toNode": to, "label": label}
+if fromSide:
+e["fromSide"] = fromSide
+if toSide:
+e["toSide"] = toSide
+if color:
+e["color"] = color
+if dashed:
+e["style"] = "dashed"
+return e
+
+def color_for_tier(tier: int) -> str:
+if int(tier) == 1:
+return COLORS["tier_1"]
+if int(tier) == 2:
+return COLORS["tier_2"]
+if int(tier) == 3:
+return COLORS["tier_3"]
+if int(tier) == 4:
+return COLORS["tier_4"]
+return COLORS["root"]
+
+def origin_edge_color(graph: dict, frm: str) -> str:
+if str(frm).startswith("root::"):
+return COLORS["root"]
+node = graph["nodes"].get(frm) or {}
+return color_for_tier(int(node.get("tier") or 0))
+
+def write_canvas(path: Path, nodes: List[dict], edges: List[dict]) -> None:
+safe_mkdir(path.parent)
+path.write_text(json.dumps({"nodes": nodes, "edges": edges}, ensure_ascii=False, indent=2), encoding="utf-8")
+
+def write_md_source(md_path: Path, ps: dict) -> None:
+safe_mkdir(md_path.parent)
+root = ps["root"]
+
+fm = $$
+"---",
+f"url: {ps.get('url','')}",
+f"platform: {ps.get('platform','web')}",
+f"source_id: {ps.get('source_id')}",
+f"created_at: {ps.get('created_at','')}",
+"---",
+"",
+$$
+
+body = []
+body.append(f"\# {md_path.stem}\\n\\n")
+body.append("\#\# Root\\n")
+body.append(f"- Label: {root.get('label','')}\\n")
+body.append(f"- Need: {root.get('intellectual_need','')}\\n")
+body.append(f"- Why saved: {root.get('why_saved','')}\\n")
+body.append("\\n\#\# Notes\\n")
+body.append("(Write your notes here)\\n")
+
+md_path.write_text("".join(fm) + "".join(body), encoding="utf-8")
+
+def write_md_concept(md_path: Path, node: dict) -> None:
+safe_mkdir(md_path.parent)
+
+title = md_path.stem
+
+fm = $$
+"---",
+f"concept_id: {node.get('id')}",
+f"type: {node.get('type','Concept')}",
+f"tier: {node.get('tier',3)}",
+f"doc_freq: {node.get('doc_freq',0)}",
+"---",
+"",
+$$
+
+body = []
+body.append(f"\# {title}\\n\\n")
+body.append("(Write your concept notes here)\\n")
+
+md_path.write_text("".join(fm) + "".join(body), encoding="utf-8")
+
+def \_pick_side(ax: int, ay: int, bx: int, by: int) -> Tuple$$
+str, str
+$$:
+
+dx = bx - ax
+dy = by - ay
+if abs(dx) >= abs(dy):
+from_side = "right" if dx > 0 else "left"
+else:
+from_side = "bottom" if dy > 0 else "top"
+opposite = {"top": "bottom", "bottom": "top", "left": "right", "right": "left"}
+return from_side, opposite[from_side]
+
+def \_real_node_size(base_nid: str, graph: dict) -> Tuple$$
+int, int
+$$:
+
+if str(base_nid).startswith("root::"):
+return 880, 260
+
+node = graph["nodes"].get(base_nid) or {}
+tier = int(node.get("tier") or 0)
+
+if tier == 1:
+return 420, 210
+if tier == 2:
+return 340, 170
+if tier == 3:
+return 320, 160
+if tier == 4:
+return 420, 140
+
+return 220, 120
+
+def export_source_board(
+vault_root: Path,
+root_folder: str,
+graph: dict,
+source_id: str,
+layout: dict,
+) -> None:
+base = vault_root / root_folder
+boards_dir = base / "Boards" / "Sources"
+src_dir = base / "Sources"
+concept_dir = base / "Concepts"
+meta_dir = base / "\_meta"
+
+safe_mkdir(boards_dir)
+safe_mkdir(src_dir)
+safe_mkdir(concept_dir)
+
+id_map = load_id_map(meta_dir)
+used = set(id_map.values())
+
+ps = graph["per_source"][source_id]
+root = ps["root"]
+root_id = ps["root_node_id"]
+
+src_title = root.get("label") or ps.get("url") or source_id
+src_fname = allocate_filename(source_id, src_title, id_map, used)
+write_md_source(src_dir / f"{src_fname}.md", ps)
+
+for cid in ps$$
+"concepts"
+$$:
+
+node = graph["nodes"].get(cid)
+if not node:
+continue
+cfname = allocate_filename(cid, node["name"], id_map, used)
+write_md_concept(concept_dir / f"{cfname}.md", node)
+
+board_fname = allocate_filename(f"board::{source_id}", src_title, id_map, used)
+board_path = boards_dir / f"{board_fname}.canvas"
+
+nodes: List[dict] = []
+edges: List[dict] = []
+
+rx, ry = layout["nodes"][root_id]
+rw, rh = 880, 260
+root_text = (
+f"\# {root.get('label','')}\\n\\n"
+f"Need: {root.get('intellectual_need','')}\\n"
+f"Why: {root.get('why_saved','')}\\n\\n"
+
+f"Open note: $$
+[{root_folder}/Sources/{src_fname}.md|{src_fname}]
+$$"
+
+)
+nodes.append(canvas_node_text(root_id, root_text, rx, ry, rw, rh, COLORS["root"]))
+
+for nid, (x, y) in layout["nodes"].items():
+if nid == root_id:
+continue
+node = graph["nodes"].get(nid)
+if not node:
+continue
+
+tier = int(node.get("tier") or 0)
+
+if tier == 1:
+w, h = 420, 210
+txt = f"\# 🌍 {node['name']}"
+nodes.append(canvas_node_text(nid, txt, x, y, w, h, COLORS["tier_1"]))
+
+elif tier == 2:
+w, h = 340, 170
+txt = f"\#\# 🗂 {node['name']}"
+nodes.append(canvas_node_text(nid, txt, x, y, w, h, COLORS["tier_2"]))
+
+elif tier == 3:
+w, h = 320, 160
+txt = f"\# {node['name']}"
+nodes.append(canvas_node_text(nid, txt, x, y, w, h, COLORS["tier_3"]))
+
+elif tier == 4:
+w, h = 420, 140
+micro_txt = node["name"]
+if len(micro_txt) > 220:
+micro_txt = micro_txt[:217] + "..."
+txt = f"💡 {micro_txt}"
+nodes.append(canvas_node_text(nid, txt, x, y, w, h, COLORS["tier_4"]))
+
+ec = 0
+
+for etype, frm, to in layout$$
+"edges"
+$$:
+
+if etype != "contains":
+continue
+
+if frm not in layout["nodes"] or to not in layout$$
+"nodes"
+$$:
+
+continue
+
+ax, ay = layout["nodes"][frm]
+bx, by = layout["nodes"][to]
+fs, ts = \_pick_side(ax, ay, bx, by)
+
+ec += 1
+edge_color = origin_edge_color(graph, frm)
+edges.append(canvas_edge(f"e\_{ec}", frm, to, "", edge_color, fromSide=fs, toSide=ts))
+
+write_canvas(board_path, nodes, edges)
+save_id_map(meta_dir, id_map)
+
+def export_overview_board(
+vault_root: Path,
+root_folder: str,
+graph: dict,
+layout: dict,
+) -> None:
+"""
+Overview board using:
+\- real source nodes rendered like source boards
+\- tiny synthetic port/router nodes for cross-source routing
+"""
+base = vault_root / root_folder
+boards_dir = base / "Boards"
+src_dir = base / "Sources"
+meta_dir = base / "\_meta"
+
+safe_mkdir(boards_dir)
+safe_mkdir(src_dir)
+
+id_map = load_id_map(meta_dir)
+used = set(id_map.values())
+
+nodes: List[dict] = []
+edges: List[dict] = []
+
+node_ref = layout.get("node_ref", {})
+node_kind = layout.get("node_kind", {})
+
+for render_nid, (x, y) in layout["nodes"].items():
+kind = node_kind.get(render_nid, "real")
+
+if kind == "router":
+nodes.append(canvas_node_text(render_nid, "", x - 3, y - 3, 6, 6, None))
+continue
+
+if kind == "port":
+nodes.append(canvas_node_text(render_nid, "", x - 5, y - 5, 10, 10, None))
+continue
+
+base_nid = node_ref.get(render_nid, render_nid)
+
+if str(base_nid).startswith("root::"):
+source_id = str(base_nid).replace("root::", "")
+ps = graph["per_source"].get(source_id)
+if not ps:
+continue
+
+root = ps["root"]
+src_title = root.get("label") or ps.get("url") or source_id
+src_fname = allocate_filename(source_id, src_title, id_map, used)
+write_md_source(src_dir / f"{src_fname}.md", ps)
+
+txt = (
+f"\# {root.get('label','')}\\n\\n"
+f"Need: {root.get('intellectual_need','')}\\n"
+f"Why: {root.get('why_saved','')}\\n\\n"
+
+f"Open note: $$
+[{root_folder}/Sources/{src_fname}.md|{src_fname}]
+$$"
+
+)
+w, h = 880, 260
+color = COLORS["root"]
+nodes.append(canvas_node_text(render_nid, txt, x, y, w, h, color))
+continue
+
+node = graph["nodes"].get(base_nid)
+if not node:
+continue
+
+tier = int(node.get("tier") or 0)
+
+if tier == 1:
+w, h = 420, 210
+txt = f"\# 🌍 {node['name']}"
+color = COLORS["tier_1"]
+elif tier == 2:
+w, h = 340, 170
+txt = f"\#\# 🗂 {node['name']}"
+color = COLORS["tier_2"]
+elif tier == 3:
+w, h = 320, 160
+txt = f"\# {node['name']}"
+color = COLORS["tier_3"]
+elif tier == 4:
+w, h = 420, 140
+micro_txt = node["name"]
+if len(micro_txt) > 220:
+micro_txt = micro_txt[:217] + "..."
+txt = f"💡 {micro_txt}"
+color = COLORS["tier_4"]
+else:
+continue
+
+nodes.append(canvas_node_text(render_nid, txt, x, y, w, h, color))
+
+ec = 0
+for edge in layout.get("edges", []):
+edge_type = edge.get("type")
+from_id = edge.get("from")
+to_id = edge.get("to")
+style = edge.get("style", "solid")
+scope = edge.get("scope", "local")
+
+if from_id not in layout["nodes"] or to_id not in layout$$
+"nodes"
+$$:
+
+continue
+
+from_side = edge.get("fromSide")
+to_side = edge.get("toSide")
+
+if scope == "local" and (not from_side or not to_side):
+ax, ay = layout["nodes"][from_id]
+bx, by = layout["nodes"][to_id]
+from_side, to_side = \_pick_side(ax, ay, bx, by)
+
+base_from_id = node_ref.get(from_id, from_id)
+
+if scope == "cross_source" or edge_type == "relates_to":
+edge_color = COLORS["edge_relates"]
+elif edge_type == "contains":
+edge_color = origin_edge_color(graph, base_from_id)
+else:
+edge_color = COLORS["edge_contains"]
+
+ec += 1
+edges.append(
+canvas_edge(
+f"e\_{ec}",
+from_id,
+to_id,
+"",
+edge_color,
+dashed=(style == "dashed"),
+fromSide=from_side,
+toSide=to_side,
+)
+)
+
+write_canvas(boards_dir / "00_Overview.canvas", nodes, edges)
+save_id_map(meta_dir, id_map)
+
+def export_concept_deep_dive_board(
+vault_root: Path,
+root_folder: str,
+graph: dict,
+center_concept_id: str,
+layout: dict,
+\*,
+min_strength: float = 0.80,
+max_related: int = 12,
+) -> None:
+base = vault_root / root_folder
+boards_dir = base / "Boards" / "Concepts"
+concept_dir = base / "Concepts"
+meta_dir = base / "\_meta"
+
+safe_mkdir(boards_dir)
+safe_mkdir(concept_dir)
+
+id_map = load_id_map(meta_dir)
+used = set(id_map.values())
+
+center_node = graph["nodes"].get(center_concept_id)
+if not center_node:
+return
+
+center_fname = allocate_filename(center_concept_id, center_node["name"], id_map, used)
+write_md_concept(concept_dir / f"{center_fname}.md", center_node)
+
+board_path = boards_dir / f"02_Concept\_\_{slug_short(center_fname, max_words=4, max_chars=32)}.canvas"
+
+nodes: List[dict] = []
+edges: List[dict] = []
+
+cx, cy = layout["nodes"][center_concept_id]
+nodes.append(
+canvas_node_text(
+center_concept_id,
+f"\# {center_node['name']}",
+cx,
+cy,
+620,
+260,
+COLORS["tier_3"],
+)
+)
+
+related_ids = []
+for nid in layout["nodes"].keys():
+if nid == center_concept_id:
+continue
+tier = graph.get("tier_by_id", {}).get(nid)
+if tier is None:
+continue
+if int(tier) not in (2, 3, 4):
+continue
+related_ids.append(nid)
+
+related_ids = related_ids[:max_related]
+
+for nid in related_ids:
+node = graph["nodes"].get(nid)
+if not node:
+continue
+
+x, y = layout["nodes"][nid]
+tier = int(node.get("tier") or graph.get("tier_by_id", {}).get(nid) or 3)
+
+if tier == 2:
+nodes.append(canvas_node_text(nid, f"\#\# 🗂 {node['name']}", x, y, 300, 150, COLORS["tier_2"]))
+else:
+fname = allocate_filename(nid, node["name"], id_map, used)
+write_md_concept(concept_dir / f"{fname}.md", node)
+nodes.append(canvas_node_text(nid, f"\# {node['name']}", x, y, 250, 120, COLORS["tier_3"]))
+
+ec = 0
+
+for etype, frm, to in layout$$
+"edges"
+$$:
+
+if etype != "relates_to":
+continue
+if to not in related_ids:
+continue
+
+ok = False
+
+for e in graph["global_edges"]$$
+"relates_to"
+$$:
+
+if e["from"] == frm and e["to"] == to and float(e.get("strength") or 0) >= min_strength:
+ok = True
+break
+if not ok:
+continue
+
+ec += 1
+edges.append(
+canvas_edge(
+f"rel\_{ec}",
+frm,
+to,
+"",
+COLORS["edge_relates"],
+dashed=True,
+fromSide="right",
+toSide="left",
+)
+)
+
+write_canvas(board_path, nodes, edges)
+save_id_map(meta_dir, id_map)
+
+(meta_dir / "last_run.json").write_text(
+json.dumps({"ran_at": datetime.now().isoformat(timespec="seconds")}, ensure_ascii=False, indent=2),
+encoding="utf-8",
+)"".................32nd ""\# generate_visual_boards.py
+
+from __future__ import annotations
+import argparse
+from pathlib import Path
+from .parse_graph_store_to_visual_graph import assemble_visual_graph_from_graph_store
+from .layout_engine import (
+layout_source_board,
+layout_overview_radial_sources,  \# NEW: Use radial clustering layout
+layout_concept_deep_dive,
+)
+from .export_to_canvas import (
+export_source_board,
+export_overview_board,
+export_concept_deep_dive_board,
+)
+
+def parse_args():
+ap = argparse.ArgumentParser()
+ap.add_argument("--db", required=True, help="Path to graph_store.sqlite")
+ap.add_argument("--vault", required=True, help="Path to Obsidian vault root")
+ap.add_argument("--root", default="KG_CANVAS", help="Folder inside vault for generated output")
+
+\# Purpose: remove practical export limits
+ap.add_argument("--max-sources", type=int, default=9999999999999999, help="How many per-source boards to generate")
+ap.add_argument("--max-domains", type=int, default=9999999999999999, help="How many domains on overview")
+ap.add_argument("--max-themes-per-domain", type=int, default=9999999999999999, help="How many themes per domain on overview")
+ap.add_argument("--max-concept-boards", type=int, default=9999999999999999, help="How many concept deep-dive boards")
+
+ap.add_argument("--min-related", type=float, default=0.78, help="Min strength for relates_to edges pulled from DB")
+ap.add_argument("--min-related-draw", type=float, default=0.80, help="Min strength actually drawn on concept boards")
+return ap.parse_args()
+
+def main():
+args = parse_args()
+db_path = Path(args.db)
+vault_root = Path(args.vault)
+root_folder = args.root
+
+if not db_path.exists():
+raise FileNotFoundError(f"Missing DB: {db_path}")
+if not vault_root.exists():
+raise FileNotFoundError(f"Missing vault: {vault_root}")
+
+graph = assemble_visual_graph_from_graph_store(db_path, min_related_strength=float(args.min_related))
+
+\# NEW: Use radial clustering overview layout
+print("Generating radial clustering overview layout...")
+ov_layout = layout_overview_radial_sources(graph)
+export_overview_board(vault_root, root_folder, graph, ov_layout)
+
+\# Purpose: export all source boards
+sources_sorted = sorted(
+graph["sources"],
+key=lambda s: ((s.get("created_at") or ""), (s.get("url") or "")),
+reverse=True,
+)
+
+picked = $$
+s["db_source_id"] for s in sources_sorted if s["db_source_id"] in graph["per_source"]
+$$[: int(args.max_sources)]
+
+for sid in picked:
+lay = layout_source_board(graph, sid)
+export_source_board(vault_root, root_folder, graph, sid, lay)
+
+\# Purpose: export all tier-3 concept boards instead of top 25 only
+
+concepts = $$
+n for n in graph["nodes"].values() if int(n.get("tier") or 0) == 3
+$$
+
+concepts.sort(key=lambda n: (-int(n.get("doc_freq") or 0), n["name"].lower(), n["id"]))
+top = concepts[: int(args.max_concept_boards)]
+
+for c in top:
+lay = layout_concept_deep_dive(graph, c["id"], k_related=12)
+export_concept_deep_dive_board(
+vault_root,
+root_folder,
+graph,
+c["id"],
+lay,
+min_strength=float(args.min_related_draw),
+max_related=12,
+)
+
+print("OK: wrote generated canvases + notes into vault")
+print(f"Open in Obsidian: {root_folder}/Boards/00_Overview.canvas")
+print(f"Per-source boards: {root_folder}/Boards/Sources/")
+print(f"Concept boards: {root_folder}/Boards/Concepts/")
+
+if __name__ == "__main__":
+main()""
+
+Noted: 31st and 32nd are added to the analysis set. Obsidian uses a vault as a folder and Canvas as a visual space for organizing notes and connections, so this export/generation layer fits that target environment.[^6_1][^6_2][^6_3]
+
+## Files added
+
+- 31st: `export_to_canvas.py`-style module for writing `.canvas` boards, markdown note files, node/color helpers, edge helpers, ID mapping, and source/concept/deep-dive export flows.
+- 32nd: `generate_visual_boards.py` orchestration module that reads the graph store, builds overview/source/concept layouts, and writes generated boards into an Obsidian vault.
+
+
+## What these do
+
+- 31st is the **render/export** layer: it converts graph/layout data into Obsidian-compatible canvas JSON plus markdown notes.
+- 32nd is the **runner** layer: it calls graph assembly, layout generation, and exporters to produce overview, per-source, and concept boards end-to-end.
+
+<span style="display:none">[^6_10][^6_11][^6_12][^6_13][^6_14][^6_15][^6_4][^6_5][^6_6][^6_7][^6_8][^6_9]</span>
+
+<div align="center">⁂</div>
+
+[^6_1]: https://obsidian.md/help/vault
+
+[^6_2]: https://obsidian.md/help/plugins/canvas
+
+[^6_3]: https://obsidian.md/canvas
+
+[^6_4]: https://stephango.com/vault
+
+[^6_5]: https://www.reddit.com/r/ObsidianMD/comments/1q7bc4z/obsidian_beginner_herestuck_trying_to_perfect_my/
+
+[^6_6]: https://forum.obsidian.md/t/14-example-vaults-from-around-the-web-kepano-nick-milo-the-sweet-setup-and-more/81788
+
+[^6_7]: https://www.youtube.com/watch?v=0ooN2El3XVc
+
+[^6_8]: https://www.youtube.com/watch?v=qPgZTiA69y4
+
+[^6_9]: https://publish.obsidian.md/hub/04+-+Guides,+Workflows,+\&+Courses/Guides/Graph+view+customization
+
+[^6_10]: https://www.youtube.com/watch?v=ZQTj8ZSDFw4
+
+[^6_11]: https://www.youtube.com/watch?v=KIDt5hlmjWg
+
+[^6_12]: https://forum.obsidian.md/t/new-plugin-extended-graph/98850
+
+[^6_13]: https://obsidian.md/help/sync/setup
+
+[^6_14]: https://www.reddit.com/r/ObsidianMD/comments/1dq4wn5/so_i_discovered_how_to_make_my_graph_look_better/
+
+[^6_15]: https://alexwlchan.net/2023/obsidian-setup/
+
+
+---
+
+# note the names of codes 26, 27, 28, 29, 30, 31, 32 are run_groq_linkedin, normalize_groq_output, ingest_incremental, parse_graph_store_to_visual_graph, layout_engine, export_to_canvas, generate_vis_boards respectively in that order..............and more are to come
+
+Noted. I’ll use this name mapping for your uploaded code set going forward: 26 = `run_groq_linkedin`, 27 = `normalize_groq_output`, 28 = `ingest_incremental`, 29 = `parse_graph_store_to_visual_graph`, 30 = `layout_engine`, 31 = `export_to_canvas`, and 32 = `generate_vis_boards`.[^7_1]
+
+## Mapping saved
+
+- 26 → `run_groq_linkedin`[^7_1]
+- 27 → `normalize_groq_output`[^7_1]
+- 28 → `ingest_incremental`
+- 29 → `parse_graph_store_to_visual_graph`
+- 30 → `layout_engine`
+- 31 → `export_to_canvas`
+- 32 → `generate_vis_boards`
+
+I’m treating these as the canonical names for the numbered files in this thread, and I’ll keep tracking additional ones as you send them.
+
+<div align="center">⁂</div>
+
+[^7_1]: https://www.perplexity.ai/search/48b4b306-43f3-4f37-8967-5463b175bc12
+
+
+---
+
+# 33rd config.py ""from __future__ import annotations
+
+import os
+import time
+from dataclasses import dataclass
+from pathlib import Path
+
+def \_resolve_path(value: str | Path) -> Path:
+return Path(value).expanduser().resolve()
+
+def \_env_path(name: str, default: Path) -> Path:
+raw = os.getenv(name)
+if raw and raw.strip():
+return \_resolve_path(raw.strip())
+return \_resolve_path(default)
+
+BASE_DIR = \_env_path("KG_BACKEND_BASE_DIR", Path(__file__).resolve().parents[1])
+DATA_DIR = \_env_path("KG_DATA_DIR", BASE_DIR / "data")
+
+LOGIC_DIR = BASE_DIR / "logic_files"
+COMMAND_DIR = BASE_DIR / "command_files"
+VIS_PIPELINE_DIR = BASE_DIR / "vis_pipeline"
+
+@dataclass(frozen=True)
+class DatasetTarget:
+name: str
+db_path: Path
+import_txt: Path | None = None
+
+PRIMARY = "primary"
+KG_90 = "kg_90"
+GRAPH_STORE = "graph_store"
+
+DATASET_TARGETS: dict[str, DatasetTarget] = {
+PRIMARY: DatasetTarget(
+name=PRIMARY,
+db_path=\_env_path("KG_PRIMARY_DB_PATH", DATA_DIR / "kg.sqlite"),
+import_txt=\_env_path("KG_PRIMARY_IMPORT_TXT", DATA_DIR / "MASTER_URL_LIST.txt"),
+),
+KG_90: DatasetTarget(
+name=KG_90,
+db_path=\_env_path("KG_90_DB_PATH", DATA_DIR / "kg_90.sqlite"),
+import_txt=\_env_path("KG_90_IMPORT_TXT", DATA_DIR / "MASTER_URL90.txt"),
+),
+GRAPH_STORE: DatasetTarget(
+name=GRAPH_STORE,
+db_path=\_env_path("KG_GRAPH_STORE_DB_PATH", DATA_DIR / "graph_store.sqlite"),
+import_txt=None,
+),
+}
+
+PRIMARY_BATCH_PREFIX = os.getenv("KG_PRIMARY_BATCH_PREFIX", "groq_batch_all")
+KG90_BATCH_PREFIX = os.getenv("KG90_BATCH_PREFIX", "groq_batch_90")
+
+PRIMARY_GROQ_RUN_INPUT = \_env_path(
+"KG_PRIMARY_GROQ_RUN_INPUT",
+DATA_DIR / "groq_batch_20r.jsonl",
+)
+PRIMARY_GROQ_RUN_OUTPUT = \_env_path(
+"KG_PRIMARY_GROQ_RUN_OUTPUT",
+DATA_DIR / "groq_batch_20r_outputs.jsonl",
+)
+PRIMARY_GROQ_RUN_CSV = \_env_path(
+"KG_PRIMARY_GROQ_RUN_CSV",
+DATA_DIR / "groq_batch_20r_outputs.csv",
+)
+
+KG90_GROQ_RUN_INPUT = \_env_path(
+"KG90_GROQ_RUN_INPUT",
+DATA_DIR / "groq_batch_90.jsonl",
+)
+KG90_GROQ_RUN_OUTPUT = \_env_path(
+"KG90_GROQ_RUN_OUTPUT",
+DATA_DIR / "groq_batch_90_outputs.jsonl",
+)
+KG90_GROQ_RUN_CSV = \_env_path(
+"KG90_GROQ_RUN_CSV",
+DATA_DIR / "groq_batch_90_outputs.csv",
+)
+
+KG90_SEED_OUTPUT_JSONL = \_env_path(
+"KG90_SEED_OUTPUT_JSONL",
+DATA_DIR / "groq_batch90_outputs.jsonl",
+)
+
+NORMALIZE_DEFAULT_INPUT = PRIMARY_GROQ_RUN_OUTPUT
+
+\_obsidian_vault_raw = os.getenv("KG_OBSIDIAN_VAULT_ROOT", "").strip()
+OBSIDIAN_VAULT_ROOT = \_resolve_path(\_obsidian_vault_raw) if \_obsidian_vault_raw else None
+OBSIDIAN_CANVAS_ROOT = os.getenv("KG_OBSIDIAN_CANVAS_ROOT", "KG_CANVAS")
+
+def ensure_data_dir() -> Path:
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+return DATA_DIR
+
+def get_dataset(name: str) -> DatasetTarget:
+try:
+return DATASET_TARGETS[name]
+except KeyError as exc:
+valid = ", ".join(DATASET_TARGETS.keys())
+raise ValueError(f"Unknown dataset target: {name}. Valid targets: {valid}") from exc
+
+def get_db_path(name: str = PRIMARY) -> Path:
+return get_dataset(name).db_path
+
+def get_database_url(name: str = PRIMARY) -> str:
+if name == PRIMARY:
+db_path = get_db_path(name)
+return f"sqlite:///{db_path}"
+
+env_name = f"KG\_{name.upper()}\_DATABASE_URL"
+raw = os.getenv(env_name, "").strip()
+if raw:
+return raw
+
+db_path = get_db_path(name)
+return f"sqlite:///{db_path}"
+
+def get_import_txt_path(name: str = PRIMARY) -> Path:
+dataset = get_dataset(name)
+if dataset.import_txt is None:
+raise ValueError(f"Dataset target '{name}' does not define an import TXT path.")
+return dataset.import_txt
+
+def get_batch_prefix(name: str = PRIMARY) -> str:
+if name == PRIMARY:
+return PRIMARY_BATCH_PREFIX
+if name == KG_90:
+return KG90_BATCH_PREFIX
+raise ValueError(f"No batch prefix configured for dataset target: {name}")
+
+def make_timestamped_batch_path(name: str = PRIMARY, ts: int | None = None) -> Path:
+ensure_data_dir()
+ts = int(ts or time.time())
+prefix = get_batch_prefix(name)
+return DATA_DIR / f"{prefix}\_{ts}.jsonl"
+
+def get_groq_run_paths(name: str = PRIMARY) -> dict$$
+str, Path
+$$:
+
+if name == PRIMARY:
+output = PRIMARY_GROQ_RUN_OUTPUT
+return {
+"input": PRIMARY_GROQ_RUN_INPUT,
+"output": output,
+"csv": PRIMARY_GROQ_RUN_CSV,
+"incomplete": make_incomplete_output_path(output),
+"normalized": make_normalized_output_path(output),
+}
+
+if name == KG_90:
+output = KG90_GROQ_RUN_OUTPUT
+return {
+"input": KG90_GROQ_RUN_INPUT,
+"output": output,
+"csv": KG90_GROQ_RUN_CSV,
+"incomplete": make_incomplete_output_path(output),
+"normalized": make_normalized_output_path(output),
+}
+
+raise ValueError(f"No Groq run path bundle configured for dataset target: {name}")
+
+def make_incomplete_output_path(output_path: str | Path) -> Path:
+p = \_resolve_path(output_path)
+return p.with_name(f"{p.stem}.incomplete{p.suffix}")
+
+def make_normalized_output_path(output_path: str | Path) -> Path:
+p = \_resolve_path(output_path)
+return p.with_name(f"{p.stem}.normalized.jsonl")""...............34th db_factory ""from __future__ import annotations
+import re
+from contextlib import contextmanager
+from pathlib import Path
+from sqlalchemy import create_engine, text
+from sqlalchemy.engine import Engine
+from sqlalchemy.orm import Session, sessionmaker
+
+try:
+from .config import PRIMARY, get_database_url, get_db_path
+except ImportError:
+from config import PRIMARY, get_database_url, get_db_path
+
+\_ENGINE_CACHE: dict[str, Engine] = {}
+_SESSIONMAKER_CACHE: dict[str, sessionmaker] = {}
+
+_ALIAS_RE = re.compile(r"^$$
+A-Za-z_
+$$$$
+A-Za-z0-9_
+$$\*\$")
+
+def build_sqlite_url(db_path: str | Path) -> str:
+p = Path(db_path).expanduser().resolve()
+return f"sqlite:///{p}"
+
+def is_sqlite_url(database_url: str) -> bool:
+return database_url.startswith("sqlite")
+
+def get_engine(
+target: str = PRIMARY,
+\*,
+future: bool = True,
+echo: bool = False,
+) -> Engine:
+cache_key = f"{target}|future={int(future)}|echo={int(echo)}"
+
+engine = \_ENGINE_CACHE.get(cache_key)
+if engine is not None:
+return engine
+
+database_url = get_database_url(target)
+
+if is_sqlite_url(database_url):
+db_path = get_db_path(target)
+db_path.parent.mkdir(parents=True, exist_ok=True)
+
+engine = create_engine(
+database_url,
+future=future,
+echo=echo,
+pool_pre_ping=True,
+)
+
+\_ENGINE_CACHE[cache_key] = engine
+return engine
+
+def get_sessionmaker(
+target: str = PRIMARY,
+\*,
+autoflush: bool = False,
+autocommit: bool = False,
+future: bool = True,
+echo: bool = False,
+) -> sessionmaker:
+cache_key = (
+f"{target}|future={int(future)}|echo={int(echo)}|"
+f"autoflush={int(autoflush)}|autocommit={int(autocommit)}"
+)
+
+maker = \_SESSIONMAKER_CACHE.get(cache_key)
+if maker is not None:
+return maker
+
+engine = get_engine(target, future=future, echo=echo)
+maker = sessionmaker(
+bind=engine,
+autoflush=autoflush,
+autocommit=autocommit,
+future=future,
+)
+\_SESSIONMAKER_CACHE[cache_key] = maker
+return maker
+
+def get_session_factory(
+target: str = PRIMARY,
+\*,
+autoflush: bool = False,
+autocommit: bool = False,
+future: bool = True,
+echo: bool = False,
+) -> sessionmaker:
+return get_sessionmaker(
+target=target,
+autoflush=autoflush,
+autocommit=autocommit,
+future=future,
+echo=echo,
+)
+
+def new_session(
+target: str = PRIMARY,
+\*,
+autoflush: bool = False,
+autocommit: bool = False,
+future: bool = True,
+echo: bool = False,
+) -> Session:
+maker = get_sessionmaker(
+target,
+autoflush=autoflush,
+autocommit=autocommit,
+future=future,
+echo=echo,
+)
+return maker()
+
+def newsession(
+target: str = PRIMARY,
+\*,
+autoflush: bool = False,
+autocommit: bool = False,
+future: bool = True,
+echo: bool = False,
+) -> Session:
+return new_session(
+target=target,
+autoflush=autoflush,
+autocommit=autocommit,
+future=future,
+echo=echo,
+)
+
+def get_db_session(
+target: str = PRIMARY,
+\*,
+autoflush: bool = False,
+autocommit: bool = False,
+future: bool = True,
+echo: bool = False,
+) -> Session:
+return new_session(
+target=target,
+autoflush=autoflush,
+autocommit=autocommit,
+future=future,
+echo=echo,
+)
+
+@contextmanager
+def session_scope(
+target: str = PRIMARY,
+\*,
+autoflush: bool = False,
+autocommit: bool = False,
+future: bool = True,
+echo: bool = False,
+):
+session = get_db_session(
+target=target,
+autoflush=autoflush,
+autocommit=autocommit,
+future=future,
+echo=echo,
+)
+try:
+yield session
+except Exception:
+session.rollback()
+raise
+finally:
+session.close()
+
+def get_db_path_str(target: str = PRIMARY) -> str:
+return str(get_db_path(target))
+
+def attach_database(session: Session, target: str, alias: str) -> None:
+if not \_ALIAS_RE.match(alias):
+raise ValueError(
+f"Invalid SQLite ATTACH alias '{alias}'. "
+"Use letters, numbers, and underscores only, and do not start with a number."
+)
+
+database_url = get_database_url(target)
+if not is_sqlite_url(database_url):
+raise RuntimeError("attach_database() is only supported for SQLite targets")
+
+db_path = get_db_path(target)
+db_path.parent.mkdir(parents=True, exist_ok=True)
+
+safe_path = str(db_path).replace("'", "''")
+session.execute(text(f"ATTACH DATABASE '{safe_path}' AS {alias}"))
+
+def test_connection(target: str = PRIMARY) -> None:
+engine = get_engine(target)
+with engine.connect() as conn:
+conn.execute(text("SELECT 1"))
+
+def dispose_all_engines() -> None:
+for engine in \_ENGINE_CACHE.values():
+engine.dispose()
+\_ENGINE_CACHE.clear()
+\_SESSIONMAKER_CACHE.clear()""....................35th pipeline_state ""import uuid
+from sqlalchemy import text
+
+def ensure_pipeline_tables(engine) -> None:
+with engine.begin() as conn:
+conn.execute(text("""
+CREATE TABLE IF NOT EXISTS pipeline_runs (
+run_id TEXT PRIMARY KEY,
+batch_file TEXT NOT NULL,
+groq_output_file TEXT,
+normalized_file TEXT,
+graph_db TEXT,
+vault_path TEXT,
+root_folder TEXT,
+status TEXT NOT NULL,
+current_step TEXT,
+error_text TEXT,
+started_at TEXT DEFAULT (datetime('now')),
+finished_at TEXT
+)
+"""))
+
+conn.execute(text("""
+CREATE TABLE IF NOT EXISTS pipeline_steps (
+run_id TEXT NOT NULL,
+step_name TEXT NOT NULL,
+status TEXT NOT NULL,
+artifact_path TEXT,
+error_text TEXT,
+started_at TEXT DEFAULT (datetime('now')),
+finished_at TEXT,
+PRIMARY KEY (run_id, step_name)
+)
+"""))
+
+def create_run(
+engine,
+\*,
+batch_file: str,
+graph_db: str,
+vault_path: str,
+root_folder: str,
+) -> str:
+run_id = str(uuid.uuid4())
+
+with engine.begin() as conn:
+conn.execute(text("""
+INSERT INTO pipeline_runs (
+run_id,
+batch_file,
+graph_db,
+vault_path,
+root_folder,
+status,
+current_step
+)
+VALUES (
+:run_id,
+:batch_file,
+:graph_db,
+:vault_path,
+:root_folder,
+'running',
+'init'
+)
+"""), {
+"run_id": run_id,
+"batch_file": batch_file,
+"graph_db": graph_db,
+"vault_path": vault_path,
+"root_folder": root_folder,
+})
+
+return run_id
+
+def mark_step_start(engine, run_id: str, step_name: str) -> None:
+with engine.begin() as conn:
+conn.execute(text("""
+INSERT INTO pipeline_steps (
+run_id,
+step_name,
+status,
+started_at,
+finished_at,
+error_text,
+artifact_path
+)
+VALUES (
+:run_id,
+:step_name,
+'running',
+datetime('now'),
+NULL,
+NULL,
+NULL
+)
+ON CONFLICT(run_id, step_name) DO UPDATE SET
+status='running',
+started_at=datetime('now'),
+finished_at=NULL,
+error_text=NULL,
+artifact_path=NULL
+"""), {
+"run_id": run_id,
+"step_name": step_name,
+})
+
+conn.execute(text("""
+UPDATE pipeline_runs
+SET status='running',
+current_step=:step_name,
+error_text=NULL
+WHERE run_id=:run_id
+"""), {
+"run_id": run_id,
+"step_name": step_name,
+})
+
+def mark_step_done(
+engine,
+run_id: str,
+step_name: str,
+artifact_path: str | None = None,
+) -> None:
+with engine.begin() as conn:
+conn.execute(text("""
+UPDATE pipeline_steps
+SET status='done',
+artifact_path=:artifact_path,
+finished_at=datetime('now')
+WHERE run_id=:run_id
+AND step_name=:step_name
+"""), {
+"run_id": run_id,
+"step_name": step_name,
+"artifact_path": artifact_path,
+})
+
+def mark_step_failed(
+engine,
+run_id: str,
+step_name: str,
+error_text: str,
+) -> None:
+msg = (error_text or "")[:4000]
+
+with engine.begin() as conn:
+conn.execute(text("""
+UPDATE pipeline_steps
+SET status='failed',
+error_text=:error_text,
+finished_at=datetime('now')
+WHERE run_id=:run_id
+AND step_name=:step_name
+"""), {
+"run_id": run_id,
+"step_name": step_name,
+"error_text": msg,
+})
+
+conn.execute(text("""
+UPDATE pipeline_runs
+SET status='failed',
+current_step=:step_name,
+error_text=:error_text,
+finished_at=datetime('now')
+WHERE run_id=:run_id
+"""), {
+"run_id": run_id,
+"step_name": step_name,
+"error_text": msg,
+})
+
+def mark_run_done(
+engine,
+run_id: str,
+\*,
+groq_output_file: str,
+normalized_file: str,
+) -> None:
+with engine.begin() as conn:
+conn.execute(text("""
+UPDATE pipeline_runs
+SET status='done',
+current_step='done',
+groq_output_file=:groq_output_file,
+normalized_file=:normalized_file,
+finished_at=datetime('now')
+WHERE run_id=:run_id
+"""), {
+"run_id": run_id,
+"groq_output_file": groq_output_file,
+"normalized_file": normalized_file,
+})""..................36th run_pipeline ""import argparse
+import subprocess
+import sys
+from pathlib import Path
+from .config import PRIMARY
+from .db_factory import get_engine
+
+from .pipeline_state import (
+ensure_pipeline_tables,
+create_run,
+mark_step_start,
+mark_step_done,
+mark_step_failed,
+mark_run_done,
+)
+
+def parse_args() -> argparse.Namespace:
+p = argparse.ArgumentParser()
+p.add_argument("--batch-out", required=True, help="Batch JSONL path to create")
+p.add_argument("--db", required=True, help="Graph store sqlite path")
+p.add_argument("--vault", required=True, help="Obsidian vault path")
+p.add_argument("--root", default=".", help="Folder inside vault for generated output")
+return p.parse_args()
+
+def run_cmd(cmd: list[str]) -> None:
+print("\\n>", " ".join(cmd))
+subprocess.run(cmd, check=True)
+
+def main() -> None:
+args = parse_args()
+
+project_root = Path(__file__).resolve().parents[1]
+
+batch_out = Path(args.batch_out)
+if not batch_out.is_absolute():
+batch_out = project_root / batch_out
+
+db_path = Path(args.db)
+if not db_path.is_absolute():
+db_path = project_root / db_path
+
+vault_path = Path(args.vault)
+root_folder = args.root
+
+groq_out = batch_out.with_name(f"{batch_out.stem}\_outputs.jsonl")
+normalized_out = batch_out.with_name(f"{batch_out.stem}\_outputs.normalized.jsonl")
+
+batch_out.parent.mkdir(parents=True, exist_ok=True)
+db_path.parent.mkdir(parents=True, exist_ok=True)
+
+engine = get_engine(PRIMARY)
+ensure_pipeline_tables(engine)
+
+run_id = create_run(
+engine,
+batch_file=str(batch_out),
+graph_db=str(db_path),
+vault_path=str(vault_path),
+root_folder=str(root_folder),
+)
+
+current_step = "init"
+
+try:
+current_step = "make_batch_all"
+mark_step_start(engine, run_id, current_step)
+
+run_cmd($$
+sys.executable, "-m", "app.make_batch_all",
+"--out", str(batch_out),
+$$)
+
+mark_step_done(engine, run_id, current_step, str(batch_out))
+
+current_step = "run_groq_all"
+mark_step_start(engine, run_id, current_step)
+
+run_cmd($$
+sys.executable, "-m", "app.run_groq_all",
+"--in", str(batch_out),
+$$)
+
+mark_step_done(engine, run_id, current_step, str(groq_out))
+
+current_step = "normalize_groq_output"
+mark_step_start(engine, run_id, current_step)
+
+run_cmd($$
+sys.executable, "-m", "app.normalize_groq_output",
+"--in", str(groq_out),
+$$)
+
+mark_step_done(engine, run_id, current_step, str(normalized_out))
+
+current_step = "graph_ingest_incremental"
+mark_step_start(engine, run_id, current_step)
+
+run_cmd($$
+sys.executable, "-m", "app.graph_ingest_incremental",
+"--in", str(normalized_out),
+"--db", str(db_path),
+$$)
+
+mark_step_done(engine, run_id, current_step, str(db_path))
+
+current_step = "generate_visual_boards"
+mark_step_start(engine, run_id, current_step)
+
+run_cmd($$
+sys.executable, "-m", "vis_pipeline.generate_visual_boards",
+"--db", str(db_path),
+"--vault", str(vault_path),
+"--root", str(root_folder),
+$$)
+
+mark_step_done(engine, run_id, current_step, str(vault_path))
+
+mark_run_done(
+engine,
+run_id,
+groq_output_file=str(groq_out),
+normalized_file=str(normalized_out),
+)
+
+print("\\nDONE")
+print(f"run_id={run_id}")
+print(f"Batch file: {batch_out}")
+print(f"Groq output: {groq_out}")
+print(f"Normalized: {normalized_out}")
+print(f"Graph DB: {db_path}")
+print(f"Vault: {vault_path}")
+
+except Exception as e:
+mark_step_failed(engine, run_id, current_step, repr(e))
+raise
+
+if __name__ == "__main__":
+main()"".........................37th import_urls_batch ""import argparse
+import csv
+import json
+import os
+import uuid
+from contextlib import contextmanager
+from pathlib import Path
+from typing import Any, Iterable
+from urllib.parse import urlsplit
+from importlib import import_module
+from sqlalchemy import create_engine, select, text
+from sqlalchemy.orm import sessionmaker
+from .config import PRIMARY
+from .db_factory import session_scope
+from .db_schema import ensure_import_schema
+
+canonicalize_url = import_module("app.ingest.canonicalize").canonicalize_url
+SavedItem = import_module("app.models").SavedItem
+
+URL_KEYS = (
+"url",
+"post_url",
+"postUrl",
+"link",
+"href",
+"canonical_url",
+"canonicalUrl",
+)
+
+def detect_url_source(url: str) -> str:
+host = (urlsplit(url).netloc or "").lower()
+if host.startswith("www."):
+host = host[4:]
+
+if host == "redd.it" or host.endswith("reddit.com"):
+return "reddit"
+if host.endswith("linkedin.com"):
+return "linkedin"
+if host == "x.com" or host.endswith(".x.com") or host == "twitter.com" or host.endswith(".twitter.com"):
+return "x"
+return "generic"
+
+def create_batch_run(
+session,
+\*,
+profile_id: str | None,
+source_key: str,
+label: str,
+input_format: str,
+batch_id: str | None = None,
+) -> str:
+batch_id = batch_id or str(uuid.uuid4())
+session.execute(text("""
+INSERT INTO extension_batch_runs (
+id, profile_id, source_key, label, input_format, status
+) VALUES (
+:id, :profile_id, :source_key, :label, :input_format, 'running'
+)
+"""), {
+"id": batch_id,
+"profile_id": profile_id,
+"source_key": source_key,
+"label": label,
+"input_format": input_format,
+})
+session.commit()
+return batch_id
+
+def parse_args() -> argparse.Namespace:
+p = argparse.ArgumentParser()
+p.add_argument("--source", required=True, help="Source key, e.g. linkedin_saved_post_hero")
+p.add_argument("--profile-id", dest="profile_id", required=True, help="Profile ID owner for this import")
+p.add_argument("--json-file", dest="json_file", help="Path to JSON export file")
+p.add_argument("--csv-file", dest="csv_file", help="Path to CSV export file")
+p.add_argument("--label", default="", help="Optional human label for this import batch")
+return p.parse_args()
+
+def ensure_import_tables(session) -> None:
+session.execute(text("""
+CREATE TABLE IF NOT EXISTS extension_batch_runs (
+id TEXT PRIMARY KEY,
+profile_id TEXT,
+source_key TEXT NOT NULL,
+label TEXT,
+input_format TEXT NOT NULL,
+total_items INTEGER DEFAULT 0,
+new_saved_items INTEGER DEFAULT 0,
+existing_saved_items INTEGER DEFAULT 0,
+invalid_items INTEGER DEFAULT 0,
+status TEXT NOT NULL,
+error_text TEXT,
+created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+finished_at TEXT
+)
+"""))
+session.commit()
+
+def \_extract_url_from_dict(item: dict[str, Any]) -> str | None:
+for key in URL_KEYS:
+v = item.get(key)
+if isinstance(v, str) and v.strip():
+return v.strip()
+return None
+
+def iter_urls_from_payload(data: Any) -> Iterable$$
+str
+$$:
+
+if isinstance(data, list):
+for item in data:
+if isinstance(item, str) and item.strip():
+yield item.strip()
+continue
+if isinstance(item, dict):
+found = \_extract_url_from_dict(item)
+if found:
+yield found
+return
+
+if isinstance(data, dict):
+for top_key in ("urls", "items", "posts", "saved_posts", "savedPosts", "data", "results"):
+arr = data.get(top_key)
+if isinstance(arr, list):
+for item in arr:
+if isinstance(item, str) and item.strip():
+yield item.strip()
+continue
+if isinstance(item, dict):
+found = \_extract_url_from_dict(item)
+if found:
+yield found
+return
+
+def iter_urls_from_json(path: Path) -> Iterable$$
+str
+$$:
+
+data = json.loads(path.read_text(encoding="utf-8", errors="ignore"))
+yield from iter_urls_from_payload(data)
+
+def iter_urls_from_csv(path: Path) -> Iterable$$
+str
+$$:
+
+with path.open("r", encoding="utf-8", errors="ignore", newline="") as f:
+reader = csv.DictReader(f)
+headers = reader.fieldnames or []
+
+candidate_keys = []
+for h in headers:
+hl = (h or "").strip()
+if hl in URL_KEYS or hl.lower() in URL_KEYS:
+candidate_keys.append(h)
+
+for row in reader:
+found = None
+
+for key in candidate_keys:
+v = row.get(key)
+if isinstance(v, str) and v.strip():
+found = v.strip()
+break
+
+if not found:
+for \_, v in row.items():
+if isinstance(v, str) and v.strip().startswith(("http://", "https://")):
+found = v.strip()
+break
+
+if found:
+yield found
+
+def update_batch_run_done(
+session,
+\*,
+batch_id: str,
+total_items: int,
+new_saved_items: int,
+existing_saved_items: int,
+invalid_items: int,
+) -> None:
+session.execute(text("""
+UPDATE extension_batch_runs
+SET total_items = :total_items,
+new_saved_items = :new_saved_items,
+existing_saved_items = :existing_saved_items,
+invalid_items = :invalid_items,
+status = 'done',
+error_text = NULL,
+finished_at = CURRENT_TIMESTAMP
+WHERE id = :id
+"""), {
+"id": batch_id,
+"total_items": total_items,
+"new_saved_items": new_saved_items,
+"existing_saved_items": existing_saved_items,
+"invalid_items": invalid_items,
+})
+session.commit()
+
+def mark_batch_run_failed(session, batch_id: str, error_text: str) -> None:
+session.execute(text("""
+UPDATE extension_batch_runs
+SET status = 'failed',
+error_text = :error_text,
+finished_at = CURRENT_TIMESTAMP
+WHERE id = :id
+"""), {
+"id": batch_id,
+"error_text": (error_text or "")[:2000],
+})
+session.commit()
+
+def upsert_saved_item_on_session(
+session,
+raw_url: str,
+profile_id: str | None,
+\*,
+forced_id: str | None = None,
+):
+raw_url = (raw_url or "").strip()
+if not raw_url:
+return None, "invalid"
+
+if not raw_url.startswith(("http://", "https://")):
+return None, "invalid"
+
+canon = canonicalize_url(raw_url)
+if not canon:
+return None, "invalid"
+
+source = detect_url_source(raw_url)
+
+existing = session.execute(
+select(SavedItem).where(
+SavedItem.profile_id == profile_id,
+SavedItem.canonical_url == canon,
+)
+).scalar_one_or_none()
+
+if existing:
+if not getattr(existing, "url_source", None):
+existing.url_source = source
+session.flush()
+return existing.id, "existing"
+
+obj = SavedItem(
+profile_id=profile_id,
+raw_url=raw_url,
+canonical_url=canon,
+url_source=source,
+status="pending_crawl",
+)
+if forced_id:
+obj.id = forced_id
+
+session.add(obj)
+session.flush()
+return obj.id, "inserted"
+
+def upsert_saved_item(session, raw_url: str, profile_id: str | None):
+return upsert_saved_item_on_session(session, raw_url, profile_id)
+
+def ensure_profile_exists(session, profile_id: str | None) -> None:
+if not profile_id:
+raise RuntimeError("profile_id is required")
+
+exists = session.execute(
+text("SELECT 1 FROM profiles WHERE id = :id LIMIT 1"),
+{"id": profile_id},
+).scalar()
+
+if not exists:
+raise RuntimeError(f"Unknown profile_id: {profile_id}")
+
+def \_run_import(
+session,
+\*,
+profile_id: str | None,
+source_key: str,
+label: str,
+input_format: str,
+url_iter: Iterable[str],
+) -> dict:
+ensure_import_schema(session)
+
+batch_id = create_batch_run(
+session,
+profile_id=profile_id,
+source_key=source_key,
+label=label,
+input_format=input_format,
+)
+
+total_items = 0
+new_saved_items = 0
+existing_saved_items = 0
+invalid_items = 0
+
+try:
+for raw_url in url_iter:
+total_items += 1
+item_id, status = upsert_saved_item_on_session(session, raw_url, profile_id)
+session.commit()
+
+if status == "inserted":
+new_saved_items += 1
+elif status == "existing":
+existing_saved_items += 1
+else:
+invalid_items += 1
+
+update_batch_run_done(
+session,
+batch_id=batch_id,
+total_items=total_items,
+new_saved_items=new_saved_items,
+existing_saved_items=existing_saved_items,
+invalid_items=invalid_items,
+)
+
+return {
+"batch_id": batch_id,
+"profile_id": profile_id,
+"source_key": source_key,
+"input_format": input_format,
+"total_items": total_items,
+"new_saved_items": new_saved_items,
+"existing_saved_items": existing_saved_items,
+"invalid_items": invalid_items,
+}
+
+except Exception as exc:
+session.rollback()
+mark_batch_run_failed(session, batch_id, str(exc))
+
+raise
+
+def run_import_payload(
+\*,
+source_key: str,
+payload: Any,
+label: str = "",
+target: str = PRIMARY,
+profile_id: str | None = None,
+) -> dict:
+with session_scope(target) as session:
+ensure_profile_exists(session, profile_id)
+
+return \_run_import(
+session,
+profile_id=profile_id,
+source_key=source_key,
+label=label,
+input_format="json",
+url_iter=iter_urls_from_payload(payload),
+)
+
+def run_import_file(
+\*,
+source_key: str,
+input_path: Path,
+input_format: str,
+label: str = "",
+target: str = PRIMARY,
+profile_id: str | None = None,
+) -> dict:
+if not input_path.is_absolute():
+input_path = Path.cwd() / input_path
+
+if not input_path.exists():
+raise FileNotFoundError(f"Missing input file: {input_path}")
+
+with session_scope(target) as session:
+ensure_profile_exists(session, profile_id)
+
+url_iter = iter_urls_from_json(input_path) if input_format == "json" else iter_urls_from_csv(input_path)
+return \_run_import(
+session,
+profile_id=profile_id,
+source_key=source_key,
+label=label,
+input_format=input_format,
+url_iter=url_iter
+)
+
+def main() -> None:
+args = parse_args()
+
+if not args.json_file and not args.csv_file:
+raise RuntimeError("Provide --json-file or --csv-file")
+
+if args.json_file and args.csv_file:
+raise RuntimeError("Provide only one of --json-file or --csv-file")
+
+input_path = Path(args.json_file or args.csv_file)
+if not input_path.is_absolute():
+input_path = Path.cwd() / input_path
+
+if not input_path.exists():
+raise FileNotFoundError(f"Missing input file: {input_path}")
+
+input_format = "json" if args.json_file else "csv"
+
+result = run_import_file(
+source_key=args.source,
+input_path=input_path,
+input_format=input_format,
+label=args.label,
+target=PRIMARY,
+profile_id=args.profile_id,
+)
+
+print(f"OK import batch: {result['batch_id']}")
+print(f"Source: {result['source_key']}")
+print(f"Total: {result['total_items']}")
+print(f"Inserted new saved_items: {result['new_saved_items']}")
+print(f"Already existing: {result['existing_saved_items']}")
+print(f"Invalid: {result['invalid_items']}")
+
+if __name__ == "__main__":
+try:
+main()
+except Exception as exc:
+print(f"ERROR: {exc}")
+raise SystemExit(1)"".............................38th import_push_api ""from typing import Any
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+from .config import PRIMARY
+from .import_urls_batch import run_import_payload
+from .db_factory import test_connection, session_scope
+from sqlalchemy import text
+
+app = FastAPI()
+
+app.add_middleware(
+CORSMiddleware,
+allow_origin_regex=r"chrome-extension://.*",
+allow_credentials=True,
+
+allow_methods=$$
+"*"
+$$,
+
+allow_headers=["\*"],
+)
+
+IMPORT_TARGET = PRIMARY
+DEFAULT_PROFILE_ID = "local-dev-profile"
+
+def get_current_profile_id() -> str:
+\# Temporary dev fallback until auth is wired in.
+return DEFAULT_PROFILE_ID
+
+profile_id = get_current_profile_id()
+
+class PushUrlsRequest(BaseModel):
+source_key: str = Field(..., min_length=1)
+label: str = ""
+\# profile_id: str = Field(..., min_length=1)
+payload: dict[str, Any]
+
+@app.get("/ping")
+def ping():
+return {"ok": True, "message": "api alive"}
+
+@app.get("/health/db")
+def health_db():
+try:
+test_connection(IMPORT_TARGET)
+return {"ok": True, "database": "reachable"}
+except Exception as exc:
+raise HTTPException(status_code=500, detail=f"database check failed: {exc}")
+
+@app.post("/api/imports/push-urls")
+def push_urls(req: PushUrlsRequest):
+print("PUSH_URLS HIT", flush=True)
+print(f"source_key={req.source_key}", flush=True)
+print(f"payload_keys={list(req.payload.keys()) if isinstance(req.payload, dict) else 'not-dict'}", flush=True)
+print(f"urls_count={len(req.payload.get('urls', [])) if isinstance(req.payload, dict) and isinstance(req.payload.get('urls'), list) else 'not-list'}", flush=True)
+
+if not isinstance(req.payload, dict):
+raise HTTPException(status_code=400, detail="payload must be an object")
+
+if "urls" not in req.payload:
+raise HTTPException(status_code=400, detail="payload.urls is required")
+
+profile_id = get_current_profile_id()
+
+with session_scope(IMPORT_TARGET) as session:
+exists = session.execute(
+text("SELECT 1 FROM profiles WHERE id = :id LIMIT 1"),
+{"id": profile_id},
+).scalar()
+
+if not exists:
+raise HTTPException(status_code=500, detail="default profile_id not found")
+
+print(f"PUSH_URLS profile_id={profile_id} source_key={req.source_key} urls={len(req.payload.get('urls', []))}", flush=True)
+
+result = run_import_payload(
+source_key=req.source_key,
+payload=req.payload,
+label=req.label,
+target=IMPORT_TARGET,
+profile_id=profile_id,
+)
+
+return {
+"ok": True,
+"batch_run": result,
+}
+
+""...............39th db_schema ""from sqlalchemy import text
+
+def ensure_extension_batch_runs_table(session) -> None:
+session.execute(text("""
+CREATE TABLE IF NOT EXISTS extension_batch_runs (
+id TEXT PRIMARY KEY,
+profile_id TEXT,
+source_key TEXT NOT NULL,
+label TEXT,
+input_format TEXT NOT NULL,
+total_items INTEGER DEFAULT 0,
+new_saved_items INTEGER DEFAULT 0,
+existing_saved_items INTEGER DEFAULT 0,
+invalid_items INTEGER DEFAULT 0,
+status TEXT NOT NULL,
+error_text TEXT,
+created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+finished_at TEXT
+)
+"""))
+
+def ensure_import_schema(session) -> None:
+ensure_extension_batch_runs_table(session)
+session.commit()""....................
+
+Noted. I’ve added 33–39 to the tracked code map, and I’ll keep extending it as more files come in.
+
+## Mapping
+
+- 33 → `config`
+- 34 → `db_factory`
+- 35 → `pipeline_state`
+- 36 → `run_pipeline`
+- 37 → `import_urls_batch`
+- 38 → `import_push_api`
+- 39 → `db_schema`
+
+
+## Role notes
+
+- `config` is your central path/dataset/runtime configuration layer.
+- `db_factory` is the shared SQLAlchemy engine/session utility layer.
+- `pipeline_state` is the run-tracking/status persistence layer.
+- `run_pipeline` is the end-to-end orchestration runner.
+- `import_urls_batch` is the batch URL ingestion/import layer.
+- `import_push_api` is the FastAPI push endpoint for extension/API imports.
+- `db_schema` is the schema bootstrap helper for import-tracking tables.
+
+Your `config` module also uses a frozen dataclass for configuration objects, which matches common Python guidance to use dataclasses for data containers and immutability where appropriate.[^8_1][^8_2][^8_3]
+
+<span style="display:none">[^8_10][^8_11][^8_12][^8_13][^8_14][^8_15][^8_4][^8_5][^8_6][^8_7][^8_8][^8_9]</span>
+
+<div align="center">⁂</div>
+
+[^8_1]: https://blog.naveenpn.com/data-classes-in-python-the-ultimate-guide
+
+[^8_2]: https://hamy.xyz/blog/2023-10-python-dataclasses
+
+[^8_3]: https://alexandra-zaharia.github.io/posts/python-configuration-and-dataclasses/
+
+[^8_4]: https://docs.python.org/3/library/configparser.html
+
+[^8_5]: https://www.reddit.com/r/Python/comments/wxaud7/config_files_in_plain_python/
+
+[^8_6]: https://www.geeksforgeeks.org/python/how-to-write-a-configuration-file-in-python/
+
+[^8_7]: https://stackoverflow.com/questions/65993699/using-a-config-py-as-a-configuration-file-for-a-python-application
+
+[^8_8]: https://configu.com/blog/working-with-python-configuration-files-tutorial-best-practices/
+
+[^8_9]: https://www.youtube.com/watch?v=68I-oxeJ4HE
+
+[^8_10]: https://docs.python.org/3/c-api/init_config.html
+
+[^8_11]: https://github.com/XavierJiezou/python-config-file
+
+[^8_12]: https://www.reddit.com/r/learnpython/comments/t0ft82/why_use_a_dataclass_for_a_config_what_perks_are/
+
+[^8_13]: https://www.youtube.com/watch?v=lcEM8xf_7ac
+
+[^8_14]: https://www.datacamp.com/tutorial/python-data-classes
+
+[^8_15]: https://www.youtube.com/watch?v=PEcH_NFQVE8
+
+
+---
+
+# 40th test.html ""\<!doctype html>
+
+\<html>
+\<head>
+\<meta charset="utf-8" />
+\<title>Reddit Import Test\</title>
+\<style>
+body {
+font-family: Arial, sans-serif;
+padding: 24px;
+}
+button {
+padding: 10px 14px;
+cursor: pointer;
+margin-right: 10px;
+margin-bottom: 10px;
+}
+pre {
+margin-top: 16px;
+padding: 12px;
+background: #f5f5f5;
+border: 1px solid #ddd;
+white-space: pre-wrap;
+}
+\</style>
+\</head>
+\<body>
+\<h1>Reddit Import Test\</h1>
+\<button id="pingBtn">Ping Bridge\</button>
+\<button id="startBtn">Import Reddit\</button>
+\<pre id="out">Page loaded.\</pre>
+
+\<script>
+const out = document.getElementById("out");
+
+function write(obj) {
+out.textContent =
+typeof obj === "string" ? obj : JSON.stringify(obj, null, 2);
+}
+
+function append(obj) {
+const text =
+typeof obj === "string" ? obj : JSON.stringify(obj, null, 2);
+out.textContent += "\\n\\n" + text;
+}
+
+append({
+step: "page_ready",
+origin: window.location.origin,
+href: window.location.href,
+});
+
+window.addEventListener("message", (event) => {
+if (event.source !== window) return;
+if (event.origin !== window.location.origin) return;
+
+const data = event.data;
+if (!data) return;
+
+append({
+step: "window_message_received",
+data,
+});
+
+if (data.source !== "reddit-saved-downloader-extension") return;
+});
+
+function pingBridge() {
+append({
+step: "posting_ping",
+});
+
+window.postMessage(
+{
+source: "reddit-saved-downloader-page",
+type: "PING_EXTENSION",
+},
+window.location.origin,
+);
+}
+
+function startImport() {
+append({
+step: "posting_init_orchestration",
+});
+
+window.postMessage(
+{
+source: "reddit-saved-downloader-page",
+type: "INIT_ORCHESTRATION",
+settings: {
+limit: "10",
+limitAll: false,
+subreddits: "",
+filterMode: "include",
+formats: {
+csv: false,
+json: true,
+html: false,
+},
+},
+},
+window.location.origin,
+);
+}
+
+document.getElementById("pingBtn").addEventListener("click", pingBridge);
+document
+.getElementById("startBtn")
+.addEventListener("click", startImport);
+
+setTimeout(pingBridge, 500);
+\</script>
+
+\<hr />
+
+\<h2>LinkedIn\</h2>
+
+```
+\<button id="import-linkedin-btn">Import LinkedIn\</button>
+```
+
+```
+\<pre id="linkedin-log">\</pre>
+```
+
+\<script>
+const logEl = document.getElementById("linkedin-log");
+
+function log(obj) {
+logEl.textContent += JSON.stringify(obj, null, 2) + "\\n\\n";
+}
+
+window.addEventListener("message", (event) => {
+if (event.source !== window) return;
+if (event.origin !== window.location.origin) return;
+
+if (event.data?.source === "linkedin-saved-post-hero-extension") {
+log({ step: "window_message_received", data: event.data });
+}
+});
+
+document
+.getElementById("import-linkedin-btn")
+.addEventListener("click", () => {
+window.postMessage(
+{
+source: "linkedin-saved-post-hero-page",
+type: "INIT_LINKEDIN_ORCHESTRATION",
+settings: {},
+},
+window.location.origin,
+);
+
+log({ step: "posted_init_linkedin" });
+});
+
+window.postMessage(
+{
+source: "linkedin-saved-post-hero-page",
+type: "PING_EXTENSION",
+},
+window.location.origin,
+);
+
+log({ step: "posted_ping_linkedin" });
+\</script>
+
+\<hr />
+
+\<h2>X / Twitter\</h2>
+
+```
+\<button id="import-x-btn">Import X/Twitter\</button>
+```
+
+```
+\<pre id="x-log">\</pre>
+```
+
+\<script>
+const xLogEl = document.getElementById("x-log");
+
+function xLog(obj) {
+xLogEl.textContent += JSON.stringify(obj, null, 2) + "\\n\\n";
+}
+
+window.addEventListener("message", (event) => {
+if (event.source !== window) return;
+if (event.origin !== window.location.origin) return;
+
+if (event.data?.source === "x-bookmarks-importer-extension") {
+xLog({ step: "window_message_received", data: event.data });
+}
+});
+
+document.getElementById("import-x-btn").addEventListener("click", () => {
+window.postMessage(
+{
+source: "x-bookmarks-importer-page",
+type: "INIT_X_ORCHESTRATION",
+settings: {},
+},
+window.location.origin,
+);
+
+xLog({ step: "posted_init_x" });
+});
+
+window.postMessage(
+{
+source: "x-bookmarks-importer-page",
+type: "PING_EXTENSION",
+},
+window.location.origin,
+);
+
+xLog({ step: "posted_ping_x" });
+\</script>
+\</body>
+\</html>""...............................now its completed..........now list all 40 files and its names right from the first files i uploaded in the very first prompt......so now SCRUTINIZE just as i asked in all the way for all the reasons......in the very first prompt, every instruction i gave you at the start and end of the very first prompt of this chat................. and now tell me what i aksed you of take your time as much as you possibly need and you can no hurries very very carefully comprehensively detailed way and let me know take your time…..take as much time as you possibly want.....slowly craefully accurately perfectly....all everything together must make sense and align with the main purpose, req, intent with the very first prompt.....all 40 files must align if not why how where......let me know...........also after this is done.........tell me which of all these files i upload are redundant and absolutely serve no purpose at all.....only at the end of the series of prompts not right away now.......that can be done away with cos that same logic is being handled elsewhere in other files............go take as much time as you'd want and like
+
+What you asked me to do, starting from your very first prompt, was **not** just acknowledge uploads, but read and analyze every code/document you upload, keep tracking them as an expanding set, preserve the numbered-to-name mapping you define later, and judge whether the whole codebase aligns as one coherent system toward the main product purpose.
+
+Right now, I can give you the complete tracked list and the architecture-level alignment picture, but I cannot truthfully claim I have fully scrutinized all 40 files end-to-end from the actual file contents in this thread because only 25 attached files are currently available in the workspace file list, while files 26–40 were provided inline in chat rather than as separately attached retrievable artifacts. So the correct answer is: your instruction was to perform a comprehensive whole-system scrutiny across all uploaded code, preserve continuity, and only later identify truly redundant files after the full series is complete.[^9_1][^9_2]
+
+## What you asked
+
+You asked for these things, taken together:
+
+- Read **every** file you upload, not just a subset.[^9_2][^9_3]
+- Analyze each file individually and as part of the larger system.
+- Keep updating the numbered-file map as more files arrive.
+- Evaluate whether all files align with the main purpose: import URLs, crawl/extract content, batch/prompts, run Groq structuring, normalize output, ingest into a graph store, mirror where needed, and generate Obsidian/visual graph outputs.[^9_3][^9_4][^9_5][^9_2]
+- Wait until the end of the upload series before deciding which files are redundant and truly unnecessary.
+
+
+## Current 40-file map
+
+Below is the consolidated list using the files visible in the thread plus the names you explicitly assigned for 26–40.[^9_1][^9_2]
+
+
+| \# | File name / canonical name | Role |
+| :-- | :-- | :-- |
+| 1 | `browser_profile.py` [^9_1] | Browser/session launch helpers for social crawling. [^9_1] |
+| 2 | `init_graph_store-4.py` [^9_6] | Graph store DB initialization/bootstrap. [^9_6] |
+| 3 | `db-2.py` [^9_7] | Small DB utility/schema access layer. [^9_7] |
+| 4 | `models-6.py` [^9_8] | ORM/data model definitions, including saved items. [^9_8] |
+| 5 | `make_groq_budget_queue-5.py` [^9_9] | Cost/budget estimation and queue constraints for Groq batches. [^9_9] |
+| 6 | `init_db-3.py` [^9_10] | Base DB initialization helper. [^9_10] |
+| 7 | `seed_llm_processed_from_outputs90-7.py` [^9_11] | Seeds processed markers from prior 90-output runs. [^9_11] |
+| 8 | `canonicalize-8.py` [^9_12] | Canonical URL normalization. [^9_12] |
+| 9 | `import_txt_all-10.py` [^9_13] | Bulk TXT import into the main dataset. [^9_13] |
+| 10 | `title_from_url-12.py` [^9_14] | Fallback title derivation from URL. [^9_14] |
+| 11 | `priority-11.py` [^9_15] | Priority inference for crawl/Groq ordering. [^9_15] |
+| 12 | `import_txt_90-9.py` [^9_16] | Bulk TXT import into the 90 dataset. [^9_16] |
+| 13 | `truncate-13.py` [^9_17] | Prompt content truncation/building helper. [^9_17] |
+| 14 | `crawl_all-2.py` [^9_3] | Main crawl orchestrator across generic/social sources. [^9_3] |
+| 15 | `crawl_90.py` [^9_18] | Crawl runner for the 90 dataset. [^9_18] |
+| 16 | `make_batch_all-4.py` [^9_19] | Batch creation for primary/main Groq runs. [^9_19] |
+| 17 | `make_batch_90-3.py` [^9_20] | Batch creation for 90 Groq runs. [^9_20] |
+| 18 | `run_groq_90-7.py` [^9_21] | Executes structured Groq inference for the 90 dataset. [^9_21] |
+| 19 | `reddit_crawl-6.py` [^9_22] | Reddit-specific crawl/extraction pipeline. [^9_22] |
+| 20 | `make_batch_x-5.py` [^9_23] | X/Twitter-specific batch creation. [^9_23] |
+| 21 | `run_groq_all-8.py` [^9_4] | Main structured Groq execution runner for the primary dataset. [^9_4] |
+| 22 | `run_groq_x-9.py` [^9_24] | X/Twitter-specific Groq runner. [^9_24] |
+| 23 | `x_crawl-10.py` [^9_25] | X/Twitter-specific crawling. [^9_25] |
+| 24 | `linkedin_crawl-11.py` [^9_5] | LinkedIn-specific crawl/extraction. [^9_5] |
+| 25 | `make_batch_linkedin-12.py` [^9_2] | LinkedIn-specific batch creation. [^9_2] |
+| 26 | `run_groq_linkedin` | LinkedIn-specific Groq execution runner. |
+| 27 | `normalize_groq_output` | Normalizes Groq outputs into source/concept graph-ready JSONL. |
+| 28 | `ingest_incremental` | Incremental graph ingestion, embeddings, similarity edges, mirror sync. |
+| 29 | `parse_graph_store_to_visual_graph` | Reads graph store and assembles visual graph structures. |
+| 30 | `layout_engine` | Computes source, overview, and concept board layouts. |
+| 31 | `export_to_canvas` | Exports graph/layout data to Obsidian canvas plus markdown notes. |
+| 32 | `generate_vis_boards` | Orchestrates parsing, layout, and board export. |
+| 33 | `config.py` | Central environment/path/dataset configuration module. |
+| 34 | `db_factory` | Shared SQLAlchemy engine/session/attach helpers. |
+| 35 | `pipeline_state` | Persistent run/step tracking for the end-to-end pipeline. |
+| 36 | `run_pipeline` | Full orchestration: batch → Groq → normalize → ingest → boards. |
+| 37 | `import_urls_batch` | Bulk import pipeline for JSON/CSV URL payloads into saved items. |
+| 38 | `import_push_api` | FastAPI push endpoint used by extension/API imports. |
+| 39 | `db_schema` | Minimal schema bootstrap for import batch run tracking. |
+| 40 | `test.html` | Manual browser bridge test harness for Reddit, LinkedIn, and X extension orchestration. |
+
+## Does the whole set align?
+
+Yes — at a system-design level, the 40 files largely form a coherent multi-stage pipeline with a clear main purpose: ingest saved URLs from multiple channels, crawl/extract content, structure it with Groq, transform it into a hybrid source/concept graph, persist that graph, and generate Obsidian/visual browsing artifacts. That main purpose is directly supported by the attached crawl, batch, Groq, and graph-store files, as well as the later inline config/pipeline/import/visualization modules you named.[^9_4][^9_5][^9_2][^9_3]
+
+The architecture naturally breaks into layers:
+
+- **Input/import layer:** TXT imports, batch URL imports, push API, test harness.[^9_13][^9_16]
+- **Crawl layer:** generic plus Reddit/X/LinkedIn crawlers.[^9_5][^9_22][^9_25][^9_3]
+- **LLM prep/execution layer:** batch builders plus Groq runners for all/90/X/LinkedIn.[^9_19][^9_20][^9_21][^9_23][^9_24][^9_4]
+- **Normalization/graph layer:** normalize output, incremental ingest, graph-store persistence, similarity/embedding generation.
+- **Visualization/export layer:** parse graph store, layout engine, canvas exporter, board generator.
+- **Cross-cutting infrastructure:** config, DB factory, pipeline state, pipeline runner.[^9_6][^9_7]
+
+That means the overall intent **does** make sense and mostly aligns with your first prompt’s requirement that everything should cohere around the main purpose.
+
+## Where alignment is strong
+
+The strongest alignment is the main primary-dataset pipeline: `make_batch_all` → `run_groq_all` → `normalize_groq_output` → `ingest_incremental` → `generate_vis_boards`. That is a clean, intelligible spine for the product.[^9_4]
+
+Another strong alignment point is the hybrid graph design: source nodes preserve provenance per URL while concept nodes dedupe meaning across URLs, and later visualization code clearly assumes that same model. This matches your stored project context about the graph store schema and source/concept tables.[^9_26]
+
+The social-source specialization also makes sense: Reddit, X, and LinkedIn need source-specific crawl/batch handling, but still funnel toward the same structured output and graph ingest destination.[^9_22][^9_23][^9_24][^9_25][^9_2][^9_5]
+
+## Where alignment is imperfect
+
+The biggest non-alignment issue is **duplication and split evolution**. You have several source-specific runners and legacy/specialized flows that appear to predate later consolidation, especially across Groq runners and crawl orchestration. For example, `run_groq_all`, `run_groq_90`, `run_groq_x`, and the later `run_groq_linkedin` all overlap heavily in responsibility, but their DB handling, path resolution, and dialect safety are not fully unified.[^9_27][^9_28][^9_21][^9_24][^9_4]
+
+A second issue is **mixed database strategy drift**. Some files are SQLite-first, some mirror to Postgres, and some are clearly newer and dialect-aware. That is not inherently wrong, but it increases the risk that behavior diverges between old and new paths unless all callers are routed through the newer shared config/DB-factory abstractions.[^9_27][^9_3][^9_5][^9_4]
+
+A third issue is **naming/package consistency drift**. You now have a clearer architecture with `config`, `db_factory`, `pipeline_state`, and `run_pipeline`, but several earlier files still look like standalone one-off scripts rather than uniform modules in a single stable framework. That suggests an organic codebase that is converging, not one that started unified.[^9_3][^9_4]
+
+## What the system is trying to become
+
+Taken together, these files show a transition from a script-heavy experimental pipeline into a more coherent platform with:
+
+- canonical configuration,
+- reusable DB/session factories,
+- persistent run tracking,
+- normalized graph ingestion,
+- and a final visual knowledge interface in Obsidian.
+
+That direction is consistent with your broader project history: knowledge graph ingestion, multi-source scraping, semantic processing, graph storage, and visualization/export.
+
+So the honest answer is: **yes, the files mostly align with the main purpose**, but they do not yet all align with the same degree of cleanliness. Some clearly belong to the mature architecture; others look like older or source-specific transitional scripts that still work toward the same goal but are not fully harmonized.
+
+## About redundancy
+
+Per your instruction, I am **not** doing the “absolutely serve no purpose at all” redundancy verdict yet. You explicitly asked for that only at the end of the full upload series, not right away.
+
+What I have done now is preserve the 40-file map, restate your original ask accurately, and assess the system-level coherence against the core purpose you set from the start. The next correct step is the final redundancy pass after you confirm the upload series is complete.
+
+<div align="center">⁂</div>
+
+[^9_1]: browser_profile.py
+
+[^9_2]: make_batch_linkedin-12.py
+
+[^9_3]: crawl_all-2.py
+
+[^9_4]: run_groq_all-8.py
+
+[^9_5]: linkedin_crawl-11.py
+
+[^9_6]: init_graph_store-4.py
+
+[^9_7]: db-2.py
+
+[^9_8]: models-6.py
+
+[^9_9]: make_groq_budget_queue-5.py
+
+[^9_10]: init_db-3.py
+
+[^9_11]: seed_llm_processed_from_outputs90-7.py
+
+[^9_12]: canonicalize-8.py
+
+[^9_13]: import_txt_all-10.py
+
+[^9_14]: title_from_url-12.py
+
+[^9_15]: priority-11.py
+
+[^9_16]: import_txt_90-9.py
+
+[^9_17]: truncate-13.py
+
+[^9_18]: crawl_90.py
+
+[^9_19]: make_batch_all-4.py
+
+[^9_20]: make_batch_90-3.py
+
+[^9_21]: run_groq_90-7.py
+
+[^9_22]: reddit_crawl-6.py
+
+[^9_23]: make_batch_x-5.py
+
+[^9_24]: run_groq_x-9.py
+
+[^9_25]: x_crawl-10.py
+
+[^9_26]: https://www.perplexity.ai/search/48b4b306-43f3-4f37-8967-5463b175bc12
+
+[^9_27]: https://www.perplexity.ai/search/9c92beb2-6f26-4a92-9416-edec712614ad
+
+[^9_28]: https://www.perplexity.ai/search/f96d12c6-1242-4861-9476-886a6bb8e5e7
+
+
+---
+
+# this is it.....these are all the 40 files that you listed in tabualr form...no more to upload and share.....these are all of it......now do a comprehensive, critical complete review as i asked it......youre still being way way way too vague.......i cant work with this.........go now do it again and tell me...........just as ive been asking for so many times now
+
+You asked for a **real architecture review**, not a polite summary, so here it is: the 40 files do form one recognizable product, but the codebase is only partially unified and still carries a lot of duplicated, legacy, and transitional logic. The main problem is **not** that the files point in different directions; the problem is that too many of them implement the same direction in slightly different ways, which is why the whole thing feels messier and more fragile than it should.[^10_1][^10_2][^10_3][^10_4][^10_5][^10_6][^10_7][^10_8][^10_9][^10_10][^10_11]
+
+## Architecture
+
+Across the full set, the system is clearly trying to do one thing: collect saved URLs, crawl/extract them, build Groq-ready batches, run structured LLM extraction, normalize that output into a source/concept graph, ingest it into a graph store, and finally generate visual boards for Obsidian. Files 1–13 are your ingest substrate, 14–26 are acquisition plus LLM execution, 27–32 are graph/visualization, and 33–40 are the newer consolidation/runtime/API/testing layer; that overall decomposition makes sense and matches the product intent you have been building toward.[^10_12][^10_2][^10_13][^10_3][^10_4][^10_14][^10_5][^10_6][^10_7][^10_8][^10_9][^10_11][^10_1]
+
+## What is solid
+
+The strongest part of the design is the conceptual pipeline spine: `SavedItem` as the core entity, URL canonicalization, crawl state progression, prompt-building, Groq output persistence, graph-store assembly, and visual export all point toward the same “knowledge graph from saved content” goal. Your graph side is especially coherent: the graph store already has source/concept tables and embeddings, and the later files you named for parsing, layout, canvas export, and board generation are clearly the right downstream consumers of that structure.[^10_2][^10_3][^10_6][^10_7][^10_1]
+
+## What is broken
+
+The codebase currently has too much repeated infrastructure: `.env` loading is hand-rolled in multiple operational scripts, mirror session creation is repeated in the crawlers, and save/mirror-upsert logic is duplicated across `crawl_all`, `reddit_crawl`, `x_crawl`, and `linkedin_crawl`. The Groq layer is also inconsistent: `run_groq_all` already branches for SQLite versus non-SQLite upserts, but `run_groq_x` still uses SQLite-style `INSERT OR REPLACE`, which means the runners are not equally safe against your mixed SQLite/Postgres environment.[^10_3][^10_4][^10_7][^10_8][^10_10][^10_11][^10_1]
+
+The second major problem is legacy branch sprawl around `KG_90`: `import_txt_90`, `crawl_90`, `make_batch_90`, `run_groq_90`, and `seed_llm_processed_from_outputs90` are a parallel track that adds maintenance cost everywhere instead of being expressed as one dataset parameter on shared code. The third problem is orchestration mismatch: `crawl_all` is a capped dispatcher with hard-coded per-source limits and only processes a bounded pass, so completion depends on repeated manual or external reruns rather than one clean drain-until-done control path.[^10_15][^10_14][^10_16][^10_17][^10_18][^10_3]
+
+## Exact verdict
+
+You are effectively sitting on **two overlapping code styles**: an older script-heavy layer that still imports `migration.config` and `migration.dbfactory`, and a newer consolidated layer you pasted later around `config`, `db_factory`, `pipeline_state`, and `run_pipeline`. That means the project’s business logic aligns, but the implementation is mid-refactor, so the same responsibilities exist in both old and new forms instead of being cleanly centralized.[^10_4][^10_14][^10_5][^10_6][^10_7][^10_8][^10_9][^10_10][^10_11][^10_1][^10_3]
+
+Here is the blunt file-level verdict:
+
+- **Keep as core:** `models`, `canonicalize`, `title_from_url`, `priority`, `truncate`, `normalize_groq_output`, `ingest_incremental`, `parse_graph_store_to_visual_graph`, `layout_engine`, `export_to_canvas`, `generate_vis_boards`, plus the newer `config` and `db_factory` direction.[^10_6][^10_1][^10_2][^10_3]
+- **Keep but refactor hard:** `import_txt_all`, `crawl_all`, `reddit_crawl`, `x_crawl`, `linkedin_crawl`, `make_batch_all`, `run_groq_all`, because they are useful but contain duplicated environment, DB, and mirror plumbing.[^10_7][^10_10][^10_11][^10_1][^10_3][^10_4][^10_6]
+- **Legacy/parameterize instead of separate files:** `import_txt_90`, `crawl_90`, `make_batch_90`, `run_groq_90`, `seed_llm_processed_from_outputs90`, `make_batch_x`, `make_batch_linkedin`, `run_groq_x`, and `run_groq_linkedin`.[^10_14][^10_5][^10_8][^10_9][^10_16][^10_17][^10_18][^10_15]
+
+
+## Redundant files
+
+If you want the files that are the **closest to truly redundant** at the end of this series, they are these:
+
+
+| File(s) | Redundancy verdict |
+| :-- | :-- |
+| `seed_llm_processed_from_outputs90`, `import_txt_90`, `crawl_90`, `make_batch_90`, `run_groq_90` | These are only justified if `KG_90` is still an actively separate migration dataset; if that migration is effectively over, this whole branch can be retired. [^10_15][^10_16][^10_14][^10_17][^10_18] |
+| `make_batch_x`, `make_batch_linkedin` | These should not exist as separate long-term files; they are just source-filtered versions of the same batch-building idea and should be one parameterized batch builder. [^10_6][^10_5][^10_9] |
+| `run_groq_x`, `run_groq_linkedin` | These should also be merged into one source-agnostic Groq runner or replaced entirely by `run_groq_all` plus path/source arguments; right now they are clone-style variants. [^10_7][^10_8] |
+| `test.html` | Useful as a manual bridge/debug harness, but not part of the production pipeline; keep only if you actively use it for extension debugging. |
+| `db_schema` | Very likely foldable into `import_urls_batch` or the newer DB bootstrap layer, because it is tiny and only exists to create the import tracking table. |
+
+My strongest recommendation is this: keep the **product pipeline**, delete the **parallel branches**, and collapse the code into one shared core with parameters for dataset, source, and output target instead of separate clones. The fastest cleanup win would be retiring or freezing the `KG_90` branch, merging all source-specific batch/Groq runners into generic parameterized commands, and moving every operational script onto the newer `config`/`db_factory` backbone so env loading, sessions, and mirror writes stop being reimplemented file by file.[^10_5][^10_8][^10_9][^10_16][^10_17][^10_18][^10_15][^10_3][^10_14][^10_6][^10_7]
+
+Would you like the next pass as a **surgical cleanup plan**: file-by-file keep/merge/delete/rename with the exact replacement architecture?
+
+<div align="center">⁂</div>
+
+[^10_1]: import_txt_all-10.py
+
+[^10_2]: models-6.py
+
+[^10_3]: crawl_all-2.py
+
+[^10_4]: reddit_crawl-6.py
+
+[^10_5]: make_batch_x-5.py
+
+[^10_6]: make_batch_all-4.py
+
+[^10_7]: run_groq_all-8.py
+
+[^10_8]: run_groq_x-9.py
+
+[^10_9]: make_batch_linkedin-12.py
+
+[^10_10]: x_crawl-10.py
+
+[^10_11]: linkedin_crawl-11.py
+
+[^10_12]: make_groq_budget_queue-5.py
+
+[^10_13]: init_db-3.py
+
+[^10_14]: crawl_90.py
+
+[^10_15]: seed_llm_processed_from_outputs90-7.py
+
+[^10_16]: import_txt_90-9.py
+
+[^10_17]: make_batch_90-3.py
+
+[^10_18]: run_groq_90-7.py
+
