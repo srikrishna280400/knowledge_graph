@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "df147b8a-3c1b-48e3-8557-31f9392bdd68",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "/home/srikrishna/archify-pkg/pkg-graph-dataflow.json",
+  "output": "/home/srikrishna/archify-pkg/architecture-docs/pkg-graph-dataflow.html",
+  "specification": {
+    "sha256": "57b9191cc4c184e9cbbde1aae988ac42510d71e9767d114b9a003c842215d6f0",
+    "bytes": 12223
+  },
+  "artifact": {
+    "sha256": "e7b19f84eb3edf73649f6a7f23442d632d11a6999219d69c6a7f0546c8cf6a16",
+    "bytes": 954442
+  }
+}

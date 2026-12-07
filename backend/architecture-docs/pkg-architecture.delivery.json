@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "bf46f1f8-cc83-4638-b032-1dbe3344443f",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/srikrishna/archify-pkg/pkg-architecture.json",
+  "output": "/home/srikrishna/archify-pkg/architecture-docs/pkg-architecture.html",
+  "specification": {
+    "sha256": "036fd87b3dfdac9b7f7593a6fc082c6442d637b80c133d7252f79c9a1506c865",
+    "bytes": 23278
+  },
+  "artifact": {
+    "sha256": "4a38725ad6812364a44e393cb899c6a8a564335c31bfdaffc32c6b5aa8011a86",
+    "bytes": 991054
+  }
+}

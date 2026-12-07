@@ -1,0 +1,290 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Per-URL Crawl Ladder",
+    "subtitle": "How each saved URL is fetched, degraded, and recorded",
+    "output": "architecture-docs/pkg-crawl-strategy.html",
+    "quality_profile": "showcase",
+    "parentHref": "pkg-architecture.html",
+    "repository": {
+      "url": "https://github.com/srikrishna280400/knowledge_graph.git",
+      "revision": "442ecd55af874c3cdd93adc40f76238945a4ebfc",
+      "link_mode": "local-only"
+    }
+  },
+  "lanes": [
+    {
+      "id": "select",
+      "label": "Selection"
+    },
+    {
+      "id": "live",
+      "label": "Live fetch"
+    },
+    {
+      "id": "store",
+      "label": "kg.sqlite"
+    },
+    {
+      "id": "fallback",
+      "label": "Fallbacks",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "pick",
+      "label": "Pick",
+      "fromCol": 0,
+      "toCol": 0
+    },
+    {
+      "id": "fetch",
+      "label": "Fetch",
+      "fromCol": 1,
+      "toCol": 2,
+      "variant": "emphasis"
+    },
+    {
+      "id": "degrade",
+      "label": "Degrade",
+      "fromCol": 3,
+      "toCol": 3,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "pick",
+    "generic",
+    "save"
+  ],
+  "nodes": [
+    {
+      "id": "pick",
+      "lane": "select",
+      "col": 0,
+      "type": "backend",
+      "label": "Rank pending items",
+      "sublabel": "infer_kind_priority",
+      "explanation": "Classification is pure URL inspection: comment vs post is decided by path-segment count (a Reddit permalink with ≥6 segments after r/sub/comments/<id>/<slug> is a comment), tweets are matched by /<user>/status/<digits>, and a shallow path (≤12 chars or empty) with a generic/empty title is a landing page. Priority order: reddit comments > reddit posts > x/twitter = pocket = generic article > linkedin > landing page / youtube. Longest text wins ties; the same ordering is re-applied inside run_groq_all before the LLM call.",
+      "sources": [
+        {
+          "path": "backend/app/ingest/priority.py",
+          "line": 86,
+          "end_line": 108,
+          "label": "infer_kind_priority"
+        },
+        {
+          "path": "backend/app/ingest/priority.py",
+          "line": 38,
+          "end_line": 53,
+          "label": "comment vs post segment test"
+        },
+        {
+          "path": "backend/app/ingest/priority.py",
+          "line": 72,
+          "end_line": 83,
+          "label": "looks_like_landing_page"
+        }
+      ]
+    },
+    {
+      "id": "generic",
+      "lane": "live",
+      "col": 1,
+      "type": "backend",
+      "label": "Generic fetch",
+      "sublabel": "httpx + trafilatura",
+      "explanation": "Downloads the live page with a Chrome user agent and runs trafilatura extraction; text under 200 chars counts as a failure and falls through the ladder. YouTube URLs are special-cased here: the page is never crawled for text — the og:title is read and the item is saved title-only directly (crawl_all.py is_youtube_url / extract_youtube_title).",
+      "sources": [
+        {
+          "path": "backend/app/crawl_all.py",
+          "line": 241,
+          "end_line": 307
+        }
+      ]
+    },
+    {
+      "id": "social",
+      "lane": "live",
+      "col": 2,
+      "type": "frontend",
+      "label": "Playwright fetch",
+      "sublabel": "reddit / linkedin / x",
+      "explanation": "Real Chrome profiles are launched through launch_social_context: .env overrides (CHROME_EXECUTABLE_PATH/USER_DATA_DIR/PROFILE_DIR) win first; otherwise the tool iterates the actual Chrome User Data directory newest profile first (Default then Profile N in reverse) until one opens, and only falls back to a fresh .playwright-social-profile if none do. Anti-automation flags: --disable-blink-features=AutomationControlled, --no-sandbox, muted audio, disabled GPU. UI handling per platform: NSFW and cookie gates, comment scrolling, see-more expansion, thread-neighbor capture, human-like delays. Auth walls and deleted/unavailable pages are detected explicitly.",
+      "sources": [
+        {
+          "path": "backend/app/browser_profile.py",
+          "line": 78,
+          "end_line": 127,
+          "label": "launch_social_context discovery"
+        },
+        {
+          "path": "backend/app/browser_profile.py",
+          "line": 25,
+          "end_line": 46,
+          "label": "_profile_candidates order"
+        },
+        {
+          "path": "backend/app/reddit_crawl.py",
+          "line": 551,
+          "end_line": 592,
+          "label": "reddit UI handling"
+        }
+      ]
+    },
+    {
+      "id": "wayback",
+      "lane": "fallback",
+      "col": 2,
+      "type": "external",
+      "label": "Wayback snapshot",
+      "sublabel": "archive.org closest snapshot",
+      "sources": [
+        {
+          "path": "backend/app/crawl_all.py",
+          "line": 204,
+          "end_line": 229
+        },
+        {
+          "path": "backend/app/reddit_crawl.py",
+          "line": 231,
+          "end_line": 236
+        }
+      ]
+    },
+    {
+      "id": "title-only",
+      "lane": "fallback",
+      "col": 3,
+      "type": "backend",
+      "label": "title_only",
+      "sublabel": "URL-slug title + placeholder",
+      "explanation": "Title is derived from the URL slug when a page fails: last path segment only (query and fragment dropped), .html/.htm/.php/.asp/.aspx stripped, percent-decoded, - and _ replaced with spaces, each word capitalized; falls back to the netloc or Untitled when the path is empty. Summary records the reason (download_failed / extraction_failed / broken page). The batch builder sends these as title-only content: TITLE plus the placeholder (Article unavailable/removed; title-only.).",
+      "sources": [
+        {
+          "path": "backend/app/crawl_all.py",
+          "line": 230,
+          "end_line": 238,
+          "label": "record title_only"
+        },
+        {
+          "path": "backend/app/ingest/title_from_url.py",
+          "line": 3,
+          "end_line": 29,
+          "label": "title_from_url slug rules"
+        }
+      ]
+    },
+    {
+      "id": "save",
+      "lane": "store",
+      "col": 2,
+      "type": "database",
+      "label": "commit_and_mirror",
+      "sublabel": "crawled / crawled_wayback / title_only",
+      "explanation": "The item is written once per outcome — local SQLite first, then an upsert into the Supabase mirror; a mirror failure only logs a warning. Platform crawlers save only at the end of a successful extraction, so an interrupted crawl leaves the item retryable.",
+      "sources": [
+        {
+          "path": "backend/app/crawl_all.py",
+          "line": 126,
+          "end_line": 143
+        },
+        {
+          "path": "backend/app/reddit_crawl.py",
+          "line": 194,
+          "end_line": 227
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "pick-generic",
+      "from": "pick",
+      "to": "generic",
+      "label": "highest priority first",
+      "variant": "emphasis"
+    },
+    {
+      "id": "generic-save",
+      "from": "generic",
+      "to": "save",
+      "label": "text ≥ 200 chars",
+      "variant": "emphasis"
+    },
+    {
+      "id": "generic-wayback",
+      "from": "generic",
+      "to": "wayback",
+      "label": "download failed / thin text",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "pick-social",
+      "from": "pick",
+      "to": "social",
+      "label": "platform url_source",
+      "variant": "default"
+    },
+    {
+      "id": "social-save",
+      "from": "social",
+      "to": "save",
+      "label": "title+post+comments",
+      "variant": "emphasis"
+    },
+    {
+      "id": "social-wayback",
+      "from": "social",
+      "to": "wayback",
+      "label": "live page broken",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "wayback-save",
+      "from": "wayback",
+      "to": "save",
+      "label": "snapshot parsed",
+      "variant": "default"
+    },
+    {
+      "id": "wayback-title",
+      "from": "wayback",
+      "to": "title-only",
+      "label": "no snapshot / still thin",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "title-save",
+      "from": "title-only",
+      "to": "save",
+      "label": "record title_only",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Degradation ladder",
+      "items": [
+        "Live fetch → (platform UI handling) → Wayback snapshot → title_only",
+        "Each rung is explicit in code: the reason is recorded in the summary field",
+        "title_only items are still batched for the LLM, just with a placeholder payload"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Why priority is re-applied",
+      "items": [
+        "Selection ranks by kind priority; ties break toward longer extracted text",
+        "run_groq_all re-sorts the batch JSONL the same way before calling Groq",
+        "This keeps scarce crawl/budget time on the most valuable content"
+      ]
+    }
+  ]
+}

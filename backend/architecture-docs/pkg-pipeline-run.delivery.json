@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "12b3ea93-643c-4429-9991-a6b193a9bc91",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/home/srikrishna/archify-pkg/pkg-pipeline-run.json",
+  "output": "/home/srikrishna/archify-pkg/architecture-docs/pkg-pipeline-run.html",
+  "specification": {
+    "sha256": "fd322c376240760483ca649d15b10736624e0bc60d418b1137a7754d14eb1c02",
+    "bytes": 9961
+  },
+  "artifact": {
+    "sha256": "aa05fa3e771f6eb3e2292f38adc3c7497510d6e3c9a6480c6b5fb19a7f75da4b",
+    "bytes": 952236
+  }
+}

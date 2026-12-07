@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/srikrishna/archify-pkg/pkg-crawl-strategy.json",
+    "sha256": "88e02c4c8c83f058a7d79d490814fbdaf36833ddb547f003b7ac57ef90b9ac18",
+    "bytes": 8993
+  },
+  "artifact": {
+    "path": "/home/srikrishna/archify-pkg/architecture-docs/pkg-crawl-strategy.html",
+    "sha256": "c2102762f9401d49c6e95178e81f6a228ca98e84fc967da4eab3cc53a383c189",
+    "bytes": 945021
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/srikrishna/archify-pkg/review-5/pkg-crawl-strategy.finalize.json",
+    "summaryReceipt": "/home/srikrishna/archify-pkg/review-5/pkg-crawl-strategy.finalize-summary.json",
+    "browserCheckReceipt": "/home/srikrishna/archify-pkg/review-5/pkg-crawl-strategy.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "442ecd55af874c3cdd93adc40f76238945a4ebfc",
+    "count": 13
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-03T12:30:23.158Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 15117,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

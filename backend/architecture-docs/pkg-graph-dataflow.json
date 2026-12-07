@@ -1,0 +1,501 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Graph Dataflow",
+    "subtitle": "Crawled text → Groq cognitive map → stable IDs → embeddings → boards",
+    "output": "architecture-docs/pkg-graph-dataflow.html",
+    "quality_profile": "showcase",
+    "parentHref": "pkg-architecture.html",
+    "repository": {
+      "url": "https://github.com/srikrishna280400/knowledge_graph.git",
+      "revision": "442ecd55af874c3cdd93adc40f76238945a4ebfc",
+      "link_mode": "local-only"
+    }
+  },
+  "stages": [
+    {
+      "label": "Item"
+    },
+    {
+      "label": "Batch"
+    },
+    {
+      "label": "LLM"
+    },
+    {
+      "label": "Graph"
+    },
+    {
+      "label": "Export"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "full-item",
+      "type": "database",
+      "label": "Crawled text",
+      "sublabel": "extracted_text",
+      "stage": 0,
+      "row": 1,
+      "explanation": "Anything with status crawled / crawled_wayback enters batching; title_only items carry no extracted text.",
+      "sources": [
+        {
+          "path": "backend/app/make_batch_all.py",
+          "line": 142,
+          "end_line": 169
+        }
+      ],
+      "width": 130
+    },
+    {
+      "id": "title-item",
+      "type": "database",
+      "label": "Title-only",
+      "sublabel": "slug + placeholder",
+      "stage": 0,
+      "row": 2,
+      "sources": [
+        {
+          "path": "backend/app/make_batch_all.py",
+          "line": 154,
+          "end_line": 162,
+          "label": "title-only payload"
+        },
+        {
+          "path": "backend/app/ingest/title_from_url.py",
+          "line": 3,
+          "end_line": 29,
+          "label": "title_from_url"
+        }
+      ],
+      "width": 130,
+      "explanation": "When a fetch fails the ladder, the title is built from the URL slug: last path segment, extension stripped, percent-decoded, separators spaced and words capitalized — so the LLM still gets a readable subject line even with the placeholder body."
+    },
+    {
+      "id": "sampled",
+      "type": "backend",
+      "label": "Sampled text",
+      "sublabel": "≤ 18k chars",
+      "stage": 1,
+      "row": 2,
+      "tag": "≤ 18,000 chars",
+      "explanation": "build_prompt_content: text length L → ratio p (0.25 for ≤4k chars up to 0.60 for >120k), allowed = clamp(1200, p·L, 60000); make_batch_all caps its own call at 18000. sample_text keeps the first 20% and last 10% of the budget and splits the middle into 5 windows of max(200, budget//5) chars, each centered at start + (i+0.5)·span/5 — the LLM sees head, spine and tail of long articles, joined with blank lines.",
+      "sources": [
+        {
+          "path": "backend/app/ingest/truncate.py",
+          "line": 21,
+          "end_line": 55,
+          "label": "sample_text window placement"
+        },
+        {
+          "path": "backend/app/ingest/truncate.py",
+          "line": 58,
+          "end_line": 72,
+          "label": "build_prompt_content ratio"
+        },
+        {
+          "path": "backend/app/make_batch_all.py",
+          "line": 124,
+          "end_line": 127,
+          "label": "max_chars 18000"
+        }
+      ],
+      "width": 130
+    },
+    {
+      "id": "budget",
+      "type": "security",
+      "label": "Cost gate",
+      "sublabel": "$9.00 / run",
+      "stage": 1,
+      "row": 1,
+      "tag": "BUDGET_USD = 9.00",
+      "explanation": "estimate_cost_usd: input tokens ≈ chars/4 at $0.15/1M plus the full max_completion_tokens (2493) at $0.60/1M. Batching stops before the running estimate exceeds the cap.",
+      "sources": [
+        {
+          "path": "backend/app/make_groq_budget_queue.py",
+          "line": 16,
+          "end_line": 23
+        },
+        {
+          "path": "backend/app/make_groq_budget_queue.py",
+          "line": 102,
+          "end_line": 107
+        }
+      ],
+      "width": 130
+    },
+    {
+      "id": "jsonl",
+      "type": "messagebus",
+      "label": "Batch JSONL",
+      "sublabel": "groq_batch_all_<ts>",
+      "stage": 1,
+      "row": 0,
+      "sources": [
+        {
+          "path": "backend/app/make_batch_all.py",
+          "line": 301,
+          "end_line": 334
+        }
+      ],
+      "width": 130
+    },
+    {
+      "id": "cmap",
+      "type": "external",
+      "label": "Cognitive map",
+      "sublabel": "root / themes / tiers",
+      "stage": 2,
+      "row": 1,
+      "sources": [
+        {
+          "path": "backend/app/run_groq_all.py",
+          "line": 83,
+          "end_line": 194
+        }
+      ],
+      "width": 130
+    },
+    {
+      "id": "outputs",
+      "type": "database",
+      "label": "LLM outputs",
+      "sublabel": "llm_outputs/processed",
+      "stage": 2,
+      "row": 2,
+      "sources": [
+        {
+          "path": "backend/app/run_groq_all.py",
+          "line": 215,
+          "end_line": 246
+        }
+      ],
+      "width": 130
+    },
+    {
+      "id": "ids",
+      "type": "backend",
+      "label": "Stable IDs",
+      "sublabel": "sha1 url · type+name",
+      "stage": 3,
+      "row": 2,
+      "explanation": "source_<sha1(url)> and concept_<type>_<12-hex sha1(type||normalized name)>. The normalized name collapses whitespace and punctuation, so 'Transformer' and 'transformer' and differently formatted variants hash to the same global concept node.",
+      "sources": [
+        {
+          "path": "backend/app/normalize_groq_output.py",
+          "line": 9,
+          "end_line": 30
+        }
+      ],
+      "width": 130
+    },
+    {
+      "id": "tiers",
+      "type": "backend",
+      "label": "Tiered nodes",
+      "sublabel": "tier 1–4",
+      "stage": 3,
+      "row": 1,
+      "sources": [
+        {
+          "path": "backend/app/normalize_groq_output.py",
+          "line": 69,
+          "end_line": 124
+        }
+      ],
+      "width": 130
+    },
+    {
+      "id": "emb",
+      "type": "backend",
+      "label": "MiniLM vectors",
+      "sublabel": "MiniLM-L6-v2",
+      "stage": 4,
+      "row": 0,
+      "explanation": "Embedding text per source = URL + root label/need/why + all domain/theme/concept/insight names; per concept = type + name + tier. New nodes only — existing vectors are reused from source_embeddings/concept_embeddings.",
+      "sources": [
+        {
+          "path": "backend/app/graph_ingest_incremental.py",
+          "line": 19,
+          "end_line": 21
+        },
+        {
+          "path": "backend/app/graph_ingest_incremental.py",
+          "line": 36,
+          "end_line": 92
+        }
+      ],
+      "width": 130
+    },
+    {
+      "id": "sim",
+      "type": "messagebus",
+      "label": "Cosine links",
+      "sublabel": "top-8 · ≥ 0.55",
+      "stage": 4,
+      "row": 1,
+      "tag": "concept_edges + source_edges",
+      "explanation": "For each node in the new batch, scores = all embeddings · vec; the batch node is masked to −1, the list is argsorted, and insertion stops at min_sim or top_k. Later batches therefore progressively link new URLs against the whole history — this replaced the LLM 'connections' suggestions.",
+      "sources": [
+        {
+          "path": "backend/app/graph_ingest_incremental.py",
+          "line": 856,
+          "end_line": 880
+        },
+        {
+          "path": "backend/app/graph_ingest_incremental.py",
+          "line": 905,
+          "end_line": 922
+        }
+      ],
+      "width": 130
+    },
+    {
+      "id": "payloads",
+      "type": "database",
+      "label": "Payloads",
+      "sublabel": "full rows per batch",
+      "stage": 3,
+      "row": 3,
+      "sources": [
+        {
+          "path": "backend/app/graph_ingest_incremental.py",
+          "line": 95,
+          "end_line": 228
+        }
+      ],
+      "width": 130,
+      "explanation": "Every Groq row is stored in full per batch (groq_output_json + cognitive_map_json keyed by (source_node_id, batch_id)) — provenance for any later re-export without re-running the LLM."
+    },
+    {
+      "id": "gstore",
+      "type": "database",
+      "label": "graph_store",
+      "sublabel": "9 tables",
+      "stage": 4,
+      "row": 2,
+      "sources": [
+        {
+          "path": "backend/app/graph_ingest_incremental.py",
+          "line": 95,
+          "end_line": 228
+        }
+      ],
+      "width": 130
+    },
+    {
+      "id": "supa-graph",
+      "type": "cloud",
+      "label": "Supabase mirror",
+      "sublabel": "graph.* schema",
+      "stage": 4,
+      "row": 3,
+      "sources": [
+        {
+          "path": "backend/app/graph_ingest_incremental.py",
+          "line": 406,
+          "end_line": 431
+        }
+      ],
+      "width": 130
+    },
+    {
+      "id": "boards",
+      "type": "frontend",
+      "label": "Obsidian boards",
+      "sublabel": ".canvas + .md",
+      "stage": 4,
+      "row": 4,
+      "sources": [
+        {
+          "path": "backend/vis_pipeline/generate_visual_boards.py",
+          "line": 34,
+          "end_line": 45
+        }
+      ],
+      "width": 130
+    }
+  ],
+  "flows": [
+    {
+      "id": "full-to-sample",
+      "from": "full-item",
+      "to": "sampled",
+      "label": "sample",
+      "classification": "prompt input",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "title-to-sample",
+      "from": "title-item",
+      "to": "sampled",
+      "label": "placeholder",
+      "classification": "title-only",
+      "variant": "default",
+      "fromSide": "right",
+      "toSide": "left",
+      "route": "straight",
+      "labelAt": [
+        205,
+        429
+      ]
+    },
+    {
+      "id": "budget-gate",
+      "from": "sampled",
+      "to": "budget",
+      "label": "cost",
+      "classification": "cost control",
+      "variant": "security",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "labelAt": [
+        315,
+        429
+      ]
+    },
+    {
+      "id": "jsonl-out",
+      "from": "budget",
+      "to": "jsonl",
+      "label": "batch line",
+      "classification": "batch artifact",
+      "variant": "emphasis",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "labelAt": [
+        315,
+        201
+      ]
+    },
+    {
+      "id": "jsonl-cmap",
+      "from": "jsonl",
+      "to": "cmap",
+      "label": "LLM call",
+      "classification": "LLM response",
+      "variant": "emphasis"
+    },
+    {
+      "id": "cmap-out",
+      "from": "cmap",
+      "to": "outputs",
+      "label": "persist",
+      "classification": "llm_outputs",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "outputs-ids",
+      "from": "outputs",
+      "to": "ids",
+      "label": "parse",
+      "classification": "normalize",
+      "variant": "default"
+    },
+    {
+      "id": "cmap-tiers",
+      "from": "cmap",
+      "to": "tiers",
+      "label": "flatten",
+      "classification": "tier 1–4",
+      "variant": "default"
+    },
+    {
+      "id": "ids-emb",
+      "from": "ids",
+      "to": "emb",
+      "label": "source vecs",
+      "classification": "vectorize new only",
+      "variant": "emphasis",
+      "labelAt": [
+        740,
+        180
+      ]
+    },
+    {
+      "id": "tiers-emb",
+      "from": "tiers",
+      "to": "emb",
+      "label": "concept vecs",
+      "classification": "vectorize new only",
+      "variant": "emphasis",
+      "labelAt": [
+        775,
+        429
+      ]
+    },
+    {
+      "id": "emb-sim",
+      "from": "emb",
+      "to": "sim",
+      "label": "vectors",
+      "classification": "cosine",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "sim-gstore",
+      "from": "sim",
+      "to": "gstore",
+      "label": "insert edges",
+      "classification": "graph edges",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "gstore-supa",
+      "from": "gstore",
+      "to": "supa-graph",
+      "label": "mirror",
+      "classification": "graph.* schema",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "gstore-boards",
+      "from": "gstore",
+      "to": "boards",
+      "label": "boards",
+      "classification": "visualization",
+      "variant": "default",
+      "labelAt": [
+        830,
+        660
+      ],
+      "route": "vertical-channel",
+      "channelY": 690,
+      "fromSide": "left",
+      "toSide": "left",
+      "channelX": 860
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Where connections come from",
+      "items": [
+        "Node identity: same canonical URL → one source node; same normalized type+name → one concept node",
+        "Edges: cosine similarity against ALL stored vectors, top-8, threshold 0.55",
+        "This is why every new batch links to the existing graph instead of floating"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Reading the stage grid",
+      "items": [
+        "Stage 'Groq output' is the only place that touches the external LLM API",
+        "'Graph ingest' is idempotent per (node, batch) and safe to re-run",
+        "Supabase is a pure mirror — the visual exports read only graph_store.sqlite"
+      ]
+    }
+  ]
+}

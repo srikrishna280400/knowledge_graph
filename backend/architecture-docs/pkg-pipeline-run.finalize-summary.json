@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/srikrishna/archify-pkg/pkg-pipeline-run.json",
+    "sha256": "c29760cd65c4629db57557d9de0f27986beff68018da1d73c0c3f266f8683ca7",
+    "bytes": 10271
+  },
+  "artifact": {
+    "path": "/home/srikrishna/archify-pkg/architecture-docs/pkg-pipeline-run.html",
+    "sha256": "8edcb051c5b8f82a0d0fce7b4cd4e39815b36486fb460e4ccc3ae245ef459b51",
+    "bytes": 952455
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/srikrishna/archify-pkg/review-5/pkg-pipeline-run.finalize.json",
+    "summaryReceipt": "/home/srikrishna/archify-pkg/review-5/pkg-pipeline-run.finalize-summary.json",
+    "browserCheckReceipt": "/home/srikrishna/archify-pkg/review-5/pkg-pipeline-run.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "442ecd55af874c3cdd93adc40f76238945a4ebfc",
+    "count": 19
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-03T12:30:23.158Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 19861,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

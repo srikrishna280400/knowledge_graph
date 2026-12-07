@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "dataflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/srikrishna/archify-pkg/pkg-graph-dataflow.json",
+    "sha256": "20ab6ff0e2a085e54016e76b2d3a1e93e87351cbd2d9964d5ae9ef55ec145ce9",
+    "bytes": 13085
+  },
+  "artifact": {
+    "path": "/home/srikrishna/archify-pkg/architecture-docs/pkg-graph-dataflow.html",
+    "sha256": "975d55471751bc07f53858f10f541c778fa0fc04e7b34c0d404b91a5ebf74c80",
+    "bytes": 955125
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/srikrishna/archify-pkg/review-5/pkg-graph-dataflow.finalize.json",
+    "summaryReceipt": "/home/srikrishna/archify-pkg/review-5/pkg-graph-dataflow.finalize-summary.json",
+    "browserCheckReceipt": "/home/srikrishna/archify-pkg/review-5/pkg-graph-dataflow.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "442ecd55af874c3cdd93adc40f76238945a4ebfc",
+    "count": 21
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-03T12:30:23.158Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 10530,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

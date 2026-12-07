@@ -1,0 +1,793 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "PKG Backend Architecture",
+    "subtitle": "Cognitive-map pipeline: import → crawl → Groq → graph → Obsidian",
+    "output": "architecture-docs/pkg-architecture.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/srikrishna280400/knowledge_graph.git",
+      "revision": "442ecd55af874c3cdd93adc40f76238945a4ebfc",
+      "link_mode": "local-only"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "ext",
+      "type": "frontend",
+      "label": "Browser Extensions (MV3)",
+      "sublabel": "Reddit · LinkedIn · X scrapers",
+      "icon": "frontend",
+      "explanation": "Content scripts scrape the logged-in user's saved-posts/bookmarks pages (reddit.com/user/me/saved, linkedin.com/my-items/saved-posts, x.com/i/bookmarks). A page-bridge content script lets a local trigger page start the orchestration via window.postMessage; the service worker checkpoints scraped URLs into chrome.storage mid-scrape and finalizes the POST on tab close, so an interrupted session is not lost.",
+      "sources": [
+        {
+          "path": "backend/chrome_extensions/x ext/background.js",
+          "line": 1,
+          "end_line": 2,
+          "label": "POST target + source key"
+        },
+        {
+          "path": "backend/chrome_extensions/reddit ext/1.0.1_0/scripts/background.js",
+          "line": 3,
+          "end_line": 4,
+          "label": "Reddit endpoint (:8000)"
+        },
+        {
+          "path": "backend/chrome_extensions/linkedin ext/2.0.0_0/background.js",
+          "line": 1,
+          "end_line": 2,
+          "label": "LinkedIn endpoint (:12108)"
+        }
+      ],
+      "pos": [
+        500,
+        30
+      ],
+      "size": [
+        230,
+        64
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Import API",
+      "sublabel": "FastAPI · POST /api/imports/push-urls",
+      "explanation": "FastAPI service (port 12108 in the X/LinkedIn extension configs). CORS is open to any chrome-extension:// origin, so only extensions can call it from the browser. Auth is a dev placeholder: every push is attributed to the hardcoded 'local-dev-profile', which must exist in app.profiles. Also exposes /ping and /health/db.",
+      "sources": [
+        {
+          "path": "backend/migration/import_push_api.py",
+          "line": 10,
+          "end_line": 21,
+          "label": "FastAPI app + dev profile"
+        },
+        {
+          "path": "backend/migration/import_push_api.py",
+          "line": 50,
+          "end_line": 56,
+          "label": "push-urls endpoint"
+        }
+      ],
+      "pos": [
+        500,
+        180
+      ],
+      "size": [
+        240,
+        64
+      ]
+    },
+    {
+      "id": "importer",
+      "type": "backend",
+      "label": "URL Importer",
+      "sublabel": "canonicalize · dedupe · batch log",
+      "explanation": "FastAPI endpoint uses a temporary dev fallback profile (local-dev-profile) until auth is wired in; every push requires that profiles row to exist. Extracts URLs from payload keys (url, post_url, link, href, ...), unwraps markdown links, canonicalizes (lowercased host, tracking params utm_*/fbclid/gclid/ref*/igshid stripped, fragment dropped), detects url_source from the host, and upserts per (profile_id, canonical_url) as pending_crawl. Each run is logged in extension_batch_runs with new/existing/invalid counts.",
+      "sources": [
+        {
+          "path": "backend/migration/import_urls_batch.py",
+          "line": 216,
+          "end_line": 234,
+          "label": "upsert_saved_item_on_session"
+        },
+        {
+          "path": "backend/migration/import_urls_batch.py",
+          "line": 281,
+          "end_line": 343,
+          "label": "_run_import batch accounting"
+        },
+        {
+          "path": "backend/migration/import_push_api.py",
+          "line": 23,
+          "end_line": 27,
+          "label": "dev profile fallback"
+        }
+      ],
+      "pos": [
+        200,
+        290
+      ],
+      "size": [
+        230,
+        64
+      ]
+    },
+    {
+      "id": "kg",
+      "type": "database",
+      "label": "kg.sqlite",
+      "sublabel": "app DB — SQLite",
+      "explanation": "Primary app database, schema defined by SQLAlchemy models in app/models.py: saved_items (id UUID string PK; unique per (profile_id, canonical_url); status defaults pending_crawl; url_source defaults generic; indexes on profile_id and canonical_url) and profiles. Statuses move pending_crawl → crawl_failed/extraction_failed → crawled / crawled_wayback / title_only. Tables llm_batched, llm_outputs, llm_processed and extension_batch_runs are plain-SQL created on demand. Dataset target 'primary' in migration/config.py. Known quirk: models.py sets __table_args__ = {schema: app} on line 8 but rebinds the same name to the unique-constraint/index tuple on line 20, so the intended app. schema never reaches SQLAlchemy — tables live in SQLite's default schema.",
+      "sources": [
+        {
+          "path": "backend/app/models.py",
+          "line": 6,
+          "end_line": 23,
+          "label": "SavedItem ORM model"
+        },
+        {
+          "path": "backend/app/models.py",
+          "line": 20,
+          "end_line": 23,
+          "label": "__table_args__ rebound"
+        },
+        {
+          "path": "backend/migration/config.py",
+          "line": 39,
+          "end_line": 45,
+          "label": "PRIMARY dataset target"
+        }
+      ],
+      "pos": [
+        520,
+        420
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "crawl",
+      "type": "backend",
+      "label": "Crawl Orchestrator",
+      "sublabel": "app.crawl_all — quota planner",
+      "drilldowns": [
+        {
+          "href": "pkg-crawl-strategy.html",
+          "label": "Per-URL crawl ladder",
+          "diagram_type": "workflow"
+        }
+      ],
+      "explanation": "Counts pending items per url_source, splits the total --limit across sources with take_quota, then runs each platform crawler via subprocess (python -m app.reddit_crawl --limit N). Owns the generic queue itself: ranks items by kind priority, fetches with httpx, extracts body text with trafilatura, and degrades failures to title_only. All three platform crawlers share launch_social_context for profile selection.",
+      "sources": [
+        {
+          "path": "backend/app/crawl_all.py",
+          "line": 159,
+          "end_line": 166,
+          "label": "run_script subprocess"
+        },
+        {
+          "path": "backend/app/crawl_all.py",
+          "line": 342,
+          "end_line": 353,
+          "label": "quota planning in main"
+        },
+        {
+          "path": "backend/app/crawl_all.py",
+          "line": 241,
+          "end_line": 244,
+          "label": "process_one_generic"
+        }
+      ],
+      "pos": [
+        180,
+        420
+      ],
+      "size": [
+        240,
+        72
+      ]
+    },
+    {
+      "id": "social",
+      "type": "frontend",
+      "label": "Playwright Crawlers",
+      "sublabel": "reddit · linkedin · x (real browser)",
+      "explanation": "Playwright launches the user's real Chrome profile via launch_persistent_context (headless=False, --disable-blink-features=AutomationControlled) so logged-in sessions are reused. Per-platform UI handling: NSFW/cookie gates, comment scrolling, see-more expansion, auth-wall detection, human delays; every crawler falls back to the Wayback Machine and finally title_only. Content is written only after a successful crawl. The X crawler also drops promoted/ad content before extraction (is_x_ad_or_noise).",
+      "sources": [
+        {
+          "path": "backend/app/browser_profile.py",
+          "line": 49,
+          "end_line": 76,
+          "label": "_launch anti-automation flags"
+        },
+        {
+          "path": "backend/app/reddit_crawl.py",
+          "line": 551,
+          "end_line": 560,
+          "label": "reddit UI handling"
+        },
+        {
+          "path": "backend/app/x_crawl.py",
+          "line": 635,
+          "end_line": 638,
+          "label": "is_x_ad_or_noise"
+        }
+      ],
+      "pos": [
+        180,
+        550
+      ],
+      "size": [
+        240,
+        64
+      ]
+    },
+    {
+      "id": "wayback",
+      "type": "external",
+      "label": "archive.org Wayback",
+      "sublabel": "snapshot fallback",
+      "explanation": "Queried at archive.org/wayback/available for the closest snapshot of a URL whose live fetch failed; the snapshot page is then parsed like a live one.",
+      "sources": [
+        {
+          "path": "backend/app/crawl_all.py",
+          "line": 204,
+          "end_line": 213,
+          "label": "wayback_closest_snapshot"
+        }
+      ],
+      "pos": [
+        0,
+        300
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "batch",
+      "type": "backend",
+      "label": "Batch Builder",
+      "sublabel": "make_batch_all.py — prompt JSONL",
+      "explanation": "Selects crawled/crawled_wayback/title_only items not already in llm_processed/llm_batched (NOT EXISTS exclusion keeps batches exclusive). Per item: truncates text via build_prompt_content — length→ratio p (0.25–0.60), clamped to [1200, 18000] chars, sampled as first 20% + 5 middle windows + last 10%. Budget: cost ≈ (chars/4 in-tokens × $0.15) + (2493 max-completion × $0.60) per 1M; stops before exceeding BUDGET_USD = $9.00 per run. Every selected item is marked in llm_batched at selection time.",
+      "sources": [
+        {
+          "path": "backend/app/make_batch_all.py",
+          "line": 124,
+          "end_line": 169,
+          "label": "truncation knobs + user content"
+        },
+        {
+          "path": "backend/app/make_batch_all.py",
+          "line": 268,
+          "end_line": 288,
+          "label": "processed/batched exclusion"
+        },
+        {
+          "path": "backend/app/make_groq_budget_queue.py",
+          "line": 102,
+          "end_line": 107,
+          "label": "estimate_cost_usd"
+        }
+      ],
+      "pos": [
+        760,
+        700
+      ],
+      "size": [
+        200,
+        64
+      ]
+    },
+    {
+      "id": "groq",
+      "type": "external",
+      "label": "Groq API",
+      "sublabel": "openai/gpt-oss-120b · json_schema",
+      "explanation": "run_groq_all POSTs each prompt to api.groq.com chat completions with temperature 0 and response_format json_schema 'cognitive_map_rich_v1' (root / domains / themes / concepts / micro_insights / quality_flags). Retries up to 3 attempts with backoff on 429/5xx/json_validate_failed. Interrupted runs rename the partial output to *_outputs_incomplete.jsonl. Success rows land in llm_outputs and llm_processed.",
+      "sources": [
+        {
+          "path": "backend/app/run_groq_all.py",
+          "line": 78,
+          "end_line": 79,
+          "label": "model + endpoint"
+        },
+        {
+          "path": "backend/app/run_groq_all.py",
+          "line": 83,
+          "end_line": 194,
+          "label": "RESPONSE_FORMAT schema"
+        },
+        {
+          "path": "backend/app/run_groq_all.py",
+          "line": 453,
+          "end_line": 466,
+          "label": "retry loop"
+        }
+      ],
+      "pos": [
+        1010,
+        700
+      ],
+      "size": [
+        200,
+        60
+      ]
+    },
+    {
+      "id": "runner",
+      "type": "backend",
+      "label": "Pipeline Runner",
+      "sublabel": "run_pipeline.py — one command",
+      "drilldowns": [
+        {
+          "href": "pkg-pipeline-run.html",
+          "label": "Run walkthrough",
+          "diagram_type": "workflow"
+        }
+      ],
+      "explanation": "Orchestrates all five stages as subprocesses and gates every step: it snapshots saved_items before the crawl, selects the IDs the crawl touched, verifies every result in BOTH local SQLite and the Supabase mirror (statuses, llm_batched, llm_outputs/llm_processed, graph table counts), and aborts the run on any mismatch. Intermediate JSONL/CSV artifacts are uploaded to a Supabase Storage bucket with sha256 + content-type and logged in pipeline.runs/steps/artifacts.",
+      "sources": [
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 125,
+          "end_line": 127,
+          "label": "run_cmd subprocess"
+        },
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 297,
+          "end_line": 311,
+          "label": "detect_crawl_touched_ids / restore"
+        },
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 649,
+          "end_line": 690,
+          "label": "main() step sequence"
+        }
+      ],
+      "pos": [
+        520,
+        700
+      ],
+      "size": [
+        220,
+        84
+      ]
+    },
+    {
+      "id": "normalize",
+      "type": "backend",
+      "label": "Normalizer",
+      "sublabel": "normalize_groq_output.py",
+      "explanation": "Turns each successful Groq row into graph records: source node id = 'source_' + sha1(canonical_url); concept node id = 'concept_<type>_' + first 12 hex of sha1('<type>||<normalized name>'), so the same concept across sources collapses into one global node. Domains/themes/concepts/micro-insights become tiered concept nodes (tier 1–4).",
+      "sources": [
+        {
+          "path": "backend/app/normalize_groq_output.py",
+          "line": 9,
+          "end_line": 30,
+          "label": "stable node ids"
+        },
+        {
+          "path": "backend/app/normalize_groq_output.py",
+          "line": 69,
+          "end_line": 124,
+          "label": "tier flattening"
+        }
+      ],
+      "pos": [
+        180,
+        700
+      ],
+      "size": [
+        190,
+        60
+      ]
+    },
+    {
+      "id": "ingest",
+      "type": "backend",
+      "label": "Graph Ingest",
+      "sublabel": "graph_ingest_incremental.py",
+      "drilldowns": [
+        {
+          "href": "pkg-graph-dataflow.html",
+          "label": "Graph dataflow",
+          "diagram_type": "dataflow"
+        }
+      ],
+      "explanation": "Per normalized batch: upserts source/concept nodes and payload rows, computes all-MiniLM-L6-v2 embeddings (L2-normalized) for new nodes, then links each new node to top-8 most similar existing nodes when cosine similarity ≥ 0.55 — so later batches progressively connect to the full history. Maintains concept_stats.doc_freq. Sanity-checks the batch (edges present, nodes/embeddings complete) before mirroring.",
+      "sources": [
+        {
+          "path": "backend/app/graph_ingest_incremental.py",
+          "line": 19,
+          "end_line": 21,
+          "label": "model + top-k/min-sim defaults"
+        },
+        {
+          "path": "backend/app/graph_ingest_incremental.py",
+          "line": 856,
+          "end_line": 880,
+          "label": "cosine similarity loop"
+        },
+        {
+          "path": "backend/app/graph_ingest_incremental.py",
+          "line": 905,
+          "end_line": 922,
+          "label": "source_edges insert"
+        }
+      ],
+      "pos": [
+        180,
+        850
+      ],
+      "size": [
+        200,
+        72
+      ]
+    },
+    {
+      "id": "gstore",
+      "type": "database",
+      "label": "graph_store.sqlite",
+      "sublabel": "9 tables — nodes · edges · embeddings",
+      "explanation": "SQLite graph store: source_nodes, concept_nodes, source_payloads (full groq_output + cognitive_map JSON per batch), source_embeddings / concept_embeddings (vectors as JSON), source_concept_edges, concept_edges + source_edges (method='embedding', strength=similarity), concept_stats. Dataset target 'graph_store'. Vector JSON is ~0.3% the size of a Postgres pgvector setup and is re-loaded fully on each ingest pass.",
+      "sources": [
+        {
+          "path": "backend/app/graph_ingest_incremental.py",
+          "line": 95,
+          "end_line": 228,
+          "label": "ensure_schema (all 9 tables)"
+        },
+        {
+          "path": "backend/migration/config.py",
+          "line": 52,
+          "end_line": 56,
+          "label": "GRAPH_STORE dataset target"
+        }
+      ],
+      "pos": [
+        460,
+        950
+      ],
+      "size": [
+        220,
+        64
+      ]
+    },
+    {
+      "id": "supa",
+      "type": "cloud",
+      "label": "Supabase Postgres",
+      "sublabel": "mirror · pipeline state · storage",
+      "explanation": "Mirror of both SQLite stores reached via get_primary_mirror_engine (KG_PRIMARY_MIRROR_DATABASE_URL / KG_PRIMARY_DATABASE_URL / DATABASE_URL, normalized to postgresql+psycopg, NullPool + prepare_threshold None for pgbouncer). Every write path writes locally first, then mirrors. run_pipeline also keeps pipeline.runs/steps/artifacts and uploads intermediate artifacts to Supabase Storage.",
+      "sources": [
+        {
+          "path": "backend/migration/db_factory.py",
+          "line": 25,
+          "end_line": 58,
+          "label": "mirror engine"
+        },
+        {
+          "path": "backend/migration/pipeline_state.py",
+          "line": 17,
+          "end_line": 30,
+          "label": "pipeline.runs/steps tables"
+        },
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 142,
+          "end_line": 169,
+          "label": "upload_file_to_supabase_storage"
+        }
+      ],
+      "pos": [
+        140,
+        950
+      ],
+      "size": [
+        240,
+        64
+      ]
+    },
+    {
+      "id": "vis",
+      "type": "frontend",
+      "label": "Visual Export",
+      "sublabel": "vis_pipeline — Obsidian boards",
+      "explanation": "parse_graph_store_to_visual_graph reads the graph store; layout_engine renders three modes: strict non-overlap hierarchical source boards (root → domains → themes → concepts → micros), a radial cluster overview — sources are grouped by a pairwise similarity matrix and DFS clustering (threshold 0.30) — where cross-source edges route through synthetic port/router nodes (tier-matched, never root-to-root), and radial concept deep-dives. export_to_canvas writes .canvas JSON + side notes with stable filenames from id_to_filename.json; export_to_obsidian writes Markdown notes preserving user content above the AUTO-GENERATED marker.",
+      "sources": [
+        {
+          "path": "backend/vis_pipeline/generate_visual_boards.py",
+          "line": 34,
+          "end_line": 45,
+          "label": "main() board generation"
+        },
+        {
+          "path": "backend/vis_pipeline/layout_engine.py",
+          "line": 7,
+          "end_line": 42,
+          "label": "LAYOUT knobs"
+        },
+        {
+          "path": "backend/vis_pipeline/layout_engine.py",
+          "line": 340,
+          "end_line": 366,
+          "label": "source-similarity clustering"
+        }
+      ],
+      "pos": [
+        740,
+        950
+      ],
+      "size": [
+        190,
+        64
+      ]
+    },
+    {
+      "id": "obsidian",
+      "type": "external",
+      "label": "Obsidian Vault",
+      "sublabel": ".canvas boards + Markdown notes",
+      "explanation": "Vault root and canvas folder come from KG_OBSIDIAN_VAULT_ROOT / KG_OBSIDIAN_CANVAS_ROOT; boards land under <vault>/<root>/Boards/{,Sources/,Concepts/}.",
+      "sources": [
+        {
+          "path": "backend/migration/config.py",
+          "line": 96,
+          "end_line": 98,
+          "label": "Obsidian vault env vars"
+        }
+      ],
+      "pos": [
+        1030,
+        950
+      ],
+      "size": [
+        200,
+        60
+      ]
+    },
+    {
+      "id": "txt-import",
+      "type": "backend",
+      "label": "TXT Seed Import",
+      "sublabel": "app/ingest/import_txt_all.py",
+      "explanation": "File-based ingestion of MASTER_URL_LIST.txt (3,088 seed URLs). START_AT and TEMP_TOP_N knob how many URLs each run takes; every run imports only URLs unseen in EITHER store (build_unseen_url_batch unions SQLite and Supabase), so repeated runs always pick fresh URLs. It requires exactly one profile and auto-assigns every imported URL to it, then mirrors each insert to Supabase.",
+      "sources": [
+        {
+          "path": "backend/app/ingest/import_txt_all.py",
+          "line": 86,
+          "end_line": 117,
+          "label": "single-profile resolution"
+        },
+        {
+          "path": "backend/app/ingest/import_txt_all.py",
+          "line": 264,
+          "end_line": 296,
+          "label": "dedupe vs both stores"
+        },
+        {
+          "path": "backend/app/ingest/import_txt_all.py",
+          "line": 298,
+          "end_line": 330,
+          "label": "main + mirror scope"
+        }
+      ],
+      "pos": [
+        760,
+        290
+      ],
+      "size": [
+        230,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "User's Chrome browser",
+      "wraps": [
+        "ext"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Local machine — Python backend",
+      "wraps": [
+        "api",
+        "importer",
+        "crawl",
+        "social",
+        "batch",
+        "normalize",
+        "ingest",
+        "runner",
+        "vis",
+        "kg",
+        "gstore",
+        "txt-import"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "ext-push",
+      "from": "ext",
+      "to": "api",
+      "label": "POST saved URLs",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-import",
+      "from": "api",
+      "to": "importer",
+      "label": "run_import_payload"
+    },
+    {
+      "id": "import-kg",
+      "from": "importer",
+      "to": "kg",
+      "label": "upsert saved_items"
+    },
+    {
+      "id": "crawl-plan",
+      "from": "crawl",
+      "to": "social",
+      "label": "subprocess --limit N",
+      "variant": "emphasis"
+    },
+    {
+      "id": "crawl-kg",
+      "from": "crawl",
+      "to": "kg",
+      "label": "status + extracted_text"
+    },
+    {
+      "id": "crawl-wayback",
+      "from": "crawl",
+      "to": "wayback",
+      "label": "fallback snapshot",
+      "variant": "dashed"
+    },
+    {
+      "id": "social-kg",
+      "from": "social",
+      "to": "kg",
+      "label": "commit after full crawl"
+    },
+    {
+      "id": "run-crawl",
+      "from": "runner",
+      "to": "crawl",
+      "label": "step 1"
+    },
+    {
+      "id": "run-batch",
+      "from": "runner",
+      "to": "batch",
+      "label": "step 2 --ids-file"
+    },
+    {
+      "id": "batch-kg",
+      "from": "batch",
+      "to": "kg",
+      "label": "mark llm_batched"
+    },
+    {
+      "id": "batch-groq",
+      "from": "batch",
+      "to": "groq",
+      "label": "run_groq_all POSTs batch JSONL",
+      "variant": "emphasis"
+    },
+    {
+      "id": "groq-kg",
+      "from": "groq",
+      "to": "kg",
+      "label": "llm_outputs · llm_processed"
+    },
+    {
+      "id": "run-normalize",
+      "from": "runner",
+      "to": "normalize",
+      "label": "step 3"
+    },
+    {
+      "id": "run-ingest",
+      "from": "runner",
+      "to": "ingest",
+      "label": "step 5"
+    },
+    {
+      "id": "normalize-ingest",
+      "from": "normalize",
+      "to": "ingest",
+      "label": "normalized JSONL"
+    },
+    {
+      "id": "ingest-gstore",
+      "from": "ingest",
+      "to": "gstore",
+      "label": "upsert nodes · edges · vectors",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ingest-supa",
+      "from": "ingest",
+      "to": "supa",
+      "label": "mirror graph schema",
+      "variant": "dashed"
+    },
+    {
+      "id": "kg-supa",
+      "from": "kg",
+      "to": "supa",
+      "label": "mirror writes (saved_items · llm_*)",
+      "variant": "dashed"
+    },
+    {
+      "id": "run-supa",
+      "from": "runner",
+      "to": "supa",
+      "label": "runs · steps · artifacts · acceptance checks"
+    },
+    {
+      "id": "gstore-vis",
+      "from": "gstore",
+      "to": "vis",
+      "label": "assemble_visual_graph"
+    },
+    {
+      "id": "vis-obsidian",
+      "from": "vis",
+      "to": "obsidian",
+      "label": ".canvas + .md boards"
+    },
+    {
+      "id": "txt-kg",
+      "from": "txt-import",
+      "to": "kg",
+      "label": "upsert saved_items · mirror",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Reading this map",
+      "items": [
+        "Solid arrows are direct calls/writes; dashed arrows are mirror or fallback paths",
+        "Every arrow names the operation that crosses it; node Passports carry the source lines",
+        "The five pipeline stages are crawl → batch → groq → normalize → ingest, driven by run_pipeline.py"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Data stores (observed 2026-12-03)",
+      "items": [
+        "kg.sqlite holds 2,775 saved_items (2,735 still pending_crawl; 33 crawled), 1 profile, empty llm_* tables",
+        "graph_store.sqlite has the 9-table schema with 0 rows — populated graph lives in graph_store.sqlite.bak/.old and Supabase",
+        "MASTER_URL_LIST.txt seeds 3,088 URLs; batch artifacts follow groq_batch_<N>r*.jsonl naming"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Known inconsistencies",
+      "items": [
+        "Reddit extension POSTs to 127.0.0.1:8000 while X/LinkedIn use :12108 — one is stale",
+        "models.py assigns __table_args__ twice; the second drops the 'app' schema qualifier",
+        "Retired 90-series files (crawl_90, run_groq_90, ...) still import the commented-out KG_90 and would fail"
+      ]
+    }
+  ]
+}

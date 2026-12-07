@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "0bcb900a-b505-4424-8f89-b1c334677478",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/home/srikrishna/archify-pkg/pkg-crawl-strategy.json",
+  "output": "/home/srikrishna/archify-pkg/architecture-docs/pkg-crawl-strategy.html",
+  "specification": {
+    "sha256": "4350dad732a5ee18134e583ad4d5e210fb277f7fc0f2263aee57d1bae3e6c9c7",
+    "bytes": 7496
+  },
+  "artifact": {
+    "sha256": "7cfe791172ca01fe3f25e78727c9c2ce2a464d448925d3b53724d1c1db351d25",
+    "bytes": 943690
+  }
+}

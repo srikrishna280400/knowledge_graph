@@ -1,0 +1,379 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Pipeline Run Walkthrough",
+    "subtitle": "run_pipeline.py — five stages, every step verified against the Supabase mirror",
+    "output": "architecture-docs/pkg-pipeline-run.html",
+    "quality_profile": "showcase",
+    "parentHref": "pkg-architecture.html",
+    "repository": {
+      "url": "https://github.com/srikrishna280400/knowledge_graph.git",
+      "revision": "442ecd55af874c3cdd93adc40f76238945a4ebfc",
+      "link_mode": "local-only"
+    }
+  },
+  "lanes": [
+    {
+      "id": "runner",
+      "label": "Runner — five subprocess steps"
+    },
+    {
+      "id": "supa",
+      "label": "Supabase — acceptance & bookkeeping",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "crawl",
+      "label": "Crawl",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "batch",
+      "label": "Batch + LLM",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "graph",
+      "label": "Normalize + ingest",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "groups": [
+    {
+      "id": "accept",
+      "label": "Acceptance checks — a verified-ID mismatch in either store aborts the run",
+      "lane": "supa",
+      "fromCol": 2,
+      "toCol": 5,
+      "variant": "security"
+    }
+  ],
+  "mainPath": [
+    "run-init",
+    "crawl",
+    "verify-crawl",
+    "batch",
+    "verify-batch",
+    "groq",
+    "verify-groq",
+    "normalize",
+    "ingest",
+    "verify-graph"
+  ],
+  "nodes": [
+    {
+      "id": "run-init",
+      "lane": "runner",
+      "col": 0,
+      "type": "database",
+      "label": "Create run",
+      "sublabel": "pipeline.runs + steps rows",
+      "explanation": "Resolves profile_id (default: the single SQLite profile — models.py Profile table, dev fallback local-dev-profile in the API), timestamped batch paths under groq_batch_all_<ts>, and requires the Supabase mirror engine — the run refuses to start without it. Every stage then writes a row to pipeline.steps.",
+      "sources": [
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 686,
+          "end_line": 690,
+          "label": "profile_id resolution"
+        },
+        {
+          "path": "backend/migration/pipeline_state.py",
+          "line": 77,
+          "end_line": 113,
+          "label": "pipeline.steps writes"
+        },
+        {
+          "path": "backend/app/models.py",
+          "line": 26,
+          "end_line": 33,
+          "label": "Profile ORM model"
+        }
+      ]
+    },
+    {
+      "id": "crawl",
+      "lane": "runner",
+      "col": 1,
+      "type": "backend",
+      "label": "Step 1 — crawl_all",
+      "sublabel": "subprocess, planned limits",
+      "explanation": "Snapshots saved_items first; after the crawl selects exactly the touched IDs that reached a post-crawl status, falling back to eligible existing rows if the crawl found nothing.",
+      "sources": [
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 691,
+          "end_line": 705
+        },
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 265,
+          "end_line": 311
+        }
+      ]
+    },
+    {
+      "id": "verify-crawl",
+      "lane": "supa",
+      "col": 2,
+      "type": "security",
+      "label": "Verify touched ids",
+      "sublabel": "statuses in SQLite + Supa",
+      "sources": [
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 706,
+          "end_line": 740
+        }
+      ]
+    },
+    {
+      "id": "batch",
+      "lane": "runner",
+      "col": 2,
+      "type": "backend",
+      "label": "Step 2 — make_batch_all",
+      "sublabel": "--limit from run args",
+      "explanation": "Marks each selected item in llm_batched at selection time and excludes already-processed items via NOT EXISTS, so runs never overlap; the batch JSONL is then persisted to Supabase Storage with its sha256.",
+      "sources": [
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 741,
+          "end_line": 749
+        },
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 766,
+          "end_line": 773
+        }
+      ]
+    },
+    {
+      "id": "verify-batch",
+      "lane": "supa",
+      "col": 3,
+      "type": "security",
+      "label": "Verify llm_batched",
+      "sublabel": "batch ids in both stores",
+      "sources": [
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 750,
+          "end_line": 764
+        }
+      ]
+    },
+    {
+      "id": "groq",
+      "lane": "runner",
+      "col": 3,
+      "type": "external",
+      "label": "Step 3 — run_groq_all",
+      "sublabel": "Groq chat completions",
+      "explanation": "Success rows are written to llm_outputs and llm_processed in both stores; failed or unparsed rows stay out of llm_processed so a later run can retry them.",
+      "sources": [
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 785,
+          "end_line": 795
+        },
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 797,
+          "end_line": 816
+        }
+      ]
+    },
+    {
+      "id": "verify-groq",
+      "lane": "supa",
+      "col": 4,
+      "type": "security",
+      "label": "Verify llm_outputs/processed",
+      "sublabel": "good ids in both stores",
+      "sources": [
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 809,
+          "end_line": 816
+        }
+      ]
+    },
+    {
+      "id": "normalize",
+      "lane": "runner",
+      "col": 4,
+      "type": "backend",
+      "label": "Step 4 — normalize",
+      "sublabel": "stable node IDs → *.normalized.jsonl",
+      "explanation": "The normalized file's batch_id, source_ids and concept_ids are hashed from its content (normalized_manifest); the file itself is also persisted to Supabase Storage with sha256 + content-type, logged in pipeline.artifacts.",
+      "sources": [
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 839,
+          "end_line": 863
+        },
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 582,
+          "end_line": 604
+        }
+      ]
+    },
+    {
+      "id": "ingest",
+      "lane": "runner",
+      "col": 5,
+      "type": "backend",
+      "label": "Step 5 — graph ingest",
+      "sublabel": "graph_store.sqlite + graph schema",
+      "sources": [
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 864,
+          "end_line": 886
+        }
+      ]
+    },
+    {
+      "id": "verify-graph",
+      "lane": "supa",
+      "col": 5,
+      "type": "security",
+      "label": "Verify graph counts",
+      "sublabel": "presence + counts both stores",
+      "explanation": "fetch_graph_presence/batch_counts run against SQLite and the Postgres graph schema; counts must agree (source_payloads, edges) and every expected source id must be present with an embedding in both stores before mark_run_done closes the run.",
+      "sources": [
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 887,
+          "end_line": 940
+        },
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 424,
+          "end_line": 565
+        }
+      ]
+    },
+    {
+      "id": "failed",
+      "lane": "supa",
+      "col": 5,
+      "type": "security",
+      "icon": "failure",
+      "label": "mark_step_failed",
+      "sublabel": "run aborted, snapshot restored",
+      "yOffset": 130,
+      "explanation": "Any step's acceptance check can fail the run; saved items are restored from the pre-crawl snapshot so a half-crawled state never persists.",
+      "sources": [
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 311,
+          "end_line": 330
+        },
+        {
+          "path": "backend/migration/run_pipeline.py",
+          "line": 944,
+          "end_line": 955
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "init-crawl",
+      "from": "run-init",
+      "to": "crawl",
+      "variant": "default"
+    },
+    {
+      "id": "crawl-verify",
+      "from": "crawl",
+      "to": "verify-crawl",
+      "label": "touched ids",
+      "variant": "security"
+    },
+    {
+      "id": "verify-batch-step",
+      "from": "verify-crawl",
+      "to": "batch",
+      "variant": "emphasis"
+    },
+    {
+      "id": "batch-verify",
+      "from": "batch",
+      "to": "verify-batch",
+      "label": "batch ids",
+      "variant": "security"
+    },
+    {
+      "id": "batch-groq",
+      "from": "verify-batch",
+      "to": "groq",
+      "variant": "emphasis"
+    },
+    {
+      "id": "groq-verify",
+      "from": "groq",
+      "to": "verify-groq",
+      "label": "good ids",
+      "variant": "security"
+    },
+    {
+      "id": "groq-norm",
+      "from": "verify-groq",
+      "to": "normalize",
+      "variant": "emphasis"
+    },
+    {
+      "id": "norm-ingest",
+      "from": "normalize",
+      "to": "ingest",
+      "label": "normalized JSONL",
+      "variant": "default"
+    },
+    {
+      "id": "ingest-verify",
+      "from": "ingest",
+      "to": "verify-graph",
+      "label": "batch presence",
+      "variant": "security"
+    },
+    {
+      "id": "ingest-fail",
+      "from": "verify-graph",
+      "to": "failed",
+      "label": "on mismatch",
+      "variant": "security",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Why the checks exist",
+      "items": [
+        "Both SQLite stores and Supabase are written independently; a failed mirror write used to go unnoticed",
+        "The runner refuses to accept a step whose verified ID set differs between the two stores",
+        "Saved items are snapshotted before the crawl and restored if the run dies mid-stage"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Knobs",
+      "items": [
+        "--limit caps URLs for the whole run and overrides the per-file limits",
+        "--run-limit repeats the five-stage batch up to N times (default 2)",
+        "Intermediate artifacts go to Supabase Storage bucket 'pipeline-intermediate'"
+      ]
+    }
+  ]
+}

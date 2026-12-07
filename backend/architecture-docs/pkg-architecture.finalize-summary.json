@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/srikrishna/archify-pkg/pkg-architecture.json",
+    "sha256": "590a23abfc322115a173d2478668209180f11c638757a3035d93e67e7f80c29f",
+    "bytes": 25440
+  },
+  "artifact": {
+    "path": "/home/srikrishna/archify-pkg/architecture-docs/pkg-architecture.html",
+    "sha256": "872b02e7e218e28fa9ab6aecc2d70f5e17baa1f8301a610742f3fa298d1882ca",
+    "bytes": 995116
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/srikrishna/archify-pkg/review-5/pkg-architecture.finalize.json",
+    "summaryReceipt": "/home/srikrishna/archify-pkg/review-5/pkg-architecture.finalize-summary.json",
+    "browserCheckReceipt": "/home/srikrishna/archify-pkg/review-5/pkg-architecture.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "442ecd55af874c3cdd93adc40f76238945a4ebfc",
+    "count": 44
+  },
+  "codeAnalysisOffer": {
+    "action": "offer-code-analysis",
+    "reason": "Archify’s built-in Architecture Diagnosis adds component findings, a radial star map, and a rotatable 3D view of repository dependencies.",
+    "instruction": "Use the referenced pitch once per repository and wait for consent before starting.",
+    "dependencies": "installed",
+    "diagramButton": true,
+    "quality": "showcase",
+    "start": {
+      "argv": [
+        "/home/srikrishna/.local/bin/node",
+        "/home/srikrishna/.claude/skills/archify/bin/archify.mjs",
+        "start",
+        "/mnt/d/My Docs/Product Management/P4_PKG/Working Code/max sophisticated",
+        "--ir",
+        "/home/srikrishna/archify-pkg/pkg-architecture.json",
+        "--quality",
+        "showcase"
+      ]
+    },
+    "linkedDiagrams": true,
+    "reference": "references/delivery-contract.md#architecture-diagnosis-offer"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-03T12:30:23.158Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 41727,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 3,
+      "routesOverSuggestedBends": 1,
+      "routesOverSuggestedStretch": 1
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "social-kg",
+            "from": "social",
+            "to": "kg",
+            "label": "commit after full crawl",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "right": {
+            "id": "run-crawl",
+            "from": "runner",
+            "to": "crawl",
+            "label": "step 1",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "point": [
+            444,
+            566
+          ]
+        },
+        {
+          "left": {
+            "id": "run-crawl",
+            "from": "runner",
+            "to": "crawl",
+            "label": "step 1",
+            "collectionIndex": 7,
+            "artifactIndex": 8
+          },
+          "right": {
+            "id": "kg-supa",
+            "from": "kg",
+            "to": "supa",
+            "label": "mirror writes (saved_items · llm_*)",
+            "collectionIndex": 17,
+            "artifactIndex": 18
+          },
+          "point": [
+            444,
+            688
+          ]
+        },
+        {
+          "left": {
+            "id": "ingest-gstore",
+            "from": "ingest",
+            "to": "gstore",
+            "label": "upsert nodes · edges · vectors",
+            "collectionIndex": 15,
+            "artifactIndex": 16
+          },
+          "right": {
+            "id": "run-supa",
+            "from": "runner",
+            "to": "supa",
+            "label": "runs · steps · artifacts · acceptance checks",
+            "collectionIndex": 18,
+            "artifactIndex": 19
+          },
+          "point": [
+            476,
+            934
+          ]
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "crawl-kg",
+            "from": "crawl",
+            "to": "kg",
+            "label": "status + extracted_text",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "bends": 3,
+          "stretch": 1.19
+        },
+        {
+          "relationship": {
+            "id": "batch-groq",
+            "from": "batch",
+            "to": "groq",
+            "label": "run_groq_all POSTs batch JSONL",
+            "collectionIndex": 10,
+            "artifactIndex": 11
+          },
+          "bends": 2,
+          "stretch": 1.522
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "social → kg crosses runner → crawl: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "runner → crawl crosses kg → supa: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "ingest → gstore crosses runner → supa: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "crawl → kg needs 3 bends: move node crawl or kg so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "batch → groq needs 2 bends: move node batch or groq so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}
