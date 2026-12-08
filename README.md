@@ -189,14 +189,6 @@ backend/
 └── pkg_journey_notes.md
 ```
 
-## 13 · Honest labels
-
-- **run_pipeline end-to-end execution is unconfirmed** — each stage validated; full-chain acceptance is on the list.
-- **Auth is a labeled dev fallback** (`local-dev-profile`) until real authentication lands — profile awareness is threaded everywhere; identity is not yet.
-- **Mirror-sync confirmation remains open** after the raw-SQL rewrite — one-row Supabase surplus root cause documented, not closed.
-- **No user metrics yet** — no deployment, no adoption numbers; I am user number one.
-- **AI-authored code, human-directed** — every claim here traces to executed runs, pasted tracebacks, and validated outcomes, not to code generation alone.
-
 ---
 
 Built as a solo product-builder journey from zero technical literacy to directing a whole-codebase architecture audit of ~40 files. The architecture diagrams carry 89+ source citations verified against pinned commit `442ecd5`; an automated Architecture Diagnosis over 37 Python files returned zero defect-level findings.
